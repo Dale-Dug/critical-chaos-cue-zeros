@@ -1,0 +1,169 @@
+{
+  "source": "pure_chaos_K65536_extended.npz",
+  "source_shape": [
+    32,
+    9,
+    5
+  ],
+  "sqrt_pi_over_two": 0.8862269254527579,
+  "method": "WLS c = intercept + slope*(2-mean(V^2)), weights inverse squared SE(c). The naive SE treats x and window means as independent/fixed. Bootstrap resamples whole independent fields, preserving both coordinates and all widths, with original WLS weights fixed.",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 2026122906,
+  "limitation": "Exploratory extrapolation; no proved linear bias law. Bootstrap quantifies field-sampling variability of this estimator, not limiting/cutoff/model bias or a confidence interval for c_crit.",
+  "fits": [
+    {
+      "largest_widths": 6,
+      "width_values": [
+        40,
+        80,
+        160,
+        320,
+        640,
+        1280
+      ],
+      "intercept": 0.886677515067945,
+      "slope": 0.11413776699480968,
+      "naive_independent_fixed_x_standard_error": 0.001123269215599935,
+      "residual_chi_square": 1.4718876846784894,
+      "residual_degrees_freedom": 4,
+      "rounded_table_intercept": 0.8866740648777731,
+      "rounded_table_naive_standard_error": 0.001122448061524499,
+      "whole_field_bootstrap_standard_deviation": 0.0006310088773700164,
+      "whole_field_bootstrap_quantiles_2_5_50_97_5": [
+        0.8854747456075409,
+        0.8867821316208416,
+        0.887945581591448
+      ],
+      "intercept_difference_from_sqrt_pi_over_two": 0.0004505896151870692
+    },
+    {
+      "largest_widths": 4,
+      "width_values": [
+        160,
+        320,
+        640,
+        1280
+      ],
+      "intercept": 0.8880375382061833,
+      "slope": 0.0983976334647644,
+      "naive_independent_fixed_x_standard_error": 0.0021520098408826156,
+      "residual_chi_square": 0.9020793119721976,
+      "residual_degrees_freedom": 2,
+      "rounded_table_intercept": 0.8880401893577917,
+      "rounded_table_naive_standard_error": 0.0021531272897156073,
+      "whole_field_bootstrap_standard_deviation": 0.0010663721036759581,
+      "whole_field_bootstrap_quantiles_2_5_50_97_5": [
+        0.8862219311478822,
+        0.8881812083588615,
+        0.8902909807406878
+      ],
+      "intercept_difference_from_sqrt_pi_over_two": 0.0018106127534253114
+    }
+  ],
+  "gamma_proxy": [
+    {
+      "width": 5,
+      "coefficient": 0.9158212321694756,
+      "coefficient_standard_error": 9.482206626001361e-05,
+      "second_moment": 1.760370173707747,
+      "third_moment": 4.4915635906907845,
+      "gamma_shape_from_second_moment": 1.3151489032292791,
+      "gamma_mean_square_root": 0.9111489944936676,
+      "relative_coefficient_discrepancy": 0.0051016918058779314,
+      "gamma_third_moment": 4.43743612325194
+    },
+    {
+      "width": 10,
+      "coefficient": 0.909103759178341,
+      "coefficient_standard_error": 0.00012627014124887604,
+      "second_moment": 1.807901060101916,
+      "third_moment": 4.766809218401791,
+      "gamma_shape_from_second_moment": 1.2377753284218376,
+      "gamma_mean_square_root": 0.9060819320270201,
+      "relative_coefficient_discrepancy": 0.0033239628819178857,
+      "gamma_third_moment": 4.729111426133348
+    },
+    {
+      "width": 20,
+      "coefficient": 0.9050026257724695,
+      "coefficient_standard_error": 0.0001857693899145522,
+      "second_moment": 1.8409648468430224,
+      "third_moment": 4.968501782044475,
+      "gamma_shape_from_second_moment": 1.1891103459960244,
+      "gamma_mean_square_root": 0.902593332853405,
+      "relative_coefficient_discrepancy": 0.0026621943964062855,
+      "gamma_third_moment": 4.9373382877804834
+    },
+    {
+      "width": 40,
+      "coefficient": 0.9022105965655272,
+      "coefficient_standard_error": 0.00024280831101860053,
+      "second_moment": 1.8643880601714249,
+      "third_moment": 5.1148954797267026,
+      "gamma_shape_from_second_moment": 1.156887798521512,
+      "gamma_mean_square_root": 0.9001398815888116,
+      "relative_coefficient_discrepancy": 0.002295157011675733,
+      "gamma_third_moment": 5.087497617648112
+    },
+    {
+      "width": 80,
+      "coefficient": 0.900206251735691,
+      "coefficient_standard_error": 0.00041142567288941583,
+      "second_moment": 1.8808002527292484,
+      "third_moment": 5.213864160307847,
+      "gamma_shape_from_second_moment": 1.1353311910406465,
+      "gamma_mean_square_root": 0.8984296619645481,
+      "relative_coefficient_discrepancy": 0.0019735363620475566,
+      "gamma_third_moment": 5.194018928603561
+    },
+    {
+      "width": 160,
+      "coefficient": 0.8985023353728342,
+      "coefficient_standard_error": 0.0005491727449940893,
+      "second_moment": 1.896119483321445,
+      "third_moment": 5.322008655182248,
+      "gamma_shape_from_second_moment": 1.1159226181463262,
+      "gamma_mean_square_root": 0.8968399191735764,
+      "relative_coefficient_discrepancy": 0.0018502079892401793,
+      "gamma_third_moment": 5.294418706740922
+    },
+    {
+      "width": 320,
+      "coefficient": 0.8963742328779372,
+      "coefficient_standard_error": 0.0006478934051888663,
+      "second_moment": 1.9102091168206332,
+      "third_moment": 5.389768322143034,
+      "gamma_shape_from_second_moment": 1.098648630869582,
+      "gamma_mean_square_root": 0.8953833849195315,
+      "relative_coefficient_discrepancy": 0.0011053954052476398,
+      "gamma_third_moment": 5.387588623148694
+    },
+    {
+      "width": 640,
+      "coefficient": 0.8946202851272461,
+      "coefficient_standard_error": 0.0010093623250738524,
+      "second_moment": 1.935087442916924,
+      "third_moment": 5.601559973373516,
+      "gamma_shape_from_second_moment": 1.0694187025767203,
+      "gamma_mean_square_root": 0.8928246573307049,
+      "relative_coefficient_discrepancy": 0.0020071395947452585,
+      "gamma_third_moment": 5.554039380552595
+    },
+    {
+      "width": 1280,
+      "coefficient": 0.8938523867492029,
+      "coefficient_standard_error": 0.001460092648377495,
+      "second_moment": 1.9450063270795752,
+      "third_moment": 5.655312676718534,
+      "gamma_shape_from_second_moment": 1.0581939732513495,
+      "gamma_mean_square_root": 0.8918091611341298,
+      "relative_coefficient_discrepancy": 0.0022858646968589164,
+      "gamma_third_moment": 5.621092897679584
+    }
+  ],
+  "raw_last_row_distance": {
+    "coefficient_minus_conjecture": 0.007625461296444924,
+    "in_coefficient_sampling_SE_units": 5.222587282333486,
+    "comment": "This is a finite-cutoff comparison, not a test of the limiting conjecture."
+  }
+}

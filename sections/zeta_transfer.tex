@@ -1,0 +1,538 @@
+\section{A conditional transfer to xi zeros}
+\label{sec:zeta-transfer}
+
+The matrix survival curve has a number-theoretic interpretation under
+RH and full local GUE statistics.  The transfer requires both a
+functional limit and a separate bound on heated zero counts.  The
+argument below proves the latter from classical zero-count estimates;
+no conjecture about moments of zeta ratios is imposed.
+
+Use the heat convention of \cite{RodgersTao,Polymath15}:
+\[
+ H_0(z)=\frac18\xi(1/2+iz/2),\qquad
+ \partial_tH_t=-\partial_z^2H_t,
+ \qquad \Xi_t(v)=8H_t(2v).
+\]
+Write $\Xi=\Xi_0$, so that $\Xi(v)=\xi(1/2+iv)$ and
+$\Xi_t=e^{-(t/4)\partial_v^2}\Xi$.  For $T$ sufficiently large set
+\begin{equation}
+ L=\log(T/(2\pi)),\qquad c=\frac{2\pi}{L},\qquad
+ U\sim\operatorname{Unif}[T,2T],\qquad
+ t_{T,\kappa}=-\frac{4\kappa}{L^2}.
+ \label{eq:zeta-scales}
+\end{equation}
+The height $U$ is sampled with respect to ordinary Lebesgue measure.
+Throughout this section zeros are counted with multiplicity.
+
+Under RH let $\mu_{T,U}$ count the rescaled real ordinates
+$x_\gamma=(\gamma-U)/c$ of the zeros of $\Xi$.  The precise
+\emph{full GUE hypothesis} used here is
+\begin{equation}
+ \mu_{T,U}=\sum_{\Xi(\gamma)=0}\delta_{(\gamma-U)/c}
+ \ \Longrightarrow\ \sum_{y\in\mathcal S}\delta_y
+ \qquad(T\to\infty)
+ \label{eq:zeta-GUE}
+\end{equation}
+in the vague topology on locally finite counting measures on
+$\mathbb R$.  The sum repeats each zero according to its multiplicity.
+This specifies the entire local point-process law, rather than just
+pair correlation.  It does not assert that every zeta zero is simple.
+The sine process $\mathcal S$, its real entire product $S$, the
+evolution $S_\kappa$, and $r(\kappa)$ are as in
+Section~\ref{sec:transfer}.
+
+The dyadic sampling convention in \eqref{eq:zeta-GUE} is equivalent
+to the usual height average on $[0,T]$.  For a bounded continuous
+configuration test, the $[T,2T]$ average is twice its $[0,2T]$
+average minus its $[0,T]$ average.  The logarithmic scales in these
+averages have ratio tending to one, and dilation by such a ratio
+preserves a weak point-process limit.  Conversely, decompose $[0,T]$
+into a fixed finite number of dyadic intervals and a remainder of
+relative length $2^{-J}$.  Each interval has the same limit after
+the logarithmic rescaling; boundedness controls the remainder as
+$J\to\infty$.
+
+\begin{theorem}[Conditional xi survival curve]
+\label{thm:zeta-fixed-heat}
+Assume RH and \eqref{eq:zeta-GUE}.  For every fixed $\kappa\ge0$,
+\begin{equation}
+ \frac{\Xi_{t_{T,\kappa}}(U+cz)}{\Xi(U)}
+ \ \Longrightarrow\ S_\kappa(z)
+ \label{eq:zeta-heated-functional-limit}
+\end{equation}
+locally uniformly in $z\in\mathbb C$.  The functional convergence
+holds jointly for $\kappa$ in each fixed bounded interval.  At every
+prescribed heat, the complex and real zero point measures converge
+jointly to those of $S_\kappa$.  Their local count moments of every
+fixed positive order converge on bounded Borel sets whose boundaries almost
+surely contain no limiting zero; for real counts every fixed compact
+interval is admissible.  In particular, their local first-moment
+measures converge against continuous compactly supported tests.
+
+Let $R_T(\kappa)$ count the real zeros of
+$\Xi_{t_{T,\kappa}}$ in $(T,2T]$, and let $N(2T)-N(T)$ count the
+original xi zeros in this interval.  Then
+\begin{equation}
+ \frac{R_T(\kappa)}{N(2T)-N(T)}\longrightarrow r(\kappa).
+ \label{eq:zeta-surviving-fraction}
+\end{equation}
+Here $\kappa$ is fixed before $T\to\infty$.
+\end{theorem}
+
+Chhaibi--Najnudel--Nikeghbali \cite{CNN2014} constructed the stochastic
+zeta function from the sine process and proved the corresponding CUE
+functional limit.  Najnudel--Nikeghbali \cite[Theorem~1.2]{NN2024}
+proved the implication from RH, GUE and simplicity of the zeta zeros
+to the stochastic-zeta conjecture.  Their general point-process
+theorem is also stated for simple approximating processes.  The
+product lemma below supplies the required multiplicity-safe argument
+directly for completed xi.  In particular it fixes the real entire
+normalisation before heat is applied.
+
+\subsection{A discrepancy bound for the complete zero configuration}
+
+Let $N(v)$ be the signed increasing count of the real zeros of $\Xi$,
+with a fixed endpoint convention, and put
+\[
+ P(v)=\int_0^v\frac1{2\pi}
+             \log_+\!\left(\frac{|w|}{2\pi}\right)dw.
+\]
+The Riemann--von Mangoldt formula, extended by symmetry, gives
+\begin{equation}
+ N(v)=P(v)+\mathcal A(v),\qquad
+ |\mathcal A(v)|\le C\log(2+|v|).
+ \label{eq:zeta-rvm}
+\end{equation}
+At positive heights away from zero ordinates, $\mathcal A(v)$ differs from the usual argument
+function $S_\zeta(v)=\pi^{-1}\arg\zeta(1/2+iv)$ by a bounded
+quantity.  The excluded ordinates have measure zero in the integrals
+below; the deterministic bounds use the fixed counting convention directly.
+Fujii's increment estimate
+\cite[Lemma~1]{Fujii1975}, in the bounded-shift form also stated in
+\cite[Theorem~4]{Puchta2001}, implies, for each fixed positive even $p$,
+\begin{equation}
+ \frac1T\int_T^{2T}
+   |\mathcal A(v+h)-\mathcal A(v)|^p\,dv
+ \le C_p\{\log(3+h\log T)\}^{p/2},\qquad 0<h\le\tfrac12.
+ \label{eq:zeta-Fujii}
+\end{equation}
+Only this bounded-shift upper bound is used.  Unsubscripted constants
+below are absolute; subscripts specify the additional fixed parameters
+on which a constant may depend.
+
+Set
+\[
+ \rho_U(x)=\frac1L\log_+\!\left(\frac{|U+cx|}{2\pi}\right),
+ \qquad
+ D_U(x)=N(U+cx)-N(U)-\int_0^x\rho_U(v)\,dv.
+\]
+Thus $d\mu_{T,U}=\rho_U(x)\,dx+dD_U(x)$, with the signed convention
+for cumulative counts at negative $x$.
+
+\begin{lemma}[Uniform discrepancy envelope]
+\label{lem:zeta-envelope}
+There is $A=A_{T,U}\ge1$ such that
+\begin{equation}
+ |D_U(x)|\le C A(1+|x|^{5/6}),\qquad
+ \sup_{T\ge T_0}\mathbb E A^q<\infty
+ \quad(q>0\ \hbox{fixed}).
+ \label{eq:zeta-envelope}
+\end{equation}
+The moment bound depends only on $q$.  Also $A_{T,U}\le CL$
+deterministically for every $U\in[T,2T]$.
+\end{lemma}
+
+\begin{proof}
+If $|x|\le L/(4\pi)$, apply \eqref{eq:zeta-Fujii} with
+$h=c|x|$.  Negative shifts are handled by translating the integration
+variable and covering the translated interval by a fixed number of
+dyadic intervals of comparable height.  Consequently
+$\|D_U(x)\|_p\le C_p\sqrt{\log(3+|x|)}$.
+For $L/(4\pi)<|x|\le L^{3/2}$, telescope into shifts of length at
+most $1/2$.  All intermediate heights lie in a fixed dyadic enlargement
+of $[T,2T]$.  Minkowski's inequality gives
+\[
+ \|D_U(x)\|_p
+ \le C_p(1+|x|/L)\sqrt{\log(3+L)}
+ \le C_p(1+|x|^{2/3}).
+\]
+For $|x|>L^{3/2}$, \eqref{eq:zeta-rvm} gives the deterministic bound
+$|D_U(x)|\le C\{L+\log(3+|x|)\}\le C(1+|x|^{2/3})$.
+It follows, by increasing to an even moment where necessary, that
+\begin{equation}
+ \|D_U(x)\|_p\le C_p(1+|x|^{2/3})
+ \quad(p>0\ \hbox{fixed}).
+ \label{eq:zeta-discrepancy-moment}
+\end{equation}
+Define
+\[
+ A_{T,U}=1+\sup_{k\in\mathbb Z}
+                 \frac{|D_U(k)|}{1+|k|^{5/6}}.
+\]
+For $p>6$ and $a\ge2$, a union bound gives
+\[
+ \mathbb P(A_{T,U}>a)
+ \le C_pa^{-p}\sum_{k\in\mathbb Z}(1+|k|)^{-p/6}
+ \le C_pa^{-p}.
+\]
+Choosing $p>\max(q,6)$ proves the asserted moments.  Monotonicity
+of $N$ between successive integers and
+$\rho_U(x)\le C\log(3+|x|)$ extend the grid bound to every real $x$.
+Finally \eqref{eq:zeta-rvm} gives
+$|D_U(k)|\le C\{L+\log(3+|k|)\}$, which proves $A_{T,U}\le CL$.
+\end{proof}
+
+\subsection{From counting measures to the real entire function}
+
+\begin{lemma}[Completed-xi product with multiplicities]
+\label{lem:zeta-product-limit}
+Assume RH.  Almost surely in $U$,
+\begin{equation}
+ f_{T,U}(z)=\frac{\Xi(U+cz)}{\Xi(U)}
+ =\operatorname{PV}\prod_{x\in\mu_{T,U}}(1-z/x),
+ \label{eq:zeta-PV-product}
+\end{equation}
+where the principal value is symmetric in $x$ and factors repeat
+according to multiplicity.  For $B>\max(2R,2)$, set
+$P_{T,U,B}(z)=\prod_{|x|\le B}(1-z/x)$.  There is an analytic
+$E_{T,U,B}$ on $|z|\le R$ such that
+$f_{T,U}=P_{T,U,B}e^{E_{T,U,B}}$ and
+\begin{equation}
+ \sup_{|z|\le R}|E_{T,U,B}(z)|
+ \le C_R\left\{A_{T,U}B^{-1/6}
+               +\frac{\log(3+B)}B+\frac1L\right\}.
+ \label{eq:zeta-product-tail}
+\end{equation}
+Under \eqref{eq:zeta-GUE}, $f_{T,U}\Longrightarrow S$ locally uniformly
+as an entire function.
+\end{lemma}
+
+\begin{proof}
+The even Hadamard product of $\Xi$ has no Gaussian or linear
+exponential factor.  Dividing its values at $U+cz$ and $U$ gives
+the product in \eqref{eq:zeta-PV-product}, first with a cutoff
+symmetric in the original ordinate $\gamma$.  For fixed $T,U,R$,
+recentering that cutoff changes its logarithm by
+$O_{T,U,R}(\log b/b)$ as the original cutoff $b\to\infty$:
+the difference consists of two intervals of bounded length at
+distance comparable to $b$, containing $O_{T,U}(\log b)$ zeros,
+and each logarithmic factor is $O_{T,U,R}(b^{-1})$.
+This proves the centred principal-value identity.  The exceptional
+heights with $\Xi(U)=0$ have Lebesgue measure zero.
+
+For $|x|>B$, choose the branch of
+$g_z(x)=\log(1-z/x)$ that vanishes at $z=0$.
+Uniformly on $|z|\le R$, $|g_z(x)|\le C_R/|x|$ and
+$|\partial_xg_z(x)|\le C_R/x^2$.  Stieltjes integration by parts
+and \eqref{eq:zeta-envelope} therefore give
+\[
+ \sup_{|z|\le R}
+ \left|\int_{|x|>B}g_z(x)\,dD_U(x)\right|
+ \le C_R A_{T,U} B^{-1/6}.
+\]
+For the profile term write $g_z(x)=-z/x+O_R(x^{-2})$.
+The quadratic remainder contributes at most
+$C_R\log(3+B)/B$, since $\rho_U(x)\le C\log(3+|x|)$.
+The linear term has the following uniform bound:
+\begin{align*}
+ 0\le\operatorname{PV}\int_{|x|>B}\frac{\rho_U(x)}x\,dx
+ &\le\frac1L\int_0^\infty
+       \log\left|\frac{1+y}{1-y}\right|\frac{dy}{y}
+   =\frac{\pi^2}{2L}.
+\end{align*}
+Indeed, for $x>0$, the difference
+$\rho_U(x)-\rho_U(-x)$ is nonnegative.  Before truncation of the
+negative logarithm it is bounded by
+$L^{-1}\log|(U+cx)/(U-cx)|$; replacing a negative logarithm by zero
+only decreases this difference.  Substitute $y=cx/U$.  The last
+integral equals $\pi^2/2$ by expanding on $(0,1)$ and applying
+$y\mapsto1/y$ on $(1,\infty)$.  The discrepancy and profile bounds
+prove \eqref{eq:zeta-product-tail}.
+
+For fixed $B$, finite products are continuous under vague convergence
+of integer-valued measures whenever zero and the two boundary points
+are not atoms of the limiting measure.  To see this directly, isolate
+each limiting atom in a small interval avoiding these three points.
+The total integer mass of each interval eventually agrees with its
+limiting mass, and its factors converge as a finite polynomial.
+This argument allows multiple approximating roots.  The sine process
+has no atom at any prescribed point.  Thus \eqref{eq:zeta-GUE} gives
+$P_{T,U,B}\Longrightarrow\prod_{y\in\mathcal S,\,|y|\le B}(1-z/y)$.
+The latter products converge locally uniformly to $S$ as $B\to\infty$
+\cite{CNN2014}.  Lemma~\ref{lem:zeta-envelope} and
+\eqref{eq:zeta-product-tail} make the remaining exponential tails
+uniformly small in probability, first as $T\to\infty$ and then as
+$B\to\infty$.  Tightness of the finite-product suprema on each
+compact set and the converging-together argument finish the proof.
+\end{proof}
+
+The completed-xi identity avoids a spatially varying phase correction.
+Under RH, $f_{T,U}$ is real Laguerre--P\'olya with no Gaussian
+factor, and $f_{T,U}(0)=1$.  The exact microscopic heat relation is
+\begin{equation}
+ \frac{\Xi_{t_{T,\kappa}}(U+cz)}{\Xi(U)}
+ =\mathcal H_{\kappa/(4\pi^2)} f_{T,U}(z).
+ \label{eq:zeta-exact-heat}
+\end{equation}
+Its sign and factor follow from
+$-(t_{T,\kappa}/4)c^{-2}=\kappa/(4\pi^2)$.
+Lemma~\ref{lem:LP-heat-continuity}, applied after a Skorokhod coupling,
+now gives the asserted functional limit.  The next two estimates
+justify passage to expectations of zero counts.
+
+\subsection{A nonreal anchor and heated count moments}
+
+Set
+\[
+ q_U(z)=\frac{\Xi(U+cz)}{\Xi(U+ci)},\qquad q_U(i)=1.
+\]
+RH makes the denominator nonzero for every real $U$.  This is a
+spatially constant normalisation, so heat commutes with it and its
+heated zero sets are exactly the zero sets in
+\eqref{eq:zeta-exact-heat}.
+
+\begin{lemma}[Anchored entire growth]
+\label{lem:zeta-anchored-growth}
+For $R=1+|z|$ and $A=A_{T,U}$,
+\begin{equation}
+ \log|q_U(z)|\le C R\{\log^2(3+R)+A\}.
+ \label{eq:zeta-anchored-growth}
+\end{equation}
+The constant is independent of $T,U$.
+\end{lemma}
+
+\begin{proof}
+The canonical product about $i$ is
+\begin{equation}
+ q_U(z)=e^{\ell_U(z-i)}
+       \prod_{x\in\mu_{T,U}}
+          E_1\!\left(\frac{z-i}{x-i}\right),\qquad
+ \ell_U=\operatorname{PV}
+             \int_{\mathbb R}\frac{d\mu_{T,U}(x)}{i-x}.
+ \label{eq:zeta-anchor-product}
+\end{equation}
+There is no quadratic exponential because $\Xi$ has order one.
+The logarithmic derivative follows from its symmetric product by the
+same cutoff argument as in Lemma~\ref{lem:zeta-product-limit}.
+
+First $|\ell_U|\le C(1+A)$.  For the imaginary part, integrate
+$(1+x^2)^{-1}$ against $\rho_U(x)\,dx+dD_U(x)$.
+The profile integral is bounded by
+$\rho_U(x)\le C\log(3+|x|)$; integration by parts bounds the
+discrepancy integral by $CA$.  For the real part the discrepancy
+argument is the same, since $(x/(1+x^2))'$ decays quadratically
+and the boundary term tends to zero.  The profile term is bounded
+using the identity
+\[
+ \operatorname{PV}\int_{\mathbb R}
+       \frac{x}{1+x^2}\log|x+a|\,dx=\pi\arctan a.
+\]
+Differentiation in $a$ and partial fractions give derivative
+$\pi/(1+a^2)$; the value at zero vanishes by symmetry.
+Replacing $\log|x+U/c|+\log(c/(2\pi))$ by
+$\log_+(|U+cx|/(2\pi))$ changes the integral by at most $C/U$:
+the difference is supported on $|U+cx|<2\pi$, where
+$|x/(1+x^2)|\le Cc/U$, and its logarithmic integral is $O(c^{-1})$.
+The factor $1/L$ in $\rho_U$ preserves a uniform bound.
+
+Let $M(v)=\mu_{T,U}([-v,v])$.  For $v\ge1$,
+\[
+ M(v)\le Cv\log(3+v)+CA(1+v^{5/6}).
+\]
+Split the product in \eqref{eq:zeta-anchor-product} at $|x|=2R$.
+Stieltjes integration gives
+\begin{align*}
+ \sum_{|x|\le2R}|x-i|^{-1}
+     &\le C\{\log^2(3+R)+A\},\\
+ \sum_{|x|>2R}|x-i|^{-2}
+     &\le C\frac{\log(3+R)}R+CA R^{-7/6}.
+\end{align*}
+For the inner product use $\log|E_1(w)|\le2|w|$; for the outer
+product use $\log|E_1(w)|\le|w|^2/2$.
+Together with the bound on $\ell_U$, these prove
+\eqref{eq:zeta-anchored-growth}.
+\end{proof}
+
+\begin{lemma}[All fixed moments of heated local counts]
+\label{lem:zeta-count-moments}
+Assume RH.  Let $Z_{T,U,s}(D_r)$ count all zeros of
+$\mathcal H_s q_U$ in $D_r=\{|z|\le r\}$, with multiplicity.
+For fixed $K,r>0$,
+\begin{equation}
+ Z_{T,U,s}(D_r)\le C_{K,r}(1+A_{T,U}^2),\qquad 0\le s\le K.
+ \label{eq:zeta-count-bound}
+\end{equation}
+Consequently, for every fixed $p>0$,
+\begin{equation}
+ \sup_{T\ge T_0,\ 0\le s\le K}
+       \mathbb E Z_{T,U,s}(D_r)^p\le C_{K,r,p}.
+ \label{eq:zeta-count-moments}
+\end{equation}
+No GUE assumption is used in these estimates.
+\end{lemma}
+
+\begin{proof}
+Write $F_s=\mathcal H_s q_U$ and
+$M_R(F_s)=\max_{|z|\le R}|F_s(z)|$.
+The function $\phi(R)=R\log^2(3+R)$ satisfies
+$\phi(x+y)\le C\{\phi(x)+\phi(y)\}$ for $x,y\ge1$.
+Gaussian averaging of \eqref{eq:zeta-anchored-growth}, together with
+$Ay\le\varepsilon y^2+A^2/(4\varepsilon)$ and
+$\phi(y)\le\varepsilon y^2+C_\varepsilon$, yields
+\begin{equation}
+ \log M_R(F_s)
+ \le C_K\{1+A^2+R\log^2(3+R)+AR\},
+ \qquad R\ge1,\quad 0\le s\le K.
+ \label{eq:zeta-heat-growth}
+\end{equation}
+Choose the total quadratic absorption to be smaller than
+$y^2/(8K)$ against the heat Gaussian of variance $2s$.
+
+The original and heated functions have minimal quadratic growth.
+Inverse imaginary heat therefore gives the exact identity
+\[
+ 1=q_U(i)=\mathbb E_G F_s(i+i\sqrt{2s}\,G).
+\]
+For completeness, apply Fubini to the independent real and imaginary
+Gaussians defining the right side.  Their combination is a circular
+complex Gaussian; the analytic mean-value property makes its average
+of $q_U$ equal to $q_U(i)$.  Minimal quadratic growth justifies both
+integrals and their interchange.
+
+Choose $R_A=C'_K(1+A)$ with $C'_K$ sufficiently large.
+For $|y|>R_A-1$, the bound \eqref{eq:zeta-heat-growth} at $i+iy$
+is at most $y^2/(8K)$.  The terms $A^2$ and $A|y|$ are absorbed
+by the choice of $C'_K$, and $\phi(|y|)/y^2\to0$ handles the
+remaining term.  For $s>0$ the part of the inverse Gaussian
+integral outside this range has absolute value at most
+\[
+ \int_{|y|>R_A-1}
+   \frac{e^{-y^2/(4s)}}{\sqrt{4\pi s}}e^{y^2/(8K)}\,dy
+ \le2\sqrt2\,e^{-(R_A-1)^2/(8K)}<\tfrac12.
+\]
+Hence $M_{R_A}(F_s)\ge1/2$.  At $s=0$ the same assertion follows
+from $q_U(i)=1$.
+
+Increase $R_A$ so that $R_A\ge\max(r,2)$, and choose a point
+where $|F_s|$ attains its maximum on $D_{R_A}$.
+Every zero in $D_r$ is within distance $2R_A$ of this point.
+Jensen's formula with outer radius $4R_A$ gives
+\[
+ Z_{T,U,s}(D_r)\log2
+ \le\log M_{5R_A}(F_s)+\log2
+ \le C_{K,r}(1+A^2).
+\]
+Here $R_A\le C_{K,r}(1+A)$ and
+$A\log^2(3+A)\le C(1+A^2)$.
+This proves \eqref{eq:zeta-count-bound};
+Lemma~\ref{lem:zeta-envelope} then gives all the stated moments.
+\end{proof}
+
+\subsection{Local limits, expectations and the dyadic density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeta-fixed-heat}]
+Lemma~\ref{lem:zeta-product-limit}, the exact identity
+\eqref{eq:zeta-exact-heat}, and
+Lemma~\ref{lem:LP-heat-continuity} prove
+\eqref{eq:zeta-heated-functional-limit}, jointly on compact heat
+intervals.  More explicitly, on a Skorokhod representation the
+unheated entire functions converge locally uniformly almost surely.
+They are real Laguerre--P\'olya, equal one at zero, and have no
+Gaussian factor, as does their limit $S$.  The heat-continuity lemma
+therefore applies pathwise.
+
+The argument principle gives convergence of the complex zero
+measures.  Proposition~\ref{prop:sine-heat-simple} gives simplicity
+of all limiting zeros at every prescribed heat.  Conjugation
+symmetry then yields convergence of real zero measures: a simple
+real limiting zero has exactly one nearby approximating zero,
+which must be real.  The limiting real zero process is stationary
+and has finite local mean, so it has no atom at any prescribed
+endpoint.  The count bounds in
+Lemma~\ref{lem:zeta-count-moments} give uniform integrability of
+every fixed power of every bounded local count.  Distributional
+count convergence thus implies convergence of all stated count
+moments and of local first-moment measures.
+
+Let $C_{T,U,\kappa}$ count real zeros of
+$\Xi_{t_{T,\kappa}}$ in $(U,U+c]$.  The expected limiting count
+on $(0,1]$ is $r(\kappa)$ by \eqref{eq:survival-intensity}, so
+\[
+ \frac1T\int_T^{2T}C_{T,U,\kappa}\,dU
+ \longrightarrow r(\kappa).
+\]
+Fubini compares this average with $cR_T(\kappa)/T$.
+Their difference is bounded by $c/T$ times the number of real
+heated zeros within distance $c$ of the two endpoints.
+At each endpoint, the deterministic estimate $A_{T,U}\le CL$
+and \eqref{eq:zeta-count-bound} bound that number by
+$C_\kappa L^2$.  Consequently
+\[
+ \frac{cR_T(\kappa)}T
+ =r(\kappa)+o_\kappa(1)+O_\kappa(L/T).
+\]
+The conditional $o_\kappa(1)$ has no asserted rate.
+Finally the Riemann--von Mangoldt formula gives
+\[
+ \frac cT\{N(2T)-N(T)\}=1+O(L^{-1})
+\]
+with an absolute constant.  This proves
+\eqref{eq:zeta-surviving-fraction}.
+\end{proof}
+
+\begin{corollary}[Conditional large-heat end for xi]
+\label{cor:zeta-large-heat}
+Assume RH and \eqref{eq:zeta-GUE}.  With the order of limits
+$T\to\infty$ first and $\kappa\to\infty$ second,
+\begin{equation}
+ \lim_{\kappa\to\infty}\lim_{T\to\infty}
+ \sqrt\kappa\,
+     \frac{R_T(\kappa)}{N(2T)-N(T)}=c_{\rm crit}.
+ \label{eq:zeta-large-heat-density}
+\end{equation}
+The local complex and real zero measures in the coordinate
+\begin{equation}
+ v=U+\frac{\sqrt{2\kappa}}Lz
+ \label{eq:zeta-large-coordinate}
+\end{equation}
+converge jointly, in the same iterated sense, to the complex and real
+zero measures of $\mathcal G$ in Theorem~\ref{thm:main-process}.
+Their first-moment measures also converge against every fixed
+continuous compactly supported complex-plane or real-line test.
+\end{corollary}
+
+\begin{proof}
+For each fixed $\kappa$, Theorem~\ref{thm:zeta-fixed-heat}
+identifies the limiting fraction with $r(\kappa)$.
+Theorem~\ref{thm:main-cue} gives
+$\sqrt\kappa\,r(\kappa)\to c_{\rm crit}$.
+For the point-process statement, put
+$b_\kappa=\sqrt{2\kappa}/(2\pi)$.
+At each fixed positive heat, both the zeta process in
+\eqref{eq:zeta-large-coordinate} and the CUE process in
+Theorem~\ref{thm:main-process} have the same inner limit,
+the zeros of $S_\kappa(b_\kappa z)$.
+Theorem~\ref{thm:cue-survival} and
+Theorem~\ref{thm:zeta-fixed-heat} identify their first-moment
+measures as well.  The subsequent large-heat limit is therefore
+exactly the process and first-moment limit of
+Theorem~\ref{thm:main-process}.  No bound uniform in $\kappa$ is
+needed to identify these fixed-heat inner limits.
+\end{proof}
+
+RH is used to make the original xi functions real Laguerre--P\'olya
+and to make the nonreal anchor zero-free.  Full GUE is used only for
+the original local point-process limit.  The analytic tails and all
+fixed-heat count moments are supplied separately by the preceding
+estimates.  Pair correlation alone supplies none of the required
+full point-process convergence.
+
+The denominator in \eqref{eq:zeta-surviving-fraction} is the
+original xi zero count, not a count in an unbounded complex strip
+after heat.  These results make no simultaneous claim for an
+arbitrary growth rate $\kappa=\kappa(T)$, and no assertion for a
+prescribed short height window.  Dobner's fixed-negative-time
+approximation \cite[Theorem~4 and equation~(14)]{Dobner} concerns a
+different order of limits; its error is not asserted uniformly in
+the shrinking time used here.  No bound on the de Bruijn--Newman
+constant is involved.

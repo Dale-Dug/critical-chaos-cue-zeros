@@ -1,0 +1,88 @@
+\section{Exceptional prefixes and marked-count transfer}
+\label{sec:exceptional-prefixes}
+
+The actual Haar count estimates needed here were proved in
+Section~\ref{sec:cnt-polynomial}, without any Gaussian approximation
+or limiting point process. A fixed compact set in the large-heat
+coordinate $\theta=sz$, $s=\sqrt{2\kappa}/N$, maps into a disk of
+radius $C_D\sqrt\kappa$ in the unfolded coordinate
+$u=N\theta/(2\pi)$. It is therefore covered by
+Theorem~\ref{thm:cnt-polynomial}, whose radius is
+$C_D\sqrt{1+\kappa}$.
+
+\begin{corollary}[Exceptional prefix events]\label{cor:cnt-bad-prefix}
+For arbitrary events $E_{N,\kappa}$, every $p>1$, and fixed $C>0$,
+\begin{equation}\label{eq:cnt-holder}
+ \mathbb E\left[
+ Z_{N,\kappa/(4\pi^2)}(C\sqrt{1+\kappa})\mathbf1_{E_{N,\kappa}}
+ \right]
+ \le C_{p,C}(1+\kappa)\mathbb P(E_{N,\kappa})^{1-1/p}.
+\end{equation}
+If $\limsup_{N\to\infty}\mathbb P(E_{N,\kappa})
+\le C(1+\kappa)^Be^{-c\kappa}$ with fixed $B,c,C>0$, their
+contribution to the expected local complex or real count vanishes
+as $\kappa\to\infty$ after $N\to\infty$.
+\end{corollary}
+\begin{proof}
+Apply H\"older and Theorem~\ref{thm:cnt-polynomial}. No independence
+is used. Counts on smaller compact sets and real-zero counts are
+bounded by the complex-disk count.
+\end{proof}
+
+\begin{lemma}[Rotationally averaged marked-count transfer]
+\label{lem:cnt-marked-tv}
+Let two laws of a prefix $p$ and a nonzero degree-$N$ polynomial $Q$
+be jointly rotation invariant, with total-variation distance at most
+$\epsilon_N$. Both heated laws retain this invariance. Let
+$D\subset\mathbb C$ be a fixed bounded Borel set, and write
+$L_D=\sup_{z\in D}\operatorname{Re}z-\inf_{z\in D}\operatorname{Re}z$.
+Take $s>0$ with $sL_D<2\pi$. For a centre $\theta$, let
+$Z_Q(\theta+sD)$ count the roots whose complex angular coordinates
+belong to $\theta+sD$, with multiplicity. Let $b(p,\theta)\in[0,1]$
+be any measurable equivariant prefix mark: rotating the prefix and
+the polynomial together shifts its centre in the same way as the
+root-count window. Then
+\begin{equation}\label{eq:cnt-marked-tv}
+ \left|\mathbb E_1[b(p,0)Z_Q(sD)]
+       -\mathbb E_2[b(p,0)Z_Q(sD)]\right|
+ \le \frac{NL_Ds}{2\pi}\,\epsilon_N.
+\end{equation}
+In particular, for $s=\sqrt{2\kappa}/N$ and the established suffix
+bound $\epsilon_N\le C/\sqrt K$, the error is
+$O_D(\sqrt\kappa/\sqrt K)$. It vanishes in the matrix-size-first
+limit at every fixed $\kappa$ when $K/N$ stays bounded below.
+\end{lemma}
+
+\begin{proof}
+For each configuration define
+\[
+ T(p,Q)=\frac1{2\pi}\int_0^{2\pi}
+ b(p,\theta)Z_Q(\theta+sD)\,d\theta.
+\]
+Each nonzero root has a fixed imaginary angular coordinate and one
+real angular coordinate modulo $2\pi$. The set of centres for which
+it belongs to the window has length at most $sL_D$. The condition
+$sL_D<2\pi$ prevents counting two logarithmic representatives of
+one root in a window. Since there are at most $N$ roots,
+$0\le T\le NL_Ds/(2\pi)$. This bound applies equally to a real
+interval or to a planar domain; roots failing its imaginary-coordinate
+condition simply do not contribute. Rotation invariance and mark
+equivariance give, for each of the two laws,
+$\mathbb ET=\mathbb E[b(p,0)Z_Q(sD)]$.
+For a nonnegative functional bounded by $M$, the difference of its
+expectations is at most $M$ times total variation. Apply this with
+$M=NL_Ds/(2\pi)$ to obtain \eqref{eq:cnt-marked-tv}.
+\end{proof}
+
+The original and Gaussian-suffix laws meet the joint invariance
+hypothesis: their innovations are circular, the independent terminal
+phase is uniform, and the coefficient heat multiplier commutes with
+rotation. Their prefixes have the same law. An arbitrary event at
+centre zero is allowed by taking its rotated copies as the mark
+$b(p,\theta)$. Thus Corollary~\ref{cor:cnt-bad-prefix} and
+Lemma~\ref{lem:cnt-marked-tv} also remove exceptional-prefix
+contributions to Gaussian-suffix expected counts in the iterated
+limit. No count moments for that auxiliary ensemble are inferred from
+total variation, and no independence between the mark and zeros is
+needed.
+

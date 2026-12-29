@@ -1,0 +1,12 @@
+{
+  "N": 256,
+  "K": 64,
+  "samples": 12000,
+  "seed": 2026122924,
+  "prefix": "Phi_K*=1",
+  "abs_square_mean": 1.0075759000173388,
+  "abs_fourth_mean": 2.292373386426966,
+  "real_characteristic_at_1": 0.6078670647698445,
+  "standard_error": 0.00413830905854091,
+  "gaussian_target": 0.6065306597126334
+}

@@ -1,0 +1,274 @@
+\section{An exact Rice identity for a random control measure}
+\label{sec:rice}
+The fixed-heat construction gives a deterministic survival curve. To
+identify its far end, the next three sections describe the random
+control measure and its Gaussian convolution. The finite-matrix
+argument then derives this field from the Haar polynomial itself.
+
+Two positive measures are identified projectively if one is a positive scalar
+multiple of the other. A random measure is projectively stationary if its
+projective law is invariant under translation; projective scale invariance
+is defined similarly. Multiplying the control measure by a scalar only
+multiplies its conditional Gaussian field by the square root of that scalar,
+so it leaves all zeros unchanged.
+
+Let $M$ be an almost surely nonzero positive Radon measure with full support,
+and assume
+\begin{equation}\label{eq:G}
+ \int_\R(1+|y|^m)e^{-a y^2}M(dy)<\infty
+ \quad(a>0,\ m=0,1,2,\ldots).
+\end{equation}
+Conditional on $M$, let $W_M$ be real Gaussian white noise with covariance
+measure $M$, and set
+\begin{align}
+ F_s(x)&=\int_\R e^{-(x-y)^2/(2s^2)}W_M(dy),\qquad s>0,\label{eq:linefield}\\
+ A_s(x)&=\int_\R e^{-(x-y)^2/s^2}M(dy),\qquad
+ \nu_{s,x}(dy)=\frac{e^{-(x-y)^2/s^2}M(dy)}{A_s(x)},\\
+ V_s(x)&=\frac2{s^2}\Var_{\nu_{s,x}}Y,\qquad
+ c_s=\E\sqrt{V_s(0)}.\label{eq:V}
+\end{align}
+
+\begin{theorem}[Stationary model identity]\label{thm:stationary}
+Assume \eqref{eq:G}, full support and projective stationarity. The field
+\eqref{eq:linefield} has an analytic version and almost surely simple real
+zeros. Its mean real-zero density is
+\begin{equation}\label{eq:rho}
+ \rho_s=\frac{c_s}{\sqrt2\pi s}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:defect}
+ \E V_s(0)=1,\qquad
+ 0<c_s\le1,\qquad
+ 1-c_s=\frac12\E(\sqrt{V_s(0)}-1)^2.
+\end{equation}
+Equality $c_s=1$ holds precisely when $M(dy)=Ce^{a y}dy$ almost surely,
+for finite random $a$ and positive random $C$. If ordinary stationarity or
+projective scale invariance is also imposed, equality is equivalent to
+$a=0$ almost surely. Under projective scale invariance, $c_s$ is independent
+of $s$.
+\end{theorem}
+
+\begin{proof}
+For fixed $M$, the Gaussian kernels and all their complex derivatives have
+squared absolute values bounded on any fixed complex disk by
+$C(1+|y|^m)e^{-a y^2}$, with constants depending on the disk and $s$.
+Condition \eqref{eq:G} therefore gives an analytic Gaussian version.
+Full support makes the value/derivative covariance matrix positive definite
+at every real point. Its smallest eigenvalue has a positive minimum on a
+fixed compact interval. To exclude a double zero, restrict to the event
+$\sup|F_s''|\le K$ and cover the interval by a mesh of width $\delta$.
+A double zero forces value and derivative at a neighbouring endpoint to
+have absolute values at most $K\delta^2/2$ and $K\delta$.
+The bounded joint Gaussian density and the union bound give probability at
+most $C_{M,s,I}K^2\delta^2$. Let $\delta\downarrow0$ and then
+$K\uparrow\infty$.
+
+Conditional covariance differentiation and the one-point Rice formula give
+\begin{equation}\label{eq:conditionalrice}
+ \rho_s(x\mid M)=\frac1\pi
+ \sqrt{\frac{\Var(F_s'(x)\mid M)}{A_s(x)}
+ -\frac{\Cov(F_s(x),F_s'(x)\mid M)^2}{A_s(x)^2}}
+ =\frac{\sqrt{\Var_{\nu_{s,x}}Y}}{\pi s^2}.
+\end{equation}
+Tonelli permits averaging this nonnegative intensity. Its finiteness will
+follow from the next identity, so no integrability assumption is hidden in
+this step.
+
+Write $h_s=\log A_s$. Direct differentiation yields
+\begin{equation}\label{eq:hessian}
+ h_s'(x)=\frac2{s^2}(\E_{\nu_{s,x}}Y-x),\qquad
+ h_s''(x)=\frac2{s^2}(V_s(x)-1)\ge-\frac2{s^2}.
+\end{equation}
+Both $h_s'$ and $V_s$ are invariant under scalar changes of $M$, hence are
+stationary in law. If finite real random variables $X,Y$ have the same law,
+then
+\[
+ \E(Y-X)_+=\E(X-Y)_+
+\]
+as extended nonnegative quantities: integrate
+$\Pp(X\le u<Y)=\Pp(Y\le u<X)$ over $u\in\R$.
+For $X=h_s'(0)$ and $Y=h_s'(t)$, \eqref{eq:hessian} gives
+$Y-X\ge-2t/s^2$. Its negative part is bounded, so the preceding equality
+gives $\E(Y-X)=0$, without requiring $\E|X|<\infty$.
+Using \eqref{eq:hessian}, Tonelli and stationarity now gives
+\[
+ \frac{2t}{s^2}
+ =\E\left[Y-X+\frac{2t}{s^2}\right]
+ =\frac2{s^2}\E\int_0^t V_s(x)\,dx
+ =\frac{2t}{s^2}\E V_s(0).
+\]
+This proves the first identity in \eqref{eq:defect}. Jensen proves $c_s\le1$;
+expanding the square proves the exact defect. Full support gives $V_s>0$.
+
+If $c_s=1$, the defect identity, stationarity and continuity force
+$V_s(x)=1$ at every $x$, almost surely. Thus $h_s(x)=a x+b$.
+The moment-generating function of the finite measure
+$e^{-y^2/s^2}M(dy)$ is then that of a shifted Gaussian. Uniqueness of that
+moment-generating function gives $M(dy)=Ce^{a y}dy$. Conversely this
+exponential density has Gaussian-weighted variance $s^2/2$.
+Under ordinary stationarity, $h_s(n)$ and $h_s(0)$ have the same law,
+so $(h_s(n)-h_s(0))/n\to0$ in probability, forcing $a=0$.
+Under projective scale invariance, the finite random slope $a$ has the same
+law as every positive scalar multiple of itself, again forcing $a=0$.
+Finally, substituting $y=su$ in \eqref{eq:V} proves that scale invariance
+makes the law of $V_s(0)$ independent of $s$.
+\end{proof}
+
+The equality qualification matters. Projective stationarity alone admits
+the nonconstant densities $Ce^{a y}dy$. Strict suppression follows for the
+critical law constructed next, not merely from labelling a measure random.
+
+\begin{corollary}[Convergence of model intensities]\label{cor:modelui}
+Let $M_n$ satisfy the hypotheses of Theorem~\ref{thm:stationary}. If their
+Gaussian-weighted first and second moment ratios converge jointly in law
+to those of $M$, then $c_n\to c$. Indeed $V_n\Rightarrow V$ and
+$\E(\sqrt{V_n})^2=1$, giving uniform integrability of $\sqrt{V_n}$.
+\end{corollary}
+
+For a fixed periodic positive measure on the line the same calculation,
+integrated over a period, gives the deterministic identity
+$\operatorname{av}_x V_s(x)=1$. This is the identity tested by the numerical
+periodic-lift calculation. One noise on the circle requires the genuinely
+periodic kernel treated in Section~\ref{sec:circular-model}.
+
+\section{The canonical critical measure on the line}\label{sec:canonical-measure}
+The published inputs are existence, nontriviality, full support and
+atomlessness of one-dimensional critical chaos, together with all moments
+of interval masses of order $q<1$, including every negative moment
+\cite{DRSV1,DRSV2}. The exact log-plus covariance is covered by the
+extension in \cite{DRSV2}; critical scaling is also proved explicitly in
+\cite[Proposition 30]{BKN}. Mollifier uniqueness follows from \cite{JS,JSW}.
+For $R\ge1$ put $I_R=[-R,R]$ and use the positive-definite covariance
+\begin{equation}\label{eq:covR}
+ C_R(x,y)=\frac12\log_+\frac{2R}{|x-y|}.
+\end{equation}
+The parameter is critical for $e^{2X_R}$, since $\sqrt2X_R$ has unit
+logarithmic singularity and critical parameter $\sqrt2$. Let
+\begin{equation}\label{eq:muR}
+ \mu_R(dx)=\lim_{\epsilon\downarrow0}\sqrt{\log(1/\epsilon)}
+ e^{2X_{R,\epsilon}(x)-2\E X_{R,\epsilon}(x)^2}\,dx
+\end{equation}
+in local weak convergence in probability. Common deterministic
+normalisations cancel throughout.
+If $R_2>R_1$, the covariance difference on $I_{R_1}$ is the constant
+$\tfrac12\log(R_2/R_1)$. Adding an independent scalar Gaussian gives
+\begin{equation}\label{eq:restriction}
+ \mu_{R_2}|_{I_{R_1}}\overset d=
+ e^{2\Omega-2\E\Omega^2}\mu_{R_1}|_{I_{R_1}},\qquad
+ \E\Omega^2=\tfrac12\log(R_2/R_1).
+\end{equation}
+The laws of $\mu_R/\mu_R(I_1)$ therefore have consistent restrictions.
+The projective-limit theorem on the standard Borel spaces of Radon measures
+constructs a whole-line random measure $M$, normalised by $M(I_1)=1$.
+An integer exhaustion suffices; atomlessness removes boundary ambiguity.
+Translation preserves \eqref{eq:covR}, and for $a>0$
+\[
+ X_R(ax+b)\overset d=X_{R/a}(x),\qquad
+ \mu_R(a\,dx+b)\overset d=a\mu_{R/a}(dx).
+\]
+The change of mollification scale contributes a square-root logarithmic
+factor tending to one. Choose $R$ to contain any prescribed finite family
+of compact sets and their images, then divide by the mass of the image of
+$I_1$. Equation~\eqref{eq:restriction} proves invariance of the projective
+law under every $x\mapsto ax+b$, $a>0$. Normalising by an interval mass
+does not reweight probability by that mass. The observation point is not
+chosen from chaos mass.
+
+\subsection{A tail bound sufficient for Gaussian windows}
+For $0<\epsilon\le1$, exact scaling within $I_1$ gives
+\begin{equation}\label{eq:scaling}
+ \mu_1(\epsilon\,du)\overset d=
+ \epsilon^2e^{2\Omega_\epsilon}\mu_1'(du),\qquad
+ \E\Omega_\epsilon^2=\tfrac12\log(1/\epsilon),
+\end{equation}
+with the primed measure independent and identically distributed. For
+$p>0$ and $0<q<1$ this implies
+\begin{equation}\label{eq:moments}
+ \E\mu_1(I_\epsilon)^{-p}=C_p\epsilon^{-2p-p^2},\qquad
+ \E\mu_1(I_\epsilon)^q
+ =\epsilon^{2q-q^2}\E\mu_1(I_1)^q,
+\end{equation}
+where $C_p=\E\mu_1(I_1)^{-p}<\infty$.
+Since $\mu_R(R\,du)$ has law $R\mu_1(du)$, for $0<q<1/2$,
+\begin{align}
+ \E M(I_R)^q
+ &=\E\left[\frac{\mu_1(I_1)}{\mu_1(I_{1/R})}\right]^q\nonumber\\
+ &\le(\E\mu_1(I_1)^{2q})^{1/2}
+       (\E\mu_1(I_{1/R})^{-2q})^{1/2}
+ \le C_qR^{2q+2q^2}.\label{eq:massmoment}
+\end{align}
+For $q=1/4$, Markov gives $\Pp(M(I_R)>R^3)\le C R^{-1/8}$,
+summable for $R=2^n$. Borel--Cantelli and monotonicity prove
+\begin{equation}\label{eq:growth}
+ M([-R,R])\le C(M)(1+R)^3\quad(R\ge0),\quad\hbox{almost surely}.
+\end{equation}
+This proves \eqref{eq:G} and integrability of $|y|^{-4}$ away from the origin.
+
+\begin{theorem}[A strict critical-chaos constant]\label{thm:critical}
+For the constructed projective law, set
+\begin{equation}\label{eq:constant}
+ c_{\rm crit}=\E\sqrt{2\Var_\nu Y},\qquad
+ \nu(dy)=\frac{e^{-y^2}M(dy)}{\int e^{-u^2}M(du)}.
+\end{equation}
+Then $0<c_{\rm crit}<1$. The line field has mean zero density exactly
+$c_{\rm crit}/(\sqrt2\pi s)$ for every $s>0$ and satisfies
+\eqref{eq:defect} with $V=2\Var_\nu Y$.
+\end{theorem}
+\begin{proof}
+The hypotheses of Theorem~\ref{thm:stationary} have been verified. If the
+projective law were Lebesgue almost surely, then
+$\mu_1(I_\epsilon)=\epsilon\mu_1(I_1)$ almost surely.
+Its $q$th moment would scale as $\epsilon^q$, contradicting
+\eqref{eq:moments} for $0<q<1$. Scale invariance and the equality
+characterisation force strict inequality.
+\end{proof}
+
+\subsection{Circular representation of the projective measure}\label{sec:circle}
+Let $\mu_\circ$ be the critical circular chaos of the generalised field
+\begin{equation}\label{eq:circlefield}
+ X(\theta)=\Rea\sum_{k\ge1}\frac{Z_ke^{ik\theta}}{\sqrt k},\qquad
+ \E|Z_k|^2=1,\quad\E Z_k^2=0,
+\end{equation}
+where the $Z_k$ are independent complex normals. Its covariance is
+$-\tfrac12\log|e^{i\theta}-e^{i\phi}|$.
+The critical Fourier approximation is
+$\sqrt{\log K}\exp(2X_K-\sum_{k\le K}1/k)\,d\theta$.
+Its convergence and identification with mollifier chaos follow from
+\cite[Theorem 1.3]{JS}; an extra constant Gaussian mode only changes a scalar.
+
+\subsection{The stereographic factor}
+Suppose two centred Gaussian fields have covariances
+$C_2(x,y)=C_1(x,y)+g(x)+g(y)$ on a bounded interval, with $g$ smooth.
+Their critical Wick measures at exponent two satisfy
+\begin{equation}\label{eq:gauge}
+ [\mu_2]=[e^{-4g(x)}\mu_1(dx)].
+\end{equation}
+Take a smooth density $\psi$ of integral one, put $S_i=X_i(\psi)$ and
+$Y_i=X_i-S_i$. The fields $Y_1,Y_2$ have identical laws. At the
+regularised level, and hence in the limit,
+\[
+ \mu_{X_i}(dx)=e^{2S_i-2\E S_i^2}
+ e^{-4\Cov(Y_i(x),S_i)}\mu_{Y_i}(dx).
+\]
+The difference in the second covariance is $g(x)-g(\psi)$; all remaining
+factors are scalars. This proves \eqref{eq:gauge}. Subtracting a correlated
+Gaussian constant without its Wick correction would be wrong.
+
+Under $\theta=2\arctan x$, the circle covariance becomes
+\[
+ -\tfrac12\log|x-y|-\tfrac12\log2
+ +\tfrac14\log(1+x^2)+\tfrac14\log(1+y^2).
+\]
+On a bounded interval, \eqref{eq:gauge} contributes $(1+x^2)^{-1}$ relative
+to \eqref{eq:covR}. The Jacobian contributes $2/(1+x^2)$. Therefore
+\begin{equation}\label{eq:stereo}
+ [\mu_\circ(d(2\arctan x))]=[(1+x^2)^{-2}M(dx)].
+\end{equation}
+Transported smooth regularisations and ordinary mollifiers satisfy the
+bounded covariance-difference and off-diagonal convergence hypotheses of
+\cite[Theorem 1.1]{JS}. Their square-root logarithmic factors have ratio
+tending to one on compact sets. The right side of \eqref{eq:stereo} has
+finite mass by \eqref{eq:growth}. Projective identification on all bounded
+intervals extends to the circle after total-mass normalisation; the omitted
+antipodal point has zero mass.
+

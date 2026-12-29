@@ -1,0 +1,705 @@
+\section{The full heat packet and a logarithmic mass estimate}
+\label{sec:heat-bridge}
+
+Put $K=\lfloor N/8\rfloor$, $s=\sqrt{2\kappa}/N$, and $R=Ks$.
+All assertions below take $N\to\infty$ first at each fixed positive
+$\kappa$, and then $\kappa\to\infty$.  Constants may depend on a
+fixed compact set of complex spatial points and on a fixed smooth
+cutoff, but not on the matrix prefix.
+
+Choose a real even $\chi\in C_c^\infty((-1/4,1/4))$ which equals one on
+$[-1/8,1/8]$.  A symmetric central packet has multipliers
+\[
+ b_m^{\rm cen}=e^{-\kappa(m/N-1/2)^2}\chi(m/N-1/2).
+\]
+Its support lies strictly within the exact central covariance range.
+The full packet has $b_m=e^{-\kappa(m/N-1/2)^2}$ for $0\le m\le N-1$.
+
+\begin{lemma}[Extension removes the endpoint tail]\label{lem:heat-symbol}
+Extend the full multiplier to all integer $m$ by
+\[
+ \widetilde b_m=e^{-\kappa(m/N-1/2)^2}\psi(m/N),
+\]
+where $\psi\in C_c^\infty((-1,2))$ is real, one on $[0,1]$, and symmetric
+about $1/2$.  This changes neither the actual full packet nor any
+homogeneous chaos order.  For each integer $q\ge0$ and each compact
+$Z\subset\mathbb C$, the remainder kernel satisfies
+\begin{equation}\label{eq:heat-tail-kernel}
+ |B^{\rm tail}_z(\theta)|
+ \le C_{q,Z}N(1+\kappa)^{C_{q,Z}}e^{-a\kappa}
+       \{1+N d(\theta,s\operatorname{Re}z)\}^{-q},
+ \qquad z\in Z,
+\end{equation}
+for an absolute $a>0$.  The same assertion holds for any fixed number
+of spatial derivatives, after changing the polynomial factor.
+\end{lemma}
+\begin{proof}
+Every homogeneous term of $\Phi_{N-1}^*$ has coefficients only in
+$[0,N-1]$.  Thus arbitrary multiplier values outside that interval
+are invisible, order by order.  The extended remainder symbol is
+smooth, compactly supported, and vanishes on a fixed neighbourhood of
+$m/N=1/2$.  All its fixed derivatives are bounded by
+$C_q(1+\kappa)^{C_q}e^{-a\kappa}$.  The factor from a bounded imaginary
+spatial argument is $e^{O_Z(\sqrt\kappa)}$ and is absorbed by reducing
+$a$.  Poisson summation and repeated integration by parts give
+\eqref{eq:heat-tail-kernel}.  Odd $N$ changes image signs only.
+\end{proof}
+
+Let $W_s(\theta)$ be the scalar-normalised squared-Cauchy weight
+\[
+ W_s(\theta)=\frac{(1-e^{-s})^4}{|1-e^{-s+i\theta}|^4},
+ \qquad I_W=\int W_s(\theta)|p(e^{i\theta})|^2\frac{d\theta}{2\pi}.
+\]
+In local coordinates it is uniformly comparable to $(1+u^2)^{-2}$.
+Use the positive random, prefix-measurable, spatially constant amplitude
+\begin{equation}\label{eq:heat-amplitude}
+ a_{N,\kappa}^2=\frac{2\pi N^2}{\kappa(K+2)}I_W.
+\end{equation}
+
+\begin{lemma}[Full remainder in conditional second moment]
+\label{lem:heat-full-tail}
+For $z$ in a fixed compact set and any fixed number of spatial
+derivatives,
+\begin{equation}\label{eq:heat-full-tail}
+ \frac{\mathbb E(|F^{\rm full}(z)-F^{\rm cen}(z)|^2
+                         \mid p,\psi)}{a_{N,\kappa}^2}
+ \le C_Z(1+\kappa)^{C_Z}e^{-a\kappa}.
+\end{equation}
+The bound includes the deterministic order-zero remainder.
+\end{lemma}
+\begin{proof}
+For any coefficient packet with physical kernel $B$, ordered-tuple
+orthogonality, Parseval and the elementary count
+$(N-K)^{q-1}/(q-1)!$ give
+\[
+ \sum_{q\ge1}\mathbb E|H_q|^2
+ \le\frac{C_c}{K+2}\int|B|^2|p|^2\frac{d\theta}{2\pi},
+ \qquad c=1/8.
+\]
+No central support is needed for this upper bound.  From
+\eqref{eq:heat-tail-kernel}, with $q$ large,
+$|B^{\rm tail}_z|^2\le C N^2\varepsilon_\kappa W_s$, where
+$\varepsilon_\kappa$ denotes a polynomial in $\kappa$ times
+$e^{-a\kappa}$.  This bounds the random remainder by
+$C N^2\varepsilon_\kappa I_W/(K+2)$.
+For the order-zero term use weighted Cauchy--Schwarz:
+\[
+ \left|\int B^{\rm tail}_z p\frac{d\theta}{2\pi}\right|^2
+ \le\left(\int\frac{|B^{\rm tail}_z|^2}{W_s}
+                  \frac{d\theta}{2\pi}\right)I_W
+ \le C N\varepsilon_\kappa I_W.
+\]
+Division by \eqref{eq:heat-amplitude} proves the result.  The two
+conjugate half fields in the terminal projection only change constants.
+\end{proof}
+
+\subsection{From the conditional central theorem to the full field}
+
+The conditioning in this subsection is on
+$\mathcal C_{N,\kappa}=\sigma(\alpha_0,\ldots,\alpha_{K-1},\eta)$.
+Thus $p=\Phi_K^*$ and the terminal phase $\eta=e^{i\psi}$ are fixed
+when a conditional law is considered.  The prefix itself has its
+original Szeg\H{o} law; it is not replaced by a deterministic profile.
+All probability limits in this subsection mean $N\to\infty$ first
+and then $\kappa\to\infty$.
+
+The full real terminal field before amplitude normalisation is
+\[
+ F^{\rm full}(z)=\frac{e^{-i\psi/2}}{i}
+ e^{-iNsz/2}e^{-\kappa/4}P_{N,-\kappa}(e^{isz}).
+\]
+Its central version is obtained by inserting $\chi(m/N-1/2)$ in
+both reflected half-fields of the exact Szeg\H{o} representation.
+For real $z$ a symmetric half-field packet $Y$ contributes
+$2\operatorname{Im}(e^{-i\psi/2}Y)$.
+
+Put $\beta_{N,\kappa}=\pi N^2/\kappa$, and define the centred
+kernel
+\begin{equation}\label{eq:heat-centred-kernel}
+ k_{N,\kappa}(z,u)=\beta_{N,\kappa}^{-1/2}
+ \sum_{m\in\mathbb Z}e^{-\kappa(m/N-1/2)^2}
+ \chi(m/N-1/2)
+ e^{i(m-N/2)s(z-u)}.
+\end{equation}
+Only central indices occur in this sum.  The kernel is real when
+$z,u$ are real, including when $N$ is odd.  Its limiting kernel is
+$k(z,u)=e^{-(z-u)^2/2}$.
+
+\begin{lemma}[Kernel bounds and an anchor packet]
+\label{lem:heat-junction-kernel}
+Fix a compact set $Z\subset\mathbb C$ and an integer $J\ge0$.
+For sufficiently large $\kappa$ and then sufficiently large $N$,
+\begin{equation}\label{eq:heat-junction-envelope}
+ |\partial_z^j k_{N,\kappa}(z,u)|^2
+ \le C_{Z,J,\chi} W_s(su),
+ \quad z\in Z,\quad 0\le j\le J,\quad |u|\le\pi/s.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:heat-junction-kernel-limit}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \sup_{|u|\le\pi/s}\sup_{z\in Z}\max_{j\le J}
+ (1+u^2)|\partial_z^j k_{N,\kappa}(z,u)
+                  -\partial_z^j k(z,u)|=0.
+\end{equation}
+After adjoining $0$ to $Z$, the value packet at zero satisfies
+\begin{equation}\label{eq:heat-junction-anchor}
+ |k_{N,\kappa}(0,u)|^2\ge c_\chi W_s(su)
+ \qquad (|u|\le1).
+\end{equation}
+The constants are independent of the prefix and terminal phase.
+\end{lemma}
+
+\begin{proof}
+Omitting $\chi$ in \eqref{eq:heat-centred-kernel}, Poisson summation
+gives the exact periodisation
+\[
+ \sum_{\ell\in\mathbb Z}(-1)^{N\ell}
+       \exp\{-(z-u+2\pi\ell/s)^2/2\}.
+\]
+The factor $\beta_{N,\kappa}^{-1/2}=s/\sqrt{2\pi}$ is precisely
+the Gaussian Fourier normalisation.  On $|u|\le\pi/s$, the
+nonzero periods and each fixed derivative tend to zero in the
+weighted supremum in \eqref{eq:heat-junction-kernel-limit} as
+$N\to\infty$ at fixed $\kappa$.
+
+The omitted multiplier $(1-\chi(x))e^{-\kappa x^2}$ vanishes on
+$|x|\le1/8$.  Its fixed derivatives, including the factors from
+$z\in Z$ and $j\le J$, have integrable norms bounded by
+$C_{Z,J,q,\chi}(1+\kappa)^{C_{Z,J,q}}e^{-a\kappa}$.
+The Gaussian decay also controls the noncompact ends of this
+multiplier.  Repeated Fourier integration by parts, followed by
+periodisation, bounds its kernel by the same exponentially small
+factor times $(1+|u|)^{-q}$, with the other periods tending to zero
+in the weighted supremum.  Take $q>4$.  This proves
+\eqref{eq:heat-junction-kernel-limit}.
+
+Uniformly on the fundamental interval,
+$W_s(su)\asymp(1+u^2)^{-2}$ for small $s$.
+Gaussian derivatives have the form of a polynomial times
+$e^{-(z-u)^2/2}$, and their squares are bounded by a constant times
+$(1+u^2)^{-2}$ on a fixed complex $z$-compact.  The remainder
+bound gives \eqref{eq:heat-junction-envelope}.
+Finally $k(0,u)=e^{-u^2/2}$ is bounded below on $[-1,1]$.
+The uniform convergence there proves \eqref{eq:heat-junction-anchor}.
+\end{proof}
+
+For the exact weight used in \eqref{eq:heat-amplitude}, write
+\begin{equation}\label{eq:heat-prefix-probability}
+ \nu_{N,\kappa}(du)=
+ \frac{W_s(su)|p(e^{isu})|^2s\,du}{2\pi I_W},
+ \qquad -\pi/s<u\le\pi/s,
+\end{equation}
+and set
+\[
+ D_{N,\kappa}=
+ \frac{\|W_s|p|^2\|_\infty}{K I_W},\qquad
+ q_{N,\kappa}=
+ \frac{\int_{|\theta|\le s}|p(e^{i\theta})|^2
+                           d\theta/(2\pi)}{I_W}.
+\]
+Theorems~\ref{thm:loc-diffuseness} and
+\ref{thm:quad-local-measure} imply
+\begin{equation}\label{eq:heat-prefix-limits}
+ D_{N,\kappa}\longrightarrow0\quad\hbox{in probability},
+ \qquad
+ \nu_{N,\kappa}\Longrightarrow
+ \nu_*:=\frac{(1+u^2)^{-2}M(du)}
+                 {\int(1+v^2)^{-2}M(dv)}.
+\end{equation}
+The exact analytic weight and the distance weight in the covariance
+theorem have bounded ratios and a ratio tending to one on every
+fixed local compact.  Tightness of the weighted measures therefore
+transfers that theorem to \eqref{eq:heat-prefix-probability}.
+The floor in $K$ causes no change: with
+$R_\kappa=\sqrt{2\kappa}/8$, the ratio of $s$ to $R_\kappa/K$
+is $8K/N=1+O(N^{-1})$.  The logarithmic derivative of the weight
+with respect to its scale is bounded, and the corresponding local
+coordinates differ by the same dilation.  These changes preserve
+the weighted-measure limit.
+The limiting measure is nonatomic and assigns positive mass to
+every nonempty interval.  In particular,
+\begin{equation}\label{eq:heat-anchor-lower-tight}
+ \lim_{b\downarrow0}\limsup_{\kappa\to\infty}
+ \limsup_{N\to\infty}\mathbb P(q_{N,\kappa}<b)=0.
+\end{equation}
+This is a lower-tightness statement, not a uniform lower bound on
+all possible prefixes.
+
+\begin{lemma}[Diffuseness for values and derivatives]
+\label{lem:heat-junction-diffuseness}
+Take any fixed finite collection of complex points and derivative
+orders.  Form the real and imaginary parts of the associated
+central evaluation packets, and adjoin the value at zero.
+For this collection the diffuseness parameter
+\eqref{eq:cg-diffuseness} satisfies
+\begin{equation}\label{eq:heat-junction-delta}
+ \delta_p\le C\frac K N
+                    \frac{D_{N,\kappa}}{q_{N,\kappa}}
+ \longrightarrow0\quad\hbox{in probability}.
+\end{equation}
+Also the central packet scale $A_p$ satisfies
+\begin{equation}\label{eq:heat-junction-scales}
+ c q_{N,\kappa}\le\frac{A_p}{a_{N,\kappa}^2}\le C.
+\end{equation}
+The constants depend only on the fixed collection and cutoff.
+\end{lemma}
+
+\begin{proof}
+For an evaluation of order $j$ at $z$, the half-field coefficients
+are $e^{-\kappa(m/N-1/2)^2}\chi(m/N-1/2)
+\{i(m-N/2)s\}^j e^{i(m-N/2)sz}$.
+Taking the real and imaginary centred-kernel parts gives the
+symmetric packets described before \eqref{eq:cg-diffuseness}.
+Their physical kernels are
+$\sqrt\beta e^{-iN\theta/2}h_r(\theta/s)$, where $h_r$ is the
+real or imaginary part of the corresponding derivative of
+$k_{N,\kappa}$.  The adjoined packet has
+$h_0(u)=k_{N,\kappa}(0,u)$.
+Their support is in $|m-N/2|<N/4$, inside the exact central range.
+
+Lemma~\ref{lem:heat-junction-kernel} gives
+\[
+ \sum_r|B_r(\theta)|^2\le C\beta W_s(\theta),\qquad
+ E_p\ge c\beta I_Wq_{N,\kappa},\qquad
+ E_p\le C\beta I_W.
+\]
+Substitution in \eqref{eq:cg-diffuseness} proves
+\eqref{eq:heat-junction-delta}; using
+$A_p=2E_p/(K+2)$ and $a_{N,\kappa}^2=2\beta I_W/(K+2)$
+proves \eqref{eq:heat-junction-scales}.
+For any $\epsilon,b>0$, the probability that the right side of
+\eqref{eq:heat-junction-delta} exceeds $\epsilon$ is bounded by
+$\mathbb P(q_{N,\kappa}<b)+
+ \mathbb P(D_{N,\kappa}>c\epsilon b)$.
+First take the iterated limit, then $b\downarrow0$, using
+\eqref{eq:heat-prefix-limits}--\eqref{eq:heat-anchor-lower-tight}.
+Adjoining a packet does not change the marginal law of the original
+collection and avoids any assumption that its covariance is nonsingular.
+\end{proof}
+
+\begin{theorem}[Full-packet analytic Gaussian approximation]
+\label{thm:heat-full-clt}
+Let $F^{\rm full}$ be the real entire terminal field, before division
+by $a_{N,\kappa}$, and let $F^{\rm cen}$ be its central-cutoff
+version.  Every fixed finite collection of their complex values and
+derivatives, divided by $a_{N,\kappa}$, converges in the stated
+iterated sense to the corresponding collection for
+\[
+ \mathcal G(z)=\int e^{-(z-u)^2/2}W_{\widehat M}(du),\qquad
+ \widehat M(du)=\frac{M(du)}{\int(1+v^2)^{-2}M(dv)}.
+\]
+The assertion holds for the actual suffix and the Gaussian suffix.
+The positive scalar representative affects values but not zeros.
+
+Conditional on $\mathcal C_{N,\kappa}$, let the matching Gaussian
+reference have the full field's conditional mean and real covariance.
+For any fixed complex point $z_0$, put
+$v_{N,\kappa}=\mathbb E(|F^{\rm full}(z_0)|^2
+\mid\mathcal C_{N,\kappa})$.
+For each such finite collection, its conditional bounded-Lipschitz
+distance from the matching reference, after division by
+$\sqrt{v_{N,\kappa}}$, tends to zero in probability and in mean
+in the iterated limit.  This assertion permits singular real
+covariances.
+\end{theorem}
+
+\begin{proof}
+Represent a finite complex collection by its real and imaginary
+parts, and adjoin the anchor packet as above.  The terminal
+projection of each symmetric half-field packet $Y_r$ is
+$2\operatorname{Im}(e^{-i\psi/2}Y_r)$; its operator norm is at
+most two, uniformly in $\psi$.
+Theorem~\ref{thm:cg-diffuse},
+Lemma~\ref{lem:heat-junction-diffuseness}, and the upper bound in
+\eqref{eq:heat-junction-scales} therefore give a conditional
+Gaussian approximation for $F^{\rm cen}/a_{N,\kappa}$ with
+error at most
+\[
+ \min\{2,C\rho_{1/8,1/4,d}(\delta_p+N^{-1})\}.
+\]
+This error tends to zero in probability and, because it is bounded,
+in mean.  The statement is for the actual random prefix law and is
+uniform in the independent terminal phase.  The same proof applies
+to Gaussian suffix innovations.  No inverse moment of
+$q_{N,\kappa}$ is used here.
+
+\paragraph{Joint covariance identification.}
+For the real coordinate profiles $h_r$ above, the exact terminal
+covariance \eqref{eq:zero-real-covariance} gives, after division by
+$a_{N,\kappa}^2$,
+\begin{equation}\label{eq:heat-junction-covariance}
+ C_{N,\kappa}(r,l)=
+ \int\frac{h_r(u)h_l(u)}{W_s(su)}\,\nu_{N,\kappa}(du).
+\end{equation}
+The conditional means vanish for the central packets.  The
+linear coefficient correction in the half-field covariance cancels
+under the terminal real projection; hence no extra factor or
+terminal phase remains in \eqref{eq:heat-junction-covariance}.
+
+Let $h_r^*(u)$ be the real or imaginary part of the corresponding
+derivative of $k(z,u)$.  Equations
+\eqref{eq:heat-junction-envelope}--\eqref{eq:heat-junction-kernel-limit}
+show that replacing the integrand in
+\eqref{eq:heat-junction-covariance} by
+$h_r^*(u)h_l^*(u)(1+u^2)^2$ has an error tending uniformly to zero
+in the iterated limit.  On bounded $u$-sets the denominator converges
+to $(1+u^2)^{-2}$; outside such sets Gaussian decay and the weighted
+kernel error control the difference.  Each limiting integrand is
+bounded and continuous and tends to zero at infinity.
+Equation~\eqref{eq:heat-prefix-limits} consequently identifies all
+matrix entries jointly:
+\begin{equation}\label{eq:heat-junction-covariance-limit}
+ C_{N,\kappa}\Longrightarrow
+ C_*(r,l):=\int h_r^*(u)h_l^*(u)\,\widehat M(du).
+\end{equation}
+Using real coordinates retains both the complex covariance and
+pseudocovariance.  The matrix $C_*$ is exactly the conditional real
+covariance of the asserted Gaussian-convolution collection.
+
+\paragraph{Removing the conditioning.}
+For a real vector $t$, the central Gaussian reference has
+conditional characteristic function
+$\exp(-t^{\mathsf T}C_{N,\kappa}t/2)$.
+The conditional bounded-Lipschitz error just proved tends to zero
+in mean, and \eqref{eq:heat-junction-covariance-limit} gives
+\[
+ \mathbb E e^{-t^{\mathsf T}C_{N,\kappa}t/2}
+ \longrightarrow
+ \mathbb E e^{-t^{\mathsf T}C_*t/2}.
+\]
+The function of the covariance matrix here is bounded and continuous
+on the entire positive semidefinite cone, including singular matrices.
+The limiting characteristic function is that of the required Gaussian
+mixture.  This proves the central finite-dimensional limit.  Equivalently,
+one can use continuity of Gaussian laws in bounded-Lipschitz distance
+and the same mean conditional error.
+
+\paragraph{Returning to the full packet.}
+Lemma~\ref{lem:heat-full-tail} bounds the squared conditional
+$L^2$ norm of each full-minus-central component, divided by $a^2$,
+by $\varepsilon_\kappa=C(1+\kappa)^C e^{-a\kappa}$.
+Its constants may depend on the specified points, derivative orders
+and cutoff.  The bound includes the deterministic conditional mean.
+It holds for the actual and Gaussian suffixes because the ordered
+multilinear terms have the same first two innovation moments.
+Thus the full collection has the same limiting law.
+
+For the conditional approximation, take the finite-dimensional real
+conditional $L^2$ span of all centred coefficients of the full and
+central fields.  Evaluation and differentiation are linear on this space.
+Apply one isonormal Gaussian to this space and restore each collection's
+own conditional mean.  This constructs matching Gaussian references
+$G^{\rm full}$ and $G^{\rm cen}$ on a common conditional space, with
+\[
+ \mathbb E\|G^{\rm full}-G^{\rm cen}\|^2
+ =\mathbb E\|F^{\rm full}-F^{\rm cen}\|^2
+ \quad\hbox{conditionally on }\mathcal C_{N,\kappa}.
+\]
+The equality includes the squared mean difference.  Matrix square
+roots provide a measurable construction even if a covariance is
+singular.  Two conditional $L^2$ comparisons and the central theorem
+show that the conditional distance between $F^{\rm full}/a$ and
+$G^{\rm full}/a$ tends to zero in probability and in mean.
+
+\paragraph{The full field's own second moment.}
+Adjoin evaluation at $z_0$ to the finite collection if necessary.
+At finite $N$ the second moment is positive almost surely. Indeed,
+rotation invariance of the actual polynomial's finite zero set makes
+the probability of a zero at a prescribed nonzero complex point
+zero. Its conditional second moment agrees with that for the Gaussian
+suffix, by the ordered multilinear expansion.
+The covariance convergence and the full remainder bound imply
+\[
+ \frac{v_{N,\kappa}}{a_{N,\kappa}^2}
+ \Longrightarrow
+ v_*:=\int|e^{-(z_0-u)^2/2}|^2\,\widehat M(du)>0
+ \quad\hbox{almost surely}.
+\]
+Indeed the difference of full and central second moments is bounded
+by $C\sqrt{\varepsilon_\kappa}+\varepsilon_\kappa$ after normalisation,
+using the bounded central conditional second moment and Cauchy--Schwarz.
+The limiting variance is positive because $\widehat M$ is nonzero
+and the Gaussian kernel has no zero.  For each $b>0$, on
+$\{v_{N,\kappa}/a^2\ge b\}$, replacing normalisation by $a$ with
+normalisation by $\sqrt v$ multiplies a bounded-Lipschitz error by
+at most $\max(1,b^{-1/2})$.  On the complement that distance is at
+most two.  Take the iterated limit and then $b\downarrow0$.
+This proves convergence in mean and hence in probability with the
+full field's own conditional second moment.  No uniform lower
+variance bound over all prefixes has been assumed.
+\end{proof}
+
+\subsection{A fractional inverse local-mass estimate}
+
+The following finite-matrix estimate strengthens lower tightness.
+It is useful for logarithmic potentials of positive control kernels.
+
+\begin{lemma}\label{lem:heat-mass-moment}
+Fix $\delta$ sufficiently large.  Put $r=e^{-\delta/K}$,
+$\rho=e^{-\ell}$, $\ell=R/K$, and let $I=[-\ell,\ell]$ on the circle.
+For $R\ge C\delta$, define
+\[
+ B(A)=\int_A\frac{|p_K(e^{i\theta})|^2}
+                       {|1-\rho e^{i\theta}|^4}\frac{d\theta}{2\pi}.
+\]
+For $0<q<1/2$,
+\begin{equation}\label{eq:heat-mass-moment}
+ \mathbb E\{B(\mathbb T)/B(I)\}^{q}\le C_{q,\delta}(1+R)^3
+\end{equation}
+uniformly for sufficiently large $K$ at each fixed $R$.
+\end{lemma}
+\begin{proof}
+Let $h(z)=p_K(z)/(1-\rho z)^2$, $u=B(I)/B(\mathbb T)$, and
+$\omega=\int_I P_r(\theta)\,d\theta/(2\pi)$.
+For $R\ge C\delta$, $\omega\ge1/2$ and
+$\sup P_r\le C_\delta K$.  Harmonic Jensen, split over $I$ and its
+complement, gives
+\[
+ |h(r)|^2\le2(\sup P_r)B(\mathbb T)u^{\omega},
+ \qquad
+ \ell|h(r)|^2/B(\mathbb T)\le C_\delta R u^{1/2}.
+\]
+Set $P=\int|p_K(re^{i\theta})/(1-\rho r e^{i\theta})^2|^2
+\,d\theta/(2\pi)$.  The exterior-zero inequality and the deterministic
+weight comparison give $B(\mathbb T)\le C_\delta P$.
+
+Let $c=e^G$ be the exact analytic HMC continuation of the prefix and
+put $C=\int|c(re^{i\theta})/(1-\rho r e^{i\theta})^2|^2
+\,d\theta/(2\pi)$.  The conditional relative mean-square continuation
+estimate, with sufficiently large fixed $\delta$, gives with
+conditional probability at least $1/2$ both $C\ge P/4$ and
+$|c(r)|\le2|p_K(r)|$.  Consequently, on that event,
+\[
+ Z:=\frac{C}{\ell|c(r)/(1-\rho r)^2|^2}
+ \ge c_\delta R^{-1}u^{-1/2}.
+\]
+The marginal analytic law of $c$ is Gaussian HMC.  Its exact increment
+covariance yields
+\[
+ \mathbb E\left|\frac{c(re^{i\theta})}{c(r)}\right|^2
+ =\frac{|1-r^2e^{i\theta}|^2}{(1-r^2)^2}.
+\]
+Writing $a=\rho r$, $b=r^2$, and integrating,
+\begin{align*}
+ \mathbb E Z
+ &=\frac{(1-a)^4}{\ell(1-b)^2}
+   \int\frac{|1-be^{i\theta}|^2}{|1-ae^{i\theta}|^4}
+                  \frac{d\theta}{2\pi}\\
+ &\le C\left\{\frac{1-a}{\ell}
+              +\frac{(1-a)^3}{\ell(1-b)^2}\right\}
+ \le C_\delta(1+R^2).
+\end{align*}
+Adaptive conditioning and Markov therefore give
+$\mathbb P\{B(\mathbb T)/B(I)>x\}
+ \le C_\delta(1+R)^3x^{-1/2}$.
+Integration of this tail for $q<1/2$ proves the lemma.
+\end{proof}
+
+For example, if $\varepsilon_\kappa$ is exponentially small in
+$\kappa$ up to polynomial factors, then
+\[
+ \mathbb E\log^p\{1+\varepsilon_\kappa B(\mathbb T)/B(I)\}
+ \le C_{p,q}\varepsilon_\kappa^q(1+R)^3\longrightarrow0.
+\]
+This proves logarithmic uniform integrability for positive-kernel
+variance comparisons obtained from the local-mass lower bound.
+
+\subsection{Marked local-count comparison}
+
+An upper covariance-error bound is not a lower variance bound on rare
+prefixes. Their contribution is removed using actual zero counts
+before comparing the logarithmic potentials.
+
+Lemma~\ref{lem:cnt-marked-tv} supplies the required marked comparison:
+average the marked local count over the angular centre.  Each of the
+at most $N$ nonzero polynomial roots contributes for a set of centres
+of length at most $s\operatorname{diam}(\operatorname{Re}D)$, giving
+a deterministic bound $C_D\sqrt\kappa$.  The prefix event is
+equivariant and the full joint law is rotation invariant under both
+suffix experiments.  The expected marked count therefore changes by
+at most $C_D\sqrt\kappa\,d_{K,N}$, including for complex local domains.
+
+Fix a compact complex set containing the eventual test support.  Put
+\[
+ Q=\frac{\int W_s(\theta)|p(e^{i\theta})|^2\,d\theta}
+          {\int_{|\theta|\le s}|p(e^{i\theta})|^2\,d\theta},\qquad
+ \mathcal B_{N,\kappa}=\{Q>e^{\beta\kappa}\},
+\]
+with $\beta>0$ smaller than the exponential constant in
+Lemma~\ref{lem:heat-full-tail}.  The weight on the denominator interval
+is bounded above and below by fixed constants.  Thus
+Lemma~\ref{lem:heat-mass-moment} gives, for fixed $0<q<1/2$,
+\begin{equation}\label{eq:heat-bad-probability}
+ \limsup_{N\to\infty}\mathbb P(\mathcal B_{N,\kappa})
+ \le C(1+\kappa)^{3/2}e^{-q\beta\kappa}.
+\end{equation}
+Theorem~\ref{thm:cnt-polynomial}, proved from the hook ratio,
+inverse heat and Jensen, gives
+$\mathbb E Z(sD)^p\le C_{p,D}(1+\kappa)^p$ for each fixed $p$.
+H\"older and then Lemma~\ref{lem:cnt-marked-tv} imply
+\begin{equation}\label{eq:heat-bad-count}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \mathbb E[\mathbf1_{\mathcal B_{N,\kappa}}
+                     Z^{\mathrm G}_{N,\kappa}(sD)]=0.
+\end{equation}
+In particular, bad real local counts are negligible.  The total
+variation error vanishes at each fixed $\kappa$ before the heat limit.
+
+\subsection{Good-prefix potentials and the full expected count}
+
+Let $G^+_{N,\kappa}$ be real Gaussian convolution with
+$g(z-u)=e^{-(z-u)^2/2}$ and the periodically extended coarse measure,
+using independent real white noise on different periods.  Include the
+deterministic amplitude from the Fourier scaling; equivalently use
+the normalisation \eqref{eq:heat-amplitude} and divide the control
+measure by its squared-Cauchy mass.  Before that optional spatially
+constant normalisation its value law is stationary under horizontal
+translations.  The normalisation preserves its zeros but need not
+preserve ordinary stationarity of its values.  On a fixed compact set of complex $z$,
+\[
+ |g(z-u)|^2=e^{(\operatorname{Im}z)^2}
+             e^{-(\operatorname{Re}z-u)^2}
+\]
+is bounded below by a compact-set constant for $|u|\le1$.  Thus its
+conditional variance, divided by $a_{N,\kappa}^2$, is at least $c_D/Q$.
+Outside $\mathcal B_{N,\kappa}$, the remainder estimate is consequently
+a uniformly vanishing \emph{relative} second-moment error on the
+whole complex compact set.
+
+Here are the coupling details for the positive reference.  The exact
+central reference \eqref{eq:zero-real-covariance} uses one real white
+noise on the primary angular period.  Couple it to the primary-period
+part of $G^+_{N,\kappa}$.  The central Fourier kernel differs from the
+periodised full Gaussian by the Schwartz remainder of
+Lemma~\ref{lem:heat-symbol}.  The additional compact extension cutoff
+outside the original coefficient interval obeys the same estimate.
+Gaussian images from other periods have second moment at most
+$e^{-c/s^2}$ times a polynomial in $s^{-1}$ times the squared-Cauchy
+mass.  The replacement of their repeated primary-period noise by
+independent noises obeys that bound as well.  It vanishes in the
+$N$-first limit.  These statements apply to all pairs of complex
+evaluation points and any fixed finite number of derivatives, by
+Cauchy--Schwarz or differentiation of the kernel estimates.
+
+The full matching Gaussian reference can be coupled to the central
+one in the finite-dimensional coefficient covariance Hilbert space.
+Its difference has the same second moment as the actual remainder,
+including the nonzero mean of the full field.  Therefore, on the good
+event, its conditional mean divided by the positive-reference standard
+deviation tends uniformly to zero, and its normalised covariance
+matrix tends uniformly to that of the positive reference.  This
+includes covariance matrices approaching rank one at the real axis.
+
+By Corollary~\ref{cor:zero-full-log}, conditional Gaussian
+approximation transfers the nonlinear full suffix's normalised log
+potential to that of its own matching Gaussian reference.  For the
+two Gaussian references, use their uniform log moments, relative
+second-moment comparison on the good event, and a truncated logarithm.
+For each fixed complex evaluation point their good-prefix
+log-potential difference tends to zero. The normalised logarithmic
+moment bounds give a deterministic locally uniform bound on that
+difference. The good-prefix indicator is fixed while the complex
+evaluation variable varies, so conditional Poincar\'e--Lelong
+followed by dominated convergence applies against the Laplacian of
+every compactly supported smooth test. Thus, for such a test $\varphi$,
+\begin{equation}\label{eq:heat-good-potentials}
+ \mathbb E\!\left[\mathbf1_{\mathcal B_{N,\kappa}^c}
+                  \sum_{F^{\mathrm G}(z)=0}\varphi(z)\right]
+ -\mathbb E\!\left[\mathbf1_{\mathcal B_{N,\kappa}^c}
+                  \sum_{G^+_{N,\kappa}(z)=0}\varphi(z)\right]
+ \longrightarrow0
+\end{equation}
+in the iterated limit.  The common random amplitude cancels before
+environment averaging.  No lower covariance estimate or logarithmic
+expectation is required for the full reference on the bad event.
+
+The unrestricted positive reference has expected complex-zero
+convergence by \eqref{eq:zero-vertical}.  Projective covariance
+convergence gives convergence of the bounded-character functional
+$\rho(iy)$, and $h$ is bounded.  Horizontal stationarity holds at each
+finite level.  This establishes convergence of the vertical convex
+potential increments and their second-derivative measures; it does
+not assume ordinary stationarity of the anchored limiting measure.
+
+\begin{theorem}[Full expected-count limit for the actual matrices]
+\label{thm:heat-full}
+For every fixed local real interval $I$,
+\[
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\mathbb E N_{N,\kappa}(I)
+       -\frac{|I|}{\pi}\mathbb E
+              \sqrt{\operatorname{Var}_{\nu_0}(u)}\right|=0.
+\]
+Consequently,
+\[
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\sqrt\kappa\frac{\mathbb E R_N(\kappa)}N
+                                  -c_{\rm crit}\right|=0.
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound, majorise $I$ by a nonnegative smooth function
+supported in an arbitrarily thin complex neighbourhood.  The bad
+Gaussian-suffix count is negligible by \eqref{eq:heat-bad-count}.
+Equation~\eqref{eq:heat-good-potentials} compares the good count to
+the good positive-reference count, which is bounded above by the
+unrestricted positive-reference count.  Pass to its expected
+complex-zero limit and shrink the neighbourhood.  Local finiteness
+gives the limiting real-zero intensity as an upper bound.
+
+For the lower bound, use real finite-dimensional convergence in
+Theorem~\ref{thm:heat-full-clt} and the nested sign-mesh argument of
+Theorem~\ref{thm:zero-real}.  The critical Gaussian-mixture field has
+simple real zeros and no fixed-point zero atom, as established for the
+model.  Its intensity is the displayed conditional Kac--Rice value.
+The unmarked version of Lemma~\ref{lem:cnt-marked-tv} transfers the
+expectation to the original Haar matrices.  Finally,
+\eqref{eq:zero-normalisation} supplies the factor $\sqrt2\pi$, giving
+$c_{\rm crit}=\mathbb E\sqrt{2\operatorname{Var}_{\nu_0}(u)}$.
+Every suffix total-variation error vanishes in the inner $N$ limit;
+every exponentially small heat remainder is used only afterwards.
+\end{proof}
+
+\begin{corollary}[Full logarithmic-derivative expectation]
+\label{cor:heat-phase}
+For the actual and Gaussian-suffix half fields, let
+$Y_{N,\kappa}=s|\operatorname{Im}(H'(0)/H(0))|$, where the prime
+denotes the angular derivative.  Then
+\[
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\mathbb E Y_{N,\kappa}-\frac{c_{\rm crit}}{\sqrt2}\right|=0.
+\]
+Together with the full value/derivative distributional limit, this
+also proves iterated uniform integrability of the nonnegative phase
+derivative.  No chaos truncation or inverse-value estimate remains.
+\end{corollary}
+\begin{proof}
+The terminal-phase coarea identity is exactly
+$\sqrt\kappa\,\mathbb E R_N/N=\sqrt2\,\mathbb E Y_{N,\kappa}$.
+Apply Theorem~\ref{thm:heat-full} for convergence of the expectation.
+The full packet comparison also applies to the complex half field
+and derivative.  Its imaginary covariance correction has scaled
+coefficient $(Ns)^{-1}=O(\kappa^{-1/2})$ and vanishes by weighted
+covariance convergence.  The limiting pair is a proper complex
+Gaussian convolution and its derivative.  Conditionally on the
+critical measure, its quotient is
+\[
+ D/U=b+\sqrt{\operatorname{Var}_{\nu_0}(u)}\,Z_1/Z_0,
+ \qquad b\in\mathbb R,
+\]
+for independent unit proper complex Gaussians $Z_0,Z_1$.
+The ratio density is $\pi^{-1}(1+|z|^2)^{-2}$; direct integration gives
+$\mathbb E|\operatorname{Im}(Z_1/Z_0)|=1$.  Hence the limiting
+nonnegative derivative has mean
+$\mathbb E\sqrt{\operatorname{Var}_{\nu_0}(u)}=c_{\rm crit}/\sqrt2$,
+matching the means already proved.  For each fixed $B$, bounded-continuous convergence applies to
+$Y\wedge B$. Subtracting from convergence of the means gives
+convergence of $\E(Y-B)_+$. The inequality
+$\E[Y\mathbf1_{Y>B}]\le2\E(Y-B/2)_+$ then proves
+\[
+ \lim_{B\to\infty}\limsup_{\kappa\to\infty}\limsup_{N\to\infty}
+ \E[Y_{N,\kappa}\mathbf1_{Y_{N,\kappa}>B}]=0.
+\]
+The suffix tail-comparison identity gives this iterated assertion
+for both driver laws.
+\end{proof}

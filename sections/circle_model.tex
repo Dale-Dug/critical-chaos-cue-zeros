@@ -1,0 +1,119 @@
+\section{The circular critical-chaos model}\label{sec:circular-model}
+The circular representation in Section~\ref{sec:circle} gives a periodic
+version of the limiting field. Its small-window Rice intensity has the
+same constant $c_{\rm crit}$. This result explains the circular
+comparison used in Section~\ref{sec:numerics}; the actual Haar-matrix
+limit is derived separately from its finite recursion below.
+
+\subsection{The tails in the tangent limit}
+Set
+\[
+ u_s(v)=\frac2s\arctan\frac{sv}{2},\qquad
+ a_s(v)=\left(1+\frac{s^2v^2}{4}\right)^{-2}.
+\]
+Substitute $x=sv/2$ in \eqref{eq:stereo} and use projective dilation
+invariance. The Gaussian-weighted circle moment ratios are ratios of
+\[
+ J_{j,s}=\int u_s(v)^j e^{-u_s(v)^2}a_s(v)M(dv),\qquad j=0,1,2.
+\]
+If $0<s\le1$ and $|sv/2|\le1$, then $|v|/2\le|u_s(v)|\le|v|$.
+Otherwise $\pi/(2s)\le|u_s(v)|\le\pi/s$ and
+$a_s(v)\le16/(s^4v^4)$. It follows that
+\begin{equation}\label{eq:majorant}
+ |u_s(v)|^je^{-u_s(v)^2}a_s(v)
+ \le C_j\left[(1+|v|^j)e^{-v^2/4}
+       +\mathbf1_{\{|v|>2\}}|v|^{-4}\right].
+\end{equation}
+This is integrable against almost every $M$ by \eqref{eq:growth}.
+Dominated convergence gives
+$J_{j,s}\to\int v^je^{-v^2}M(dv)$.
+Thus the moment ratios converge with their Gaussian tails included.
+This common $M$ couples the separate zoom laws. No almost-sure tangent
+limit for a single fixed circle sample is asserted.
+
+\subsection{One Gaussian noise on the circle}
+Conditional on $\mu_\circ$, let $W_\mu$ be one real Gaussian noise on $\T$.
+Define
+\begin{equation}\label{eq:periodic}
+ K_s(\theta)=\sum_{k\in\mathbb Z}e^{-(\theta+2\pi k)^2/(2s^2)},\qquad
+ F_s^\circ(x)=\int_\T K_s(x-\theta)W_\mu(d\theta).
+\end{equation}
+The kernel is genuinely periodic. It does not introduce independent noises
+for separate images of the circle. Conditional analytic regularity and
+simplicity follow as in Theorem~\ref{thm:stationary}: $K_s'/K_s$ is
+nonconstant and the measure has full support.
+For arguments $x-\theta$, put
+\[
+ A=\int K_s^2\,d\mu,\quad B=\int K_sK_s'\,d\mu,\quad
+ C=\int(K_s')^2\,d\mu,\quad
+ V_s^\circ=2s^2\left(\frac CA-\frac{B^2}{A^2}\right).
+\]
+Rice gives $\rho_s^\circ=\E\sqrt{V_s^\circ}/(\sqrt2\pi s)$.
+
+Let $q_s=K_s'/K_s$. Log-sum-exp differentiation gives
+\[
+ q_s'(z)=-s^{-2}+s^{-4}\Var_{p_{s,z}}(z+2\pi k)\ge-s^{-2},
+\]
+where the image weights are proportional to the terms in \eqref{eq:periodic}.
+For $h=\log A$ and $\nu(d\theta)=K_s(x-\theta)^2\mu(d\theta)/A$,
+\[
+ h''=4\Var_\nu(q_s)+2\E_\nu q_s'
+ \ge\frac2{s^2}(V_s^\circ-1).
+\]
+Integrating over a period, then using rotation invariance and Tonelli,
+proves the uniform bound
+\begin{equation}\label{eq:periodicui}
+ \E V_s^\circ\le1\qquad(s>0).
+\end{equation}
+This is an inequality; the exact line identity need not hold for a
+periodised kernel.
+
+\begin{theorem}[Circular model survival law]\label{thm:circle}
+For \eqref{eq:periodic} with critical circular chaos,
+\begin{equation}\label{eq:circleresult}
+ \rho_s^\circ\sim\frac{c_{\rm crit}}{\sqrt2\pi s}
+ \quad(s\downarrow0),\qquad 0<c_{\rm crit}<1.
+\end{equation}
+Equivalently, if $s_N=\sqrt{2\kappa_N}/N\to0$ and
+$\kappa_N\to\infty$, the model's expected circle zero count divided by
+$N$ equals $(c_{\rm crit}+o(1))/\sqrt{\kappa_N}$.
+\end{theorem}
+\begin{proof}
+Write $g_s(u)=K_s(su)$. For $0<s\le1$ and $|u|\le\pi/s$, the closest
+one or two Gaussian images and a uniformly summable remaining tail give
+\[
+ |g_s(u)|+|g_s'(u)|\le C(1+|u|)e^{-u^2/2}.
+\]
+For fixed $u$, $g_s(u)\to e^{-u^2/2}$ and
+$g_s'(u)\to-u e^{-u^2/2}$.
+After the stereographic substitution, $A,sB,s^2C$, up to one common
+scalar, are integrals against $M$ of
+\[
+ g_s(u_s)^2a_s,\qquad -g_s(u_s)g_s'(u_s)a_s,\qquad
+ g_s'(u_s)^2a_s.
+\]
+They have the integrable majorant \eqref{eq:majorant}, with polynomial
+degree two. Dominated convergence therefore gives
+$V_s^\circ\Rightarrow 2\Var_\nu Y$ with $\nu$ from
+\eqref{eq:constant}. Bound \eqref{eq:periodicui} makes
+$\sqrt{V_s^\circ}$ uniformly integrable, proving convergence of the
+Rice expectations. Multiplying the density by circumference $2\pi$ and
+substituting $s_N$ gives the final assertion.
+\end{proof}
+
+For the Fourier cutoff $\mu_K=e^{2X_K}\,d\theta$, the deterministic critical
+normalisation cancels from all ratios. For each fixed $s>0$, the Fourier
+convergence in \cite{JS}, continuity of the three kernel integrals and
+\eqref{eq:periodicui} give convergence of expected scaled Rice intensities.
+Thus
+\begin{equation}\label{eq:iteratedchaos}
+ \lim_{s\downarrow0}\lim_{K\to\infty}\E\sqrt{V_{K,s}^\circ}
+ =c_{\rm crit}<1.
+\end{equation}
+This is an iterated-limit theorem; it does not prove every simultaneous
+limit with $Ks\to\infty$. The corresponding actual CUE limit is proved
+in Theorem~\ref{thm:main-process}. The periodic Gaussian field and the
+finite heated CUE polynomial are distinct at finite parameters.
+The law of $V$ is not determined by $\E V=1$.
+In particular, an exponential law for $V$ and the value $\sqrt\pi/2$ for
+$c_{\rm crit}$ are not consequences of this proof.

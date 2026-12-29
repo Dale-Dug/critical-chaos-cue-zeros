@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact symbolic and rational",
+  "radial_transfer_coordinate_identities": 4,
+  "conditional_kernel_backward_identities": 200,
+  "beta_innovation_moment_checks": 300,
+  "conformal_covariance_identity": true,
+  "radial_mean_coefficient_identity": true,
+  "minimum_phase_boundary_identity": true,
+  "scope": "Finite algebra and indexing checks, not a numerical proof of the asymptotic or a decimal value of its constant."
+}

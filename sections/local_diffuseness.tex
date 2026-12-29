@@ -1,0 +1,511 @@
+\section{Local diffuseness for Szeg\H{o} polynomials}
+\label{sec:loc-diffuseness}
+
+All angular integrals in this section use $d\theta/(2\pi)$.
+Write $p_j=\Phi_j^*$, $q_j=\Phi_j$, and
+$\mathcal F_j=\sigma(\alpha_0,\ldots,\alpha_{j-1})$. The increasing-degree
+Szeg\H{o} coupling is
+\begin{equation}\label{eq:loc-szego}
+ \begin{aligned}
+ p_{j+1}(z)&=p_j(z)-\alpha_j zq_j(z),\\
+ q_{j+1}(z)&=zq_j(z)-\overline{\alpha_j}p_j(z),
+ \qquad |\alpha_j|^2\sim\operatorname{Beta}(1,j+1).
+ \end{aligned}
+\end{equation}
+The innovations are independent and circular. In particular
+$\mathbb E|\alpha_j|^2=(j+2)^{-1}$. The prefix measure is
+\begin{equation}\label{eq:loc-mu}
+ \mu_J(d\theta)=\frac{2}{J+2}|p_J(e^{i\theta})|^2\frac{d\theta}{2\pi}.
+\end{equation}
+The zeros of $q_J$ lie in the open disk, and therefore
+\begin{equation}\label{eq:loc-blaschke}
+ |q_J(z)|\le |p_J(z)|\quad(|z|\le1).
+\end{equation}
+The analytic martingale limit $c(z)=\lim_jp_j(z)$ has the marginal law
+\begin{equation}\label{eq:loc-hmc}
+ c(z)=\exp G(z),\qquad
+ G(z)=\sum_{m\ge1}\frac{Z_m}{\sqrt m}z^m,
+ \qquad \mathbb E|Z_m|^2=1,\quad\mathbb EZ_m^2=0,
+\end{equation}
+with independent complex Gaussian coefficients; see \cite{NPS}.
+The assertion is about the law of the analytic limit and does not assert
+its independence from the prefix.
+
+For $s>0$ let $d(\theta,0)$ denote circle distance and put
+\begin{equation}\label{eq:loc-weights}
+ W_s(\theta)=\left(1+\frac{d(\theta,0)^2}{s^2}\right)^{-2},\qquad
+ A_s(\theta)=s^4|1-e^{-s+i\theta}|^{-4}.
+\end{equation}
+For $0<s\le1$, these weights are comparable with absolute constants.
+Their rescaled profiles converge locally uniformly to
+$w(x)=(1+x^2)^{-2}$. Rotating the centre changes none of the arguments.
+The local regime is
+\begin{equation}\label{eq:loc-regime}
+ s=R/J,\qquad J\longrightarrow\infty\text{ first},\qquad
+ R\longrightarrow\infty\text{ second}.
+\end{equation}
+Every convergence in probability below is in this order: for each
+$\varepsilon>0$ the corresponding
+$\lim_{R\to\infty}\limsup_{J\to\infty}$ probability is zero.
+
+\subsection{A Gaussian ordinary-point shape theorem}
+
+Let $D$ be Gaussian multiplicative chaos at the critical parameter
+$\sqrt2$ for the circle log kernel
+$-\log|e^{i\phi}-e^{i\psi}|$. Equivalently it is the critical
+Wick measure obtained from $\exp(2\operatorname{Re}G)$.
+Its deterministic normalising
+constant will be irrelevant. This measure is finite, positive,
+non-atomic, and has full support almost surely
+\cite{DRSV2,JS}. Define the Cayley map and a projective measure on the
+line by
+\begin{equation}\label{eq:loc-canonical}
+ T(x)=\frac{1+ix}{1-ix},\qquad
+ \mathcal M(dx)=(1+x^2)^2(T^{-1}_*D)(dx).
+\end{equation}
+The omitted circle point has zero $D$-mass. In particular
+$w\mathcal M=T^{-1}_*D$ is finite and positive. Multiplying
+$\mathcal M$ by a positive random scalar has no effect on any projective
+statement made here. The measure $D$ agrees with the circular measure
+$\mu_\circ$ up to its deterministic normalisation, and the
+stereographic identity \eqref{eq:stereo} identifies
+$[\mathcal M]=[M]$. Thus this section uses the same canonical
+projective line measure as the model theorem.
+
+\begin{theorem}[Gaussian ordinary-point local shape]
+\label{thm:loc-gaussian-shape}
+Fix $a>0$. Let $s=R/J$ and let $r=r_J\in(0,1)$ satisfy
+$J(1-r_J)\to a$. Map angles $\theta\in(-\pi,\pi]$ to $x=\theta/s$.
+The probability measure proportional to
+\[
+ A_s(\theta)|c(re^{i\theta})|^2\,d\theta
+\]
+converges in law, in the order \eqref{eq:loc-regime}, to
+\begin{equation}\label{eq:loc-gaussian-limit}
+ \nu^*(dx)=\frac{w(x)\mathcal M(dx)}{\int w\,d\mathcal M}
+ =\frac{(T^{-1}_*D)(dx)}{D(\mathbb T)}.
+\end{equation}
+The same assertion holds with $W_s$ in place of $A_s$. The limit has
+positive mass on every nonempty open finite interval and has no atom,
+including at infinity in the one-point compactification.
+\end{theorem}
+
+\begin{proof}
+The tail argument is included because convergence on fixed compact
+intervals alone is insufficient here. The covariance of $G$ is
+$-\log(1-z\bar w)$. For real $\rho\in(0,1)$, direct subtraction of
+this kernel gives the exact equality of centred proper Gaussian
+analytic-function laws
+\begin{equation}\label{eq:loc-conformal}
+ G(z)-G(\rho)\ \stackrel{\mathrm{law}}=
+ G\!\left(\varphi_\rho(z)\right),\qquad
+ \varphi_\rho(z)=\frac{z-\rho}{1-\rho z}.
+\end{equation}
+Removing the scalar $c(\rho)$ is legitimate in a normalised measure.
+Take $\rho=e^{-s}$ and use the boundary angle
+$e^{i\phi}=\varphi_\rho(e^{i\theta})$. Then
+\begin{equation}\label{eq:loc-jacobian}
+ d\phi=\frac{1-\rho^2}{|1-\rho e^{i\theta}|^2}\,d\theta.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:loc-wick-jacobian}
+ |1-\rho e^{i\theta}|^{-4}
+ \mathbb E\left|\frac{c(re^{i\theta})}{c(\rho)}\right|^2d\theta
+ =B_{r,\rho}(\theta)
+ \frac{d\phi}{(1-\rho^2)^2(1-r^2)},
+ \quad
+ B_{r,\rho}(\theta)=
+ \frac{|1-\rho r e^{i\theta}|^2}{|1-\rho e^{i\theta}|^2}.
+\end{equation}
+The bounds
+\begin{equation}\label{eq:loc-bounds-B}
+ r^2\le\left(\frac{1+\rho r}{1+\rho}\right)^2
+ \le B_{r,\rho}(\theta)
+ \le\left(\frac{1-\rho r}{1-\rho}\right)^2
+\end{equation}
+are elementary. Thus $B_{r,\rho}\to1$ uniformly when first $J\to\infty$
+and then $R\to\infty$.
+
+Put $\varepsilon=(1-r)/(1-\rho)$; at fixed $R$ its inner limit is
+$a/R$. In the boundary coordinate $v=e^{i\phi}$, the interior curve is
+\begin{equation}\label{eq:loc-interior-curve}
+ u(v)=\varphi_\rho\!\left(r\varphi_\rho^{-1}(v)\right)
+ =\frac{(1-\beta)v-\rho\beta}
+ {1+\rho^2\beta+\rho\beta v},\qquad
+ \beta=\frac{1-r}{1-\rho^2}.
+\end{equation}
+Fix a compact arc $K\subset\mathbb T\setminus\{-1\}$ and write
+$X_{s,\varepsilon}(v)=\sqrt2\,\Re G(u(v))$.
+Formula~\eqref{eq:loc-interior-curve} gives, uniformly on $K$,
+$1-|u(v)|^2\asymp_K\varepsilon$ and
+$|u(v)-u(v')|\asymp_K|v-v'|$.
+Consequently
+\[
+ |1-u(v)\overline{u(v')}|
+ \asymp_K \varepsilon+|v-v'|.
+\]
+Compare this field with the Poisson approximation
+$\widetilde X_\varepsilon(v)=\sqrt2\,\Re G((1-\varepsilon)v)$.
+Their covariances are
+\[
+ C_{s,\varepsilon}(v,v')=-\log|1-u(v)\overline{u(v')}|,
+ \qquad
+ \widetilde C_\varepsilon(v,v')
+ =-\log|1-(1-\varepsilon)^2v\overline{v'}|.
+\]
+The displayed comparison bounds
+$\sup_{K\times K}|C_{s,\varepsilon}-\widetilde C_\varepsilon|$
+by a constant depending only on $K$.
+For each $\delta>0$, this difference tends uniformly to zero on
+$\{(v,v')\in K^2:|v-v'|\ge\delta\}$, since $u(v)\to v$
+uniformly on $K$. Both approximating fields are smooth. Applying
+\cite[Theorem~1.1]{JS} with the common reference measure
+$\sqrt{\log(1/\varepsilon)}\,d\phi$ therefore identifies the
+weak limit in law of
+\[
+ \sqrt{\log(1/\varepsilon)}
+ e^{\sqrt2X_{s,\varepsilon}(v)-\mathbb E X_{s,\varepsilon}(v)^2}
+ \,d\phi
+\]
+with the atomless critical circle measure $D$ restricted to $K$.
+Here the Poisson reference limit follows from
+\cite[Theorems~1.1 and~1.3]{JS}; its covariance has the same bounded
+comparison and off-diagonal limit as the Fourier approximation.
+These are statements in the prescribed iterated limit. The factor
+$B_{r,\rho}$ in \eqref{eq:loc-bounds-B} tends uniformly to one and
+therefore leaves the projective limit unchanged.
+
+A uniform fractional-moment bound for the approximations rules out
+mass escaping to $-1$. The $L^q$ convergence in
+\cite[Theorem~1.3]{JS}, applied to the constant test function, gives
+the bound below. The independent constant Gaussian mode used in that
+reference factors out and has finite moments of every real order.
+At Fourier cutoff $L$, the resulting bound is
+\[
+ \mathbb E\left(\int
+ \left|\exp\!\left(\sum_{m\le L}\frac{Z_m}{\sqrt m}e^{im\phi}\right)
+ \right|^2d\phi\right)^q
+ \le C_q\left(\frac{L}{\sqrt{\log L}}\right)^q,
+ \qquad 0<q<1.
+\]
+Omitting or restoring a fixed number of initial modes changes the
+bound only by a constant. After dividing by the one-point expectation,
+this is a uniform $q$-moment bound for the Seneta--Heyde normalisation.
+Kahane's inequality transfers the bound to Poisson regularisation and
+to regularisation scales lying between two fixed multiples of a given
+scale. Indeed, their covariance kernels differ from
+$\log(1/(|x-y|\vee\tau))$ by uniformly bounded functions. Adding a
+scalar Gaussian on either side supplies the required covariance
+ordering and changes the $q$-moment by a bounded factor. In particular,
+on a fixed unit interval,
+\begin{equation}\label{eq:loc-uniform-q}
+ \sup_{0<\tau<1/2}\mathbb E\left[
+ \left\{\sqrt{\log(1/\tau)}
+ \int e^{\sqrt2X_\tau-\mathbb EX_\tau^2}\,dx\right\}^q
+ \right]\le C_q.
+\end{equation}
+This is a bound for the approximating measures, not merely for their
+limit.
+
+Let $h$ be circle distance from $-1$, and continue to assume
+$\varepsilon<1/2$. Formula \eqref{eq:loc-interior-curve} gives
+\begin{equation}\label{eq:loc-cutoff}
+ 1-|u(v)|^2\asymp\varepsilon(h^2+s^2).
+\end{equation}
+The constants are absolute once $s$ is small. The map in
+\eqref{eq:loc-interior-curve} is uniformly bi-Lipschitz on the circle.
+The identity
+\[
+ |1-u\bar v|^2=(1-|u|^2)(1-|v|^2)+|u-v|^2
+\]
+therefore shows that, on an annulus $h\le d(\phi,\pi)\le2h$ with
+$h\ge s$, its covariance differs by a bounded function from the
+log kernel regularised at scale $\tau=\varepsilon h^2$.
+After scaling this annulus to unit length, split off a scalar Gaussian
+of variance $\log(1/h)$. Applying \eqref{eq:loc-uniform-q} at cutoff
+$\tau/h=\varepsilon h$ proves, for the unnormalised weighted
+Seneta--Heyde measure $Q_{s,\varepsilon}$,
+\begin{equation}\label{eq:loc-annular-q}
+ \mathbb E[Q_{s,\varepsilon}(A_h)^q]
+ \le C_q h^{2q-q^2}
+ \left(\frac{\log(1/\varepsilon)}
+ {\log(1/(\varepsilon h))}\right)^{q/2}
+ \le C_q h^{2q-q^2}.
+\end{equation}
+The power is obtained explicitly from
+$h^q\mathbb E[e^{q\sqrt2\Omega-q\mathbb E\Omega^2}]
+=h^{2q-q^2}$ when $\mathbb E\Omega^2=\log(1/h)$.
+All bounded covariance and Jacobian corrections are absorbed into
+$C_q$. For the last cap $h\le s$, use it as one interval of length
+$s$ with cutoff comparable to $\varepsilon s^2$; the same proof gives
+$C_qs^{2q-q^2}$.
+
+The dyadic series $\sum_{j\ge j_0}2^{-j(2q-q^2)}$ converges.
+Together with subadditivity of the $q$th power, this shows uniformly
+in $s$ and $\varepsilon<1/2$ that the unnormalised mass near the omitted point
+tends to zero in probability as the neighbourhood shrinks. A fixed
+compact arc has a positive critical limit, so the same is true after
+normalisation. This proves tightness, including the prelimit cap,
+before the inner limit is taken.
+
+For fixed $R$, the rescaled analytic Gaussian field has the locally
+uniform limit obtained by substituting $s=R/J$ in its covariance.
+The preceding tail estimate promotes that convergence to convergence
+of the finite weighted measures. As $R\to\infty$, compact-arc
+critical convergence and the same tail bound identify their limit as
+$D/D(\mathbb T)$. Finally
+$\varphi_{e^{-s}}(e^{isx})\to T(x)$ locally uniformly. Equations
+\eqref{eq:loc-jacobian}--\eqref{eq:loc-wick-jacobian} prove
+\eqref{eq:loc-gaussian-limit}. The ratio $W_s/A_s$ tends locally
+uniformly to one, remains bounded above and below, and the tails just
+proved are tight. This transfers the assertion to $W_s$.
+\end{proof}
+
+\subsection{An adaptive-set continuation inequality}
+
+The next lemma is entirely finite-prefix and does not assume a
+positive-CUE-chaos limit.
+
+\begin{lemma}[Exact radial conditional kernel]\label{lem:loc-kernel}
+For $|z|,|w|<1$ and $x=z\bar w$,
+\begin{equation}\label{eq:loc-kernel}
+ \mathbb E[c(z)\overline{c(w)}\mid\mathcal F_J]
+ =p_J(z)\overline{p_J(w)}
+ +\frac{x\{p_J(z)\overline{p_J(w)}+q_J(z)\overline{q_J(w)}\}}
+ {(J+2)(1-x)}.
+\end{equation}
+Consequently, for $0<r<1$,
+\begin{equation}\label{eq:loc-relative-error}
+ \mathbb E[|c(re^{i\theta})-p_J(re^{i\theta})|^2\mid\mathcal F_J]
+ \le\eta_{J,r}|p_J(re^{i\theta})|^2,
+ \quad \eta_{J,r}=\frac{2r^2}{(J+2)(1-r^2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The conditional products $p_j(z)\overline{p_j(w)}$ and
+$q_j(z)\overline{q_j(w)}$ evolve under the deterministic matrix
+\[
+ \begin{pmatrix}1&x/(j+2)\\1/(j+2)&x\end{pmatrix}.
+\]
+The backward coefficients
+$a_j=1+x/((j+2)(1-x))$ and
+$b_j=x/((j+2)(1-x))$ satisfy
+$a_j=a_{j+1}+b_{j+1}/(j+2)$ and
+$b_j=xa_{j+1}/(j+2)+xb_{j+1}$. Thus their linear combination
+of the two products is a martingale. At fixed interior points,
+$p_j\to c$ in $L^2$; the additional terms vanish in $L^1$, by
+\eqref{eq:loc-blaschke}. This proves \eqref{eq:loc-kernel}.
+The conditional mean of $c$ is $p_J$, so subtracting its squared
+modulus on the diagonal and applying \eqref{eq:loc-blaschke} proves
+\eqref{eq:loc-relative-error}.
+\end{proof}
+
+\begin{lemma}[Adaptive-set transfer]\label{lem:loc-adaptive}
+Let $W\ge0$ be $\mathcal F_J$-measurable, and define
+\[
+ P(B)=\int_BW|p_J(r\cdot)|^2\frac{d\theta}{2\pi},\qquad
+ C(B)=\int_BW|c(r\cdot)|^2\frac{d\theta}{2\pi}.
+\]
+Assume positive finite total masses and $\eta_{J,r}\le1/32$.
+For any finite deterministic partition $\mathcal P$,
+\begin{equation}\label{eq:loc-cell-transfer}
+ \mathbb P\left\{\max_{B\in\mathcal P}\frac{P(B)}{P(\mathbb T)}>u\right\}
+ \le2\mathbb P\left\{\max_{B\in\mathcal P}\frac{C(B)}{C(\mathbb T)}>u/32\right\}.
+\end{equation}
+For every deterministic Borel set $B$ and all sufficiently small
+$u>0$, with an absolute upper bound on the allowed $u$,
+\begin{equation}\label{eq:loc-lower-transfer}
+ \mathbb P\{P(B)/P(\mathbb T)\le u\}
+ \le2\mathbb P\{C(B)/C(\mathbb T)\le4\sqrt u\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equation \eqref{eq:loc-relative-error} integrates over every
+$\mathcal F_J$-measurable set $B$:
+\[
+ \mathbb E[\|c_r-p_{J,r}\|_{L^2(W1_B)}^2\mid\mathcal F_J]
+ \le\eta_{J,r}P(B).
+\]
+With conditional probability at least $1-4\eta_{J,r}$,
+$C(B)\ge P(B)/4$. Also
+$\mathbb E[C(\mathbb T)\mid\mathcal F_J]\le
+(1+\eta_{J,r})P(\mathbb T)$, so $C(\mathbb T)\le8P(\mathbb T)$
+with conditional probability at least $1-(1+\eta_{J,r})/8$.
+The intersection has probability greater than $1/2$. On it,
+$C(B)/C(\mathbb T)\ge P(B)/(32P(\mathbb T))$.
+Choose measurably a partition cell maximising the latter ratio and
+condition on its exceeding $u$. This proves
+\eqref{eq:loc-cell-transfer} without an additive error term.
+
+For the lower-mass assertion, on the event
+$P(B)\le uP(\mathbb T)$, conditional Markov gives
+$C(B)\le\sqrt u P(\mathbb T)$ with probability at least
+$1-(1+\eta_{J,r})\sqrt u$. The same relative-error estimate on the
+whole circle gives $C(\mathbb T)\ge P(\mathbb T)/4$ with probability
+at least $1-4\eta_{J,r}$. Their intersection has probability at least
+$1/2$ when $u$ is sufficiently small. This proves
+\eqref{eq:loc-lower-transfer}.
+\end{proof}
+
+\subsection{Returning to the boundary}
+
+\begin{lemma}[Analytic-weight comparison]\label{lem:loc-boundary}
+Let $p=p_J$, $0<r,\rho<1$, and
+$W(\theta)=|1-\rho e^{i\theta}|^{-4}$. Put
+\[
+ B(E)=\int_EW|p(e^{i\theta})|^2\frac{d\theta}{2\pi},\qquad
+ P(E)=\int_EW|p(re^{i\theta})|^2\frac{d\theta}{2\pi}.
+\]
+Then
+\begin{equation}\label{eq:loc-boundary-comparison}
+ B(E)\le r^{-J}P(E),\qquad
+ P(\mathbb T)\le D_{r,\rho}B(\mathbb T),\qquad
+ D_{r,\rho}=\left(\frac{1-r\rho}{1-\rho}\right)^4.
+\end{equation}
+In particular
+$B(E)/B(\mathbb T)\le r^{-J}D_{r,\rho}P(E)/P(\mathbb T)$.
+\end{lemma}
+
+\begin{proof}
+Write $p(z)=\prod_{j=1}^J(1-\overline\lambda_jz)$, with
+$|\lambda_j|<1$. The identity
+$|1-ra|^2-r|1-a|^2=(1-r)(1-r|a|^2)\ge0$
+gives $|p(e^{i\theta})|^2\le r^{-J}|p(re^{i\theta})|^2$.
+For the other assertion apply Hardy radial contraction to
+$h(z)=p(z)/(1-\rho z)^2$, and use
+\[
+ \frac{|1-r\rho e^{i\theta}|}{|1-\rho e^{i\theta}|}
+ \le\frac{1-r\rho}{1-\rho}.
+\]
+These are precisely the two estimates in
+\eqref{eq:loc-boundary-comparison}.
+\end{proof}
+
+\begin{theorem}[Ordinary-window diffuseness]
+\label{thm:loc-diffuseness}
+In the regime \eqref{eq:loc-regime},
+\begin{equation}\label{eq:loc-sup-diffuse}
+ \frac{\sup_\theta W_s(\theta)|p_J(e^{i\theta})|^2}
+ {J\int W_s(\theta)|p_J(e^{i\theta})|^2d\theta/(2\pi)}
+ \longrightarrow0\quad\text{in probability}.
+\end{equation}
+The same statement holds with $A_s$. The associated normalised
+boundary measures put a share bounded below in probability on every
+fixed nonempty open interval in the coordinate $x=\theta/s$.
+\end{theorem}
+
+\begin{proof}
+Fix a sufficiently large constant $\delta$, once and for all, and use
+$r=e^{-\delta/J}$ and $\rho=e^{-R/J}$. Then
+$\eta_{J,r}\to\delta^{-1}$, so Lemma~\ref{lem:loc-adaptive} applies
+for large $J$. Also $r^{-J}=e^\delta$ and
+$D_{r,\rho}\to(1+\delta/R)^4$ in the inner limit. These factors
+are bounded in the outer limit. Partition the circle into arcs with
+lengths between $1/(2J)$ and $1/J$.
+Theorem~\ref{thm:loc-gaussian-shape} implies that the largest Gaussian
+cell share tends to zero. To see this directly, restrict to a compact
+line interval using tightness; cover it by finitely many short
+intervals whose limiting masses are uniformly small, using
+non-atomicity; then use that a partition cell has rescaled length
+at most $1/R$. The tail contributes arbitrarily little.
+Lemmas~\ref{lem:loc-adaptive} and \ref{lem:loc-boundary} now give
+the same conclusion for the actual boundary cell shares. The large
+fixed factor $e^\delta$ causes no loss because
+\eqref{eq:loc-cell-transfer} has no additive approximation error.
+
+To convert cell shares to a supremum, take
+$g(z)=p_J(z)/(1-\rho z)^2$ and $J(1-\rho)\ge8$, one has
+\begin{equation}\label{eq:loc-rational-bernstein}
+ \max_{|z|=1}|g'(z)|\le CJ\max_{|z|=1}|g(z)|
+\end{equation}
+with an absolute constant. Here is an elementary proof. For $J\ge2$,
+the rational function
+\[
+ z\longmapsto\frac{p_J(z)}{z^{J-2}(z-\rho)^2}
+\]
+is bounded and analytic in the exterior disk, including infinity.
+Its boundary modulus is $|g|$. The exterior
+maximum principle bounds
+\[
+ |g(z)|\le\|g\|_\infty |z|^{J-2}
+ \left|\frac{z-\rho}{1-\rho z}\right|^2
+ \quad(1<|z|<1/\rho).
+\]
+On $|z|\le1+1/(2J)$ the right side is at most $C\|g\|_\infty$.
+Inside the disk the usual maximum principle gives the same bound.
+Cauchy's estimate on disks of radius $1/(4J)$ proves
+\eqref{eq:loc-rational-bernstein}. A maximum of $|g|$ consequently
+persists at at least half its size on an arc of length $c/J$.
+That arc meets a bounded number of partition cells. Therefore the
+left side of \eqref{eq:loc-sup-diffuse}, with $A_s$, is at most a
+fixed constant times the largest cell share. Comparability of the
+two weights proves \eqref{eq:loc-sup-diffuse} for $W_s$.
+
+It remains to prove the lower-mass assertion. Take finite intervals
+$\overline{I_0}\subset I$ in the rescaled coordinate. The Gaussian
+limit gives positive mass to $I_0$. Equation
+\eqref{eq:loc-lower-transfer} gives lower tightness of the radial
+prefix share $P(I_0)/P(\mathbb T)$. For $h=p_J/(1-\rho z)^2$,
+subharmonicity gives $|h(r\cdot)|^2\le P_r*|h|^2$, where $P_r$
+is the Poisson kernel. Outside $I$, its integral over $I_0$ is bounded
+by $C_{I_0,I}\delta/R$. Thus
+\[
+ P(I_0)\le D_{r,\rho}
+ \{B(I)+C_{I_0,I}\delta R^{-1}B(\mathbb T)\}.
+\]
+Using $P(\mathbb T)\ge r^JB(\mathbb T)$ gives
+\begin{equation}\label{eq:loc-positive-local-mass}
+ \frac{B(I)}{B(\mathbb T)}\ge
+ \frac{r^J}{D_{r,\rho}}\frac{P(I_0)}{P(\mathbb T)}
+ -C_{I_0,I}\frac{\delta}{R}.
+\end{equation}
+This proves the assertion for $A_s$, and comparability proves it for
+$W_s$. All constants here depend only on the displayed fixed
+intervals and the fixed choice of $\delta$.
+\end{proof}
+
+\begin{corollary}[Local packet weights]\label{cor:loc-packets}
+Let $V_{J,R}\ge0$ be deterministic weights such that, for all large
+$J,R$,
+\begin{equation}\label{eq:loc-packet-domination}
+ V_{J,R}\le C_VW_s\quad\text{on the circle},\qquad
+ V_{J,R}\ge c_VW_s\quad\text{on }\{\theta/s\in I\},
+\end{equation}
+where $C_V,c_V>0$ and a nonempty bounded interval $I$ are fixed.
+Their normalised boundary mass has vanishing maximum $O(J^{-1})$
+cell share in the order \eqref{eq:loc-regime}.
+If, after unimodular modulation, $V_{J,R}$ is a sum of a fixed
+number of squared trigonometric polynomials of bandwidth at most
+$C_*J$, then
+\[
+ \frac{\sup V_{J,R}|p_J|^2}
+ {J\int V_{J,R}|p_J|^2d\theta/(2\pi)}\longrightarrow0
+ \quad\text{in probability}.
+\]
+Constants may depend on $C_V,c_V,I,C_*$ and the fixed number of
+components, but not on $J$ or $R$.
+\end{corollary}
+
+\begin{proof}
+Divide the packet normaliser by the $W_s$ normaliser. Its lower
+bound is $c_V$ times the $W_s$ share of $I$, which is bounded below
+in probability by Theorem~\ref{thm:loc-diffuseness}. Every packet
+cell share is at most $C_V$ times the corresponding $W_s$ cell
+share divided by this normaliser ratio. This proves the first
+assertion. For the second, apply Bernstein's inequality to each
+product of a packet component with $p_J$. Its bandwidth is $O(J)$.
+At a maximum of the sum of the squared moduli, one component
+attains at least the maximum divided by the number of components.
+That component persists on an arc of length $c/J$. The resulting
+cell-mass lower bound proves the supremum assertion.
+\end{proof}
+
+Periodised Schwartz profiles, including the Gaussian value and
+derivative profiles on fixed compact sets of complex spatial points,
+satisfy \eqref{eq:loc-packet-domination} whenever their limiting
+profile is not identically zero. The corollary applies directly to
+their finite Fourier packet versions. Passage to a full heat kernel,
+when needed, is a separate kernel approximation and is not inferred
+from diffuseness alone.

@@ -1,0 +1,329 @@
+\section{Conditional Gaussian approximation in a central coefficient window}
+\label{sec:cg}
+
+Circle integrals in this section use $d\theta/(2\pi)$.
+A proper complex Gaussian variable of variance $v$ has independent real
+and imaginary parts of variance $v/2$. The bounded--Lipschitz distance
+$d_{\mathrm{BL}}$ is taken after identifying $\mathbb C^d$ with
+$\mathbb R^{2d}$.
+
+\subsection{The exact conditional covariance}
+
+Use the infinite Szeg\H{o} coupling of \cite[Section~7]{NPS}:
+\begin{equation}\label{eq:cg-szego}
+ \Phi_{j+1}^*(z)=\Phi_j^*(z)-\alpha_jz\Phi_j(z),\qquad
+ \Phi_j(z)=z^j\overline{\Phi_j^*(1/\bar z)},
+ \qquad \Phi_0^*=1.
+\end{equation}
+The independent rotationally invariant variables satisfy
+$|\alpha_j|^2\sim\operatorname{Beta}(1,j+1)$.
+In particular
+$\mathbb E|\alpha_j|^2=(j+2)^{-1}$ and
+$\mathbb E\alpha_j^2=0$.
+Let $\mathcal F_j=\sigma(\alpha_0,\ldots,\alpha_{j-1})$ and
+$M_{m,j}=[z^m]\Phi_j^*(z)$, with out-of-range coefficients set to zero.
+Then
+\begin{equation}\label{eq:cg-coeffmart}
+ M_{m,j+1}-M_{m,j}
+ =-\alpha_j\overline{M_{j-m+1,j}}.
+\end{equation}
+
+\begin{lemma}[Coarse conditional covariance]\label{lem:cg-covariance}
+Fix $0\le K\le N-1$ and define
+\[
+ \mu_K(d\theta)=\frac{2}{K+2}|\Phi_K^*(e^{i\theta})|^2
+                  \frac{d\theta}{2\pi},\qquad
+ \widehat\mu_K(r)=\int e^{-ir\theta}\mu_K(d\theta).
+\]
+For $K+1\le m,l\le N-K-1$,
+\begin{equation}\label{eq:cg-exactcov}
+ \mathbb E[M_{m,N-1}\overline{M_{l,N-1}}\mid\mathcal F_K]
+ =\left(1-\frac{m+l}{2N}\right)\widehat\mu_K(m-l).
+\end{equation}
+The corresponding conditional means and pseudocovariances are zero.
+The measures $\mu_K$ form a positive measure-valued martingale.
+These assertions also hold when the innovations after time $K$ are
+replaced by independent proper complex Gaussians of variances $(j+2)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Condition on $\mathcal F_K$ and put
+\[
+ x=z\bar w,\quad
+ A=\Phi_K^*(z)\overline{\Phi_K^*(w)},\quad
+ B=\Phi_K(z)\overline{\Phi_K(w)}.
+\]
+Write $A_j,B_j$ for the corresponding conditional kernels at degree $j$.
+Equation~\eqref{eq:cg-szego} gives
+\[
+ A_{j+1}=A_j+\frac{x}{j+2}B_j,\qquad
+ B_{j+1}=xB_j+\frac1{j+2}A_j.
+\]
+For $C_n=A_{n-1}+xB_{n-1}$, elimination yields
+$C_{n+1}=(1+x)C_n-xC_{n-1}$.
+The initial terms are
+\[
+ C_{K+1}=A+xB,\qquad
+ C_{K+2}=(1+x/(K+2))A+(x^2+x/(K+2))B.
+\]
+It follows that
+\[
+ C_N=\left(1+\frac{S_{N,K}(x)}{K+2}\right)A
+   +\left(x^{N-K}+\frac{S_{N,K}(x)}{K+2}\right)B,
+ \quad S_{N,K}(x)=\sum_{r=1}^{N-K-1}x^r.
+\]
+The identity at $x=1$ follows by polynomial continuity. Telescoping the
+first recursion also gives
+\[
+ N A_{N-1}=(K+1)A+\sum_{n=K+1}^{N-1}C_n.
+\]
+For $1\le r\le N-K-1$, the coefficients of $x^rA$ and $x^rB$ in this
+last expression, after division by $N$, are respectively
+\[
+ \frac{N-1-K-r}{N(K+2)},\qquad
+ \frac{N+1-r}{N(K+2)}.
+\]
+Extract the coefficient of $z^m\bar w^l$ in the stipulated interior
+range. For initial indices $a,b$ with $a-b=m-l$, reversing the indices
+in the $B$ term makes the combined numerator
+$2N-2m+a-b=2N-m-l$. The diagonal coefficient sum of $A$ is
+$\int e^{-i(m-l)\theta}|\Phi_K^*|^2d\theta/(2\pi)$.
+This proves \eqref{eq:cg-exactcov}.
+
+Equation~\eqref{eq:cg-coeffmart} makes each coefficient a martingale.
+Products of two coefficient martingales are also martingales, since
+$\mathbb E\alpha_j^2=0$. Their values at time $K$ vanish for the interior
+indices, proving the zero means and pseudocovariances.
+At equal circle arguments the kernel recursion gives
+\[
+ \mathbb E[|\Phi_{K+1}^*|^2\mid\mathcal F_K]
+ =\frac{K+3}{K+2}|\Phi_K^*|^2,
+\]
+which proves the measure-valued martingale assertion.
+Only the first two innovation moments and rotational centring were used,
+so the Gaussian continuation has the same covariance.
+\end{proof}
+
+\subsection{A deterministic diffuseness condition}
+
+An arbitrary complex packet can be reduced to the symmetric packets
+below by writing $b=b^++ib^-$, where
+\[
+ b_m^+=\frac{b_m+\overline{b_{N-m}}}{2},\qquad
+ b_m^-=\frac{b_m-\overline{b_{N-m}}}{2i}.
+\]
+Both satisfy $b_{N-m}^{\pm}=\overline{b_m^{\pm}}$.
+This reduction is used for complex evaluations of the real analytic
+terminal field.
+
+
+Fix $0<c<1/2$ and $0<\eta<1/2-c$, and let $K=\lfloor cN\rfloor$.
+Condition on an admissible deterministic coarse polynomial
+$p=\Phi_K^*$. Consider a fixed number $d$ of packets
+\[
+ Y_r=\sum_m b_{r,m}M_{m,N-1},\qquad
+ B_r(\theta)=\sum_m b_{r,m}e^{-im\theta},
+ \quad 1\le r\le d,
+\]
+whose coefficients are supported in $|m-N/2|\le\eta N$ and satisfy
+$b_{r,N-m}=\overline{b_{r,m}}$.
+Thus $e^{iN\theta/2}B_r(\theta)$ is real on the real axis.
+Assume that not all packets vanish. Define
+\begin{align}
+ E_p&=\int\sum_{r=1}^d|B_r(\theta)|^2|p(e^{i\theta})|^2
+                    \frac{d\theta}{2\pi},\nonumber\\
+ A_p&=\frac{2E_p}{K+2},\qquad
+ \delta_p=
+ \frac{\left\|\sum_{r=1}^d|B_r|^2|p|^2\right\|_\infty}{N E_p}.
+ \label{eq:cg-diffuseness}
+\end{align}
+Let $\Sigma_p$ be the exact conditional complex covariance matrix of
+$A_p^{-1/2}(Y_1,\ldots,Y_d)$, as given by
+Lemma~\ref{lem:cg-covariance}. Its pseudocovariance is zero.
+The reality condition on each centred kernel implies
+\begin{equation}\label{eq:cg-trace}
+ \mathbb E[|Y_r|^2\mid p]
+ =\frac1{K+2}\int |B_r|^2|p|^2\frac{d\theta}{2\pi},
+ \qquad \operatorname{tr}\Sigma_p=\frac12.
+\end{equation}
+Indeed the part of \eqref{eq:cg-exactcov} proportional to
+$(m-N/2)+(l-N/2)$ cancels pointwise in the integral: for a real centred
+kernel it is a multiple of $G'G-GG'$.
+
+\begin{theorem}[Conditional central Gaussian approximation]
+\label{thm:cg-diffuse}
+For fixed $c,\eta,d$ as above there is a deterministic function
+$\rho_{c,\eta,d}:[0,\infty)\to[0,2]$, tending to zero at zero, such that
+\begin{equation}\label{eq:cg-approx}
+ d_{\mathrm{BL}}\left(
+  \mathcal L(A_p^{-1/2}(Y_1,\ldots,Y_d)\mid p),
+  \mathcal N_{\mathbb C}(0,\Sigma_p)\right)
+ \le\rho_{c,\eta,d}(\delta_p+N^{-1}).
+\end{equation}
+The bound is uniform over the coarse polynomial and the packet
+coefficients. The Gaussian is proper and may have singular covariance.
+For one packet it has complex variance $1/2$.
+\end{theorem}
+
+\begin{proof}
+The proof first treats Gaussian innovations after time $K$.
+The total-variation driver replacement established earlier, with error
+$O_c(N^{-1/2})$, returns the result to the original Szeg\H{o} law.
+Its constant is independent of the coarse polynomial and the packet.
+
+\paragraph{The ordered chaos expansion.}
+Write $g_j$ for independent proper complex Gaussians with
+$\mathbb E|g_j|^2=(j+2)^{-1}$. On the circle the continued recursion is
+\[
+ \Phi_{j+1}^*(e^{i\theta})
+ =\Phi_j^*(e^{i\theta})-g_je^{i(j+1)\theta}
+                             \overline{\Phi_j^*(e^{i\theta})}.
+\]
+Its term in homogeneous Gaussian chaos of order $q\ge1$ is
+\begin{equation}\label{eq:cg-chaosexpansion}
+ (-1)^q p_q(\theta)
+ \sum_{N-2\ge j_1>\cdots>j_q\ge K}
+  g_{j_1}\bar g_{j_2}g_{j_3}\cdots
+  \exp\!\left(i\theta\sum_{a=1}^q(-1)^{a-1}(j_a+1)\right),
+\end{equation}
+where $p_q=p$ for even $q$ and $p_q=\bar p$ for odd $q$.
+Every innovation occurs at most once in each monomial. Distinct ordered
+tuples are orthogonal, as are distinct chaos orders. The order-zero term
+does not contribute to a central packet, since it has degree at most $K$.
+
+For one packet write $Y=\sum_{q\ge1}Y_q$. Let $E_r$ denote its individual
+energy, so $E_r\le E_p$. Its tuple coefficient is a Fourier coefficient
+$C_v^{(q)}$ of $B_rp_q$, and Parseval gives
+\[
+ \sum_v|C_v^{(q)}|^2=E_r.
+\]
+At a fixed alternating sum, choose the last $q-1$ indices. The first is
+then determined. Hence the number of tuples is at most
+$(N-K)^{q-1}/(q-1)!$, and
+\begin{equation}\label{eq:cg-chaostail}
+ \mathbb E|Y_q|^2
+ \le\frac{E_r}{K+2}
+     \frac{((N-K)/(K+2))^{q-1}}{(q-1)!}.
+\end{equation}
+Choose a fixed $R_c$ bounding $(N-K)/(K+2)$. Orthogonality yields
+\begin{equation}\label{eq:cg-tailuniform}
+ A_p^{-1}\mathbb E\left|\sum_{q>Q}Y_q\right|^2
+ \le\frac12\sum_{q>Q}\frac{R_c^{q-1}}{(q-1)!}.
+\end{equation}
+The bound tends to zero as $Q\to\infty$, uniformly in all other data.
+
+\paragraph{Separated innovation bands.}
+Partition $\{K,\ldots,N-2\}$ into $L$ consecutive bands of lengths at
+most $\lceil(N-K)/L\rceil$. In order $q$, keep only tuples having at most
+one index in each band, and call the result $Y_{q,L}$.
+For $q\ge3$, a discarded ordered tuple has an adjacent pair in one band.
+Choose that pair, its larger index, its difference, and any other $q-3$
+indices. The last index is then fixed by the alternating sum.
+The resulting count at each sum is at most
+$C_q(N^{q-1}/L+N^{q-2})$.
+For $q=2$ the difference of the indices must be at least
+$(1/2-c-\eta)N-O(1)$: the packet lies beyond the degree-$K$ coarse
+polynomial. Such a pair cannot lie in one band when $L$ is sufficiently
+large in terms of $c,\eta$. There is no restriction for $q=1$.
+Using $K\asymp_cN$ in the variance sum therefore gives
+\begin{equation}\label{eq:cg-banderror}
+ A_p^{-1}\mathbb E|Y_q-Y_{q,L}|^2
+ \le C_{c,q}(L^{-1}+N^{-1}),\qquad q\ge3.
+\end{equation}
+The errors for $q=1,2$ are zero for all sufficiently large $L$.
+
+Each retained band assignment is an integral
+\begin{equation}\label{eq:cg-bandterm}
+ F=\int a(\theta)\prod_{a=1}^q
+          Z_{I_a}(\theta)^{\varepsilon_a}\frac{d\theta}{2\pi},
+ \qquad
+ Z_I(\theta)=\sum_{j\in I}g_je^{i(j+1)\theta}.
+\end{equation}
+The distinct bands $I_a$ give independent Gaussian fields, and
+$\varepsilon_a$ alternates between identity and conjugation.
+The amplitude is $a=B_rp_q$. For a fixed $q,L$, the number of assignments
+is finite and independent of $N$.
+
+\paragraph{The four-cycle bound.}
+Summation by parts in a band gives
+\begin{equation}\label{eq:cg-bandcov}
+ \left|\mathbb E[Z_I(\theta)\overline{Z_I(\phi)}]\right|
+ \le C_c h_N(\theta-\phi),\qquad
+ h_N(u)=\min\left(1,\frac1{N|\sin(u/2)|}\right).
+\end{equation}
+To verify this, the weights $(j+2)^{-1}$ have maximum and total variation
+at most $C_c/N$, while a partial geometric sum is bounded by
+$2/|1-e^{iu}|$. The variance at $u=0$ is bounded by $C_c$.
+
+For a real projection of a fixed-order sum of terms
+\eqref{eq:cg-bandterm}, Wick's formula writes the fourth cumulant as a
+finite sum of connected diagrams on four vertices. Each vertex has degree
+$q$, and no loop occurs: within one term each Gaussian factor belongs to
+a distinct band. In a regular loop-free multigraph on four vertices,
+opposite-edge multiplicities are equal. If the graph is connected, at
+least two of the three opposite-edge pairs occur. Those pairs contain a
+cycle through all four vertices. Since $h_N\le1$, every other edge can
+be removed in an upper bound.
+
+Set
+\[
+ M^2=\left\|\sum_{r=1}^d|B_r|^2|p|^2\right\|_\infty.
+\]
+The amplitude product at four vertices is bounded by $M^2$ times one half
+the sum of the squared amplitudes at any two selected vertices.
+Integrating the four-cycle after anchoring either selected vertex gives
+$h_N^{*4}(0)$, with normalised circle convolution. Young's inequality gives
+\begin{equation}\label{eq:cg-cyclebound}
+ h_N^{*4}(0)\le\|h_N\|_{4/3}^{4}\le C N^{-3},
+\end{equation}
+because $\int h_N^{4/3}\le C/N$.
+Every squared amplitude has integral at most $E_p$.
+Thus, for every fixed real projection of a normalised order-$q$ vector,
+\begin{equation}\label{eq:cg-cumulant}
+ |\operatorname{cum}_4|
+ \le C_{c,q,L,d}\frac{M^2E_p}{N^3A_p^2}
+ \le C_{c,q,L,d}\delta_p.
+\end{equation}
+For $q=1$ the vector is Gaussian already.
+
+\paragraph{Gaussian convergence and uniformity.}
+For fixed $Q,L$, the fourth-moment theorem and its vector extension
+\cite{NP2005,NN2011} apply to all real and imaginary components in orders
+$1,\ldots,Q$. Their variances are uniformly bounded by
+\eqref{eq:cg-chaostail}; their fourth cumulants vanish when $\delta_p\to0$.
+Along a subsequence on which the covariance matrices converge, the
+retained vector therefore converges to a centred Gaussian vector with
+that covariance. Zero-variance components tend to zero in $L^2$; they
+cause no difficulty. The conclusion also permits singular covariance.
+
+Choose $Q$ so that \eqref{eq:cg-tailuniform} is small, and then choose
+$L$ so that \eqref{eq:cg-banderror} is small for $q\le Q$.
+These choices are uniform over the coarse polynomial and packet.
+The discarded $L^2$ norms control both bounded--Lipschitz distance and
+the difference of covariance matrices by Cauchy--Schwarz.
+Gaussian laws depend continuously on their covariance matrices, including
+at singular matrices. Thus any sequence with $N\to\infty$ and
+$\delta_p\to0$ has the asserted Gaussian approximation with the exact
+covariance $\Sigma_p$.
+
+This sequential statement is uniform. Otherwise, a sequence of
+deterministic counterexamples with $\delta_p+N^{-1}\to0$ would contradict
+the preceding argument. Taking the supremum of the distances over
+$\delta_p+N^{-1}\le u$ supplies a function tending to zero at zero.
+The uniform beta-to-Gaussian driver error can be absorbed into that
+function. This proves \eqref{eq:cg-approx}.
+\end{proof}
+
+\begin{remark}\label{rem:cg-scope}
+Theorem~\ref{thm:cg-diffuse} proves a conditional Gaussian approximation
+from an explicit spatial condition. It does not assert that a shrinking
+heat window satisfies that condition. For a value and scaled derivative
+packet, the required numerator in \eqref{eq:cg-diffuseness} is
+$\sup(|G|^2+s^2|G'|^2)|\Phi_K^*|^2$, where
+$s=\sqrt{2\kappa}/N$, and the denominator is the corresponding window's
+own mass. Global diffuseness on the circle is insufficient for that
+statement. The separate local covariance-measure limit, removal of a
+compact frequency cutoff, and the logarithmic-derivative expectation
+limit are also not consequences of this theorem.
+No Riemann-hypothesis assumption enters the argument.
+\end{remark}

@@ -1,0 +1,55 @@
+{
+  "seed": 2026122913,
+  "cases": [
+    {
+      "N": 10,
+      "K": 2,
+      "W": 1,
+      "chaos_expansion_error": 1.1102230246251565e-16,
+      "variance": 0.8912584339767549,
+      "exact_conditional_variance": 0.8912584339767546,
+      "relative_covariance_error": 2.491360490517642e-16,
+      "count_bounds_ok": true,
+      "exact_alternating_counts_ok": true,
+      "tail_bounds_ok": true
+    },
+    {
+      "N": 12,
+      "K": 2,
+      "W": 1,
+      "chaos_expansion_error": 2.220446049250313e-16,
+      "variance": 3.7392573553592237,
+      "exact_conditional_variance": 3.7392573553592237,
+      "relative_covariance_error": 0.0,
+      "count_bounds_ok": true,
+      "exact_alternating_counts_ok": true,
+      "tail_bounds_ok": true
+    },
+    {
+      "N": 14,
+      "K": 3,
+      "W": 1,
+      "chaos_expansion_error": 8.326672684688674e-17,
+      "variance": 0.8567213364147289,
+      "exact_conditional_variance": 0.8567213364147289,
+      "relative_covariance_error": 0.0,
+      "count_bounds_ok": true,
+      "exact_alternating_counts_ok": true,
+      "tail_bounds_ok": true
+    },
+    {
+      "N": 16,
+      "K": 4,
+      "W": 1,
+      "chaos_expansion_error": 4.440892098500626e-16,
+      "variance": 2.0342578368203914,
+      "exact_conditional_variance": 2.0342578368203914,
+      "relative_covariance_error": 0.0,
+      "count_bounds_ok": true,
+      "exact_alternating_counts_ok": true,
+      "tail_bounds_ok": true
+    }
+  ],
+  "passed": true,
+  "scope": "Finite-size algebra checks, not a proof of local coarse diffuseness."
+}

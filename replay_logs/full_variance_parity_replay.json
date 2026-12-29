@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "matrix_sizes": [
+    5,
+    18
+  ],
+  "maximum_chaos_order": 8,
+  "exact_rational_frequency_checks": 3527,
+  "maximum_fraction_of_stated_bound": "17/18",
+  "maximizer_N_K_q_d": [
+    18,
+    15,
+    1,
+    16
+  ],
+  "scope": "Finite algebra audit; the uniform theorem is proved in the note."
+}

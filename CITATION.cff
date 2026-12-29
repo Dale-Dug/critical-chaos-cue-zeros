@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this reproducibility package, cite the accompanying manuscript."
+type: software
+title: "Reproducibility package for A critical-chaos limit for heat-evolved CUE zeros"
+version: "1"
+doi: "10.5281/zenodo.25753049"
+url: "https://doi.org/10.5281/zenodo.25753049"
+authors:
+  - family-names: Raymond
+    given-names: Dale James
+    orcid: "https://orcid.org/0009-0001-1682-8529"
+preferred-citation:
+  type: article
+  title: "A critical-chaos limit for heat-evolved CUE zeros"
+  authors:
+    - family-names: Raymond
+      given-names: Dale James
+      orcid: "https://orcid.org/0009-0001-1682-8529"
+  year: 2026
+  doi: "10.5281/zenodo.25753049"
+  url: "https://doi.org/10.5281/zenodo.25753049"
+  notes: "Preprint, version 1, 29 December 2026. Published on Zenodo."
+keywords:
+  - Circular unitary ensemble
+  - critical Gaussian multiplicative chaos
+  - heat flow
+  - random analytic functions

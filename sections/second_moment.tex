@@ -1,0 +1,164 @@
+\section{Heat-flow energy and the logarithmic mass exponent}
+\label{sec:energy}
+
+The second moment of the Gaussian-window variance has a scaling
+interpretation that applies to a general projectively invariant control
+measure. The critical case follows by verifying the exponent and the
+logarithmic integrability in this identity.
+
+\begin{proposition}[Log-mass exponent and variance fluctuations]
+\label{prop:scale-exponent}
+Let $M$ have full support, satisfy \eqref{eq:G}, and have a projective
+law invariant under translations and positive dilations. Choose the
+representative $M([-1,1])=1$ and suppose, for a finite $d$,
+\[
+ \mathbb E\log M([-a,a])=d\log a\qquad(a>0).
+\]
+For the Gaussian smoothing
+\[
+ H_t(x)=\frac1{\sqrt{2\pi t}}\int e^{-(x-u)^2/(2t)}M(du),
+ \quad h_t=\log H_t,\quad q_t=\partial_xh_t,\quad r_t=\partial_{xx}h_t,
+\]
+assume
+$\mathbb E\sup_{a\le t\le b}|h_t(0)|<\infty$
+whenever $0<a<b<\infty$. Then $d\ge1$ and
+\begin{equation}\label{eq:scale-exponent-energy}
+ \mathbb E q_t(0)^2=\frac{d-1}{t},\qquad
+ \mathbb E r_t(0)^2=\frac{d-1}{t^2},\qquad
+ \mathbb E(1+t r_t(0))^2=d.
+\end{equation}
+Writing $V=1+t r_t(0)$ and $c=\mathbb E\sqrt V$, the laws of $V$
+and $\sqrt t\,q_t(0)$ do not depend on $t$. If $d>1$, then
+\[
+ \frac1{\sqrt d}<c<1.
+\]
+If $d=1$, the projective law of $M$ is the law of Lebesgue measure.
+\end{proposition}
+
+\begin{proof}
+Projective scaling means that
+$M_a(B)=M(aB)/M([-a,a])$ has the law of $M$. Changing variables
+$u=\sqrt t\,v$ gives
+\[
+ \mathbb E h_t(0)=\frac{d-1}{2}\log t+\mathbb E h_1(0).
+\]
+Only equality in law and integrability are used; independence of
+the normalising mass and shape is unnecessary. Differentiation of
+the Gaussian convolution gives
+\[
+ \partial_t h_t=\tfrac12(r_t+q_t^2),\qquad
+ V_t(x):=1+t r_t(x)=t^{-1}\operatorname{Var}_{\nu_{t,x}}u,
+ \quad \nu_{t,x}(du)\propto e^{-(x-u)^2/(2t)}M(du).
+\]
+Theorem~\ref{thm:stationary} gives
+$\mathbb E r_t(0)=0$ and $\mathbb E|r_t(0)|\le2/t$.
+The log-integrability hypothesis and Tonelli applied to the
+nonnegative term $q_t^2$ therefore give
+\[
+ \int_a^b\mathbb E q_t(0)^2\,dt=(d-1)\log(b/a).
+\]
+Projective scaling gives
+$q_t(0)\overset d=t^{-1/2}q_1(0)$, initially allowing an infinite
+moment. The integral identity proves finiteness, the first identity
+in \eqref{eq:scale-exponent-energy}, and $d\ge1$.
+
+The spatial derivative of the heat equation is
+$\partial_tq=\tfrac12\partial_{xx}q+q\partial_xq$.
+Choose smooth even $0\le\chi_R\le1$ increasing to one, with
+$\chi_R=1$ on $[-R,R]$ and $\chi_R=0$ outside $[-2R,2R]$.
+Let $\Phi_R''=\chi_R$, $\Phi_R(0)=\Phi_R'(0)=0$, and
+$G_R'=q\Phi_R'$, $G_R(0)=0$. Then
+$0\le\Phi_R(q)\le q^2/2$, $|G_R(q)|\le Rq^2$, and
+\[
+ \partial_t\Phi_R(q)
+ =\tfrac12\partial_{xx}\Phi_R(q)+\partial_xG_R(q)
+  -\tfrac12\chi_R(q)r^2.
+\]
+Multiply by a nonnegative compact smooth spatial test of integral
+one and integrate over $a\le t\le b$. Stationarity annihilates
+the expected divergence terms; their absolute integrability follows
+from the first identity in \eqref{eq:scale-exponent-energy}.
+The nonnegative last term is consequently integrable, before any
+second moment of $r$ has been assumed. Monotone convergence,
+separately at the two finite endpoint expectations and in the
+nonnegative integral, gives
+\[
+ \int_a^b\mathbb E r_t(0)^2\,dt
+  =(d-1)(a^{-1}-b^{-1}).
+\]
+Since $r_t(0)\overset d=t^{-1}r_1(0)$, this proves the second
+identity in \eqref{eq:scale-exponent-energy}. Its third identity
+uses $\mathbb E r_t(0)=0$.
+
+Full support gives $V>0$ almost surely and
+Theorem~\ref{thm:stationary} gives $\mathbb EV=1$.
+H\"older and Jensen yield
+\[
+ 1=\mathbb EV\le(\mathbb E\sqrt V)^{2/3}
+                    (\mathbb EV^2)^{1/3}=c^{2/3}d^{1/3},
+ \qquad c\le1.
+\]
+Equality in either bound makes $V$ constant. For $d>1$ this
+contradicts $\mathbb EV=1$ and $\mathbb EV^2=d$, so both
+inequalities are strict. For $d=1$, $V=1$ almost surely, and the
+equality case in Theorem~\ref{thm:stationary}, together with
+projective scale invariance, identifies Lebesgue measure.
+\end{proof}
+
+\begin{theorem}[The critical second moment]\label{thm:secondmoment}
+For the critical projective measure constructed above,
+\begin{equation}\label{eq:secondmoment}
+ \E V=1,\qquad \E V^2=2,\qquad
+ \frac1{\sqrt2}<c_{\rm crit}<1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use $M(I_1)=1$. Exact scaling of interval masses and their positive and
+negative moments imply
+\begin{equation}\label{eq:logmass}
+ \E\log M(I_a)=2\log a\qquad(a>0).
+\end{equation}
+For $a\le1$, take logarithms in \eqref{eq:scaling} and subtract the
+integrable logarithm of the normalising mass. For $a>1$, use the
+reciprocal contraction. The mass moments in \eqref{eq:moments}
+justify all logarithmic expectations. The projective mass exponent
+in Proposition~\ref{prop:scale-exponent} is therefore $d=2$.
+
+For the heat smoothing in that proposition, the anchored mass gives
+a deterministic positive lower bound for $H_t(0)$ on every compact
+time interval $[a,b]\subset(0,\infty)$. Equation~\eqref{eq:massmoment},
+dyadic Gaussian tails and $(\sum a_n)^q\le\sum a_n^q$ for
+$0<q<1/2$ give a finite positive fractional moment of
+$\sup_{a\le t\le b}H_t(0)$. Hence
+\[
+ \E\sup_{a\le t\le b}|\log H_t(0)|<\infty.
+\]
+Every hypothesis of Proposition~\ref{prop:scale-exponent} holds.
+At $t=1/2$ its variance ratio is precisely
+$V=2\operatorname{Var}_{\nu}u$ in \eqref{eq:mainconstant}; its law
+is independent of $t$. The proposition gives the second moment
+and the strict bounds, while Theorem~\ref{thm:stationary} gives
+the first moment.
+\end{proof}
+
+The number $d$ is the expected logarithmic mass-scaling exponent at
+an ordinary spatial point. Thus the identity $\E V^2=2$ records the
+critical scaling law. Proposition~\ref{prop:scale-exponent} concerns
+random control measures and makes no assertion about another matrix
+ensemble.
+
+There is also a stationary conditional identity
+\[
+ \E[V_t\mid q_t]=1.
+\]
+For continuous compactly supported $\psi$, take a bounded primitive
+$\Psi$. Stationarity, the spatial chain rule and $\E|r_t|<\infty$ give
+$\E[\psi(q_t)r_t]=0$. Approximation identifies the conditional expectation.
+This does not assert independence.
+
+The harmonic-trap log-correlated potential is related to the Burgers model
+in \cite{FLR}. Its velocity-distribution argument uses replica continuation;
+the proof above does not. Its velocity is the Gibbs barycentre, whereas
+$V$ is the Gibbs variance. Neither it nor these two moments establishes
+an exponential law for $V$. No third-moment identity or closed form for
+$c_{\rm crit}$ is proved here; see Conjecture~\ref{conj:critical-constant}.

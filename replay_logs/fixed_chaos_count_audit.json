@@ -1,0 +1,9 @@
+{
+  "exact_integer_tuple_count_checks": 38205,
+  "passed": true,
+  "N_range": [
+    5,
+    20
+  ],
+  "q_max": 7
+}

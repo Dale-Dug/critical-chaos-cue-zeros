@@ -1,0 +1,302 @@
+\section{Full-chaos logarithms and zero counts}
+\label{sec:zero-expectation}
+
+The logarithmic potential of the full analytic field gives control
+without a direct estimate of its singular quotient.  No chaos cutoff occurs
+in the estimates below.
+
+\begin{lemma}[A strip estimate]\label{lem:zero-strip}
+Fix $r>0$ and $p\ge1$.  Let $f$ be $2\pi$-periodic and analytic near
+$|\operatorname{Im}z|\le r$, and put
+$M=\sup_{|\operatorname{Im}z|\le r}|f(z)|$.  If
+$\sup_{t\in\mathbb R}|f(t)|\ge a>0$, then
+\[
+ \left(\int_0^{2\pi}(\log^-|f(t)|)^p\,dt\right)^{1/p}
+ \le C_{r,p}\{1+\log^+M+|\log a|\}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $t_0\in[0,2\pi]$ with $|f(t_0)|\ge a$.  On the rectangle
+$(-\pi,3\pi)\times(-r,r)$, $v=\log M-\log|f|$ is nonnegative and
+superharmonic and $v(t_0)\le\log(M/a)$.  Its Riesz decomposition is a
+nonnegative harmonic function plus the Green potentials of its zeros.
+Harnack controls the harmonic part on the real segment by its value
+at $t_0$.  Split the zeros into a fixed compact neighbourhood of the
+segment and its complement.  The Green function at $t_0$ has a
+uniform positive lower bound on the compact set, so its total zero
+multiplicity is at most $C_r\log(M/a)$.  Each Green kernel has a
+uniformly bounded $L^p$ norm on the segment, since its singularity is
+logarithmic.  The complementary potential is positive harmonic near
+the segment and is controlled by Harnack.  Minkowski gives
+$\|v\|_{L^p}\le C_{r,p}\log(M/a)$, and
+$\log^-|f|\le v+\log^-M$ proves the claim.  Smaller rectangles and
+a limit handle boundary zeros.
+\end{proof}
+
+\begin{theorem}[Uniform logarithms from factorial chaos tails]
+\label{thm:zero-rotation}
+Let $F=\sum_{q\ge0}F_q$ be a complex Gaussian polynomial decomposed
+into homogeneous Wiener chaoses.  Suppose
+\begin{equation}\label{eq:zero-factorial}
+ \mathbb E|F|^2=1,\qquad \mathbb E|F_q|^2\le C R^q/q!.
+\end{equation}
+The Gaussian dimension and degree may vary.  For every finite $p\ge1$,
+$\mathbb E|\log|F||^p\le C_{C,R,p}$.
+\end{theorem}
+\begin{proof}
+For independent standard real Gaussian vectors $X,X'$, set
+$f(z)=F(X\cos z+X'\sin z)$, with polynomial continuation in the real
+coordinates.  This is entire and periodic.  The identity
+$\cos^2z+\sin^2z=1$ preserves Wick contractions.  Each order remains
+a homogeneous chaos in the doubled Gaussian vector, different orders
+remain orthogonal, and
+\[
+ \mathbb E|F_q(X\cos z+X'\sin z)|^2
+ =\{\cosh(2\operatorname{Im}z)\}^{q}\mathbb E|F_q|^2.
+\]
+Thus $\mathbb E|f(z)|^2\le C\exp(R\cosh(2\operatorname{Im}z))$.
+The submean inequality on a slightly larger fixed strip gives
+\begin{equation}\label{eq:zero-stripmax}
+ \mathbb E\sup_{|\operatorname{Im}z|\le r}|f(z)|^2\le C_{C,R,r}.
+\end{equation}
+One expanded period of the strip contains the fixed-radius disks
+needed in the submean bound.
+
+Hypercontractivity gives
+$\|F\|_4\le\sqrt C\sum_q(3R)^{q/2}/\sqrt{q!}<\infty$.
+Paley--Zygmund supplies $a,p_0>0$, depending only on $C,R$, with
+$\mathbb P(|F|\ge a)\ge p_0$.  For real $t$, the vectors
+$X_t=X\cos t+X'\sin t$ and
+$X_{t+\pi/2}=-X\sin t+X'\cos t$ are independent standard Gaussians.
+Tonelli and rotation invariance therefore imply
+\[
+ p_0\mathbb E(\log^-|F|)^p
+ \le\mathbb E\frac1{2\pi}\int_0^{2\pi}
+ (\log^-|f(t)|)^p\mathbf1_{\{|f(t+\pi/2)|\ge a\}}\,dt.
+\]
+If the indicator is nonzero, $\sup_{\mathbb R}|f|\ge a$.
+Lemma~\ref{lem:zero-strip} and \eqref{eq:zero-stripmax} bound the
+right side uniformly.  Tonelli proves finiteness rather than assuming
+it.  Positive logarithms follow from the second moment.
+\end{proof}
+
+\subsection{The actual full packet variance}
+Condition on $p=\Phi_K^*$, $K=\lfloor cN\rfloor$, $0<c<1$, and use
+independent proper Gaussian suffix innovations with variances
+$(j+2)^{-1}$, $K\le j\le N-2$.  Put $M=N-1-K$.  Apply an arbitrary
+complex coefficient packet, and call its $q$th chaos $H_q$.
+
+\begin{lemma}[Parity domination]\label{lem:zero-parity}
+For every packet,
+\begin{align}
+ \mathbb E|H_{2r+1}|^2
+ &\le\frac{N}{K+2}\frac{[M/(K+2)]^{2r}}{(2r)!}
+       \mathbb E|H_1|^2,\quad r\ge0,\label{eq:zero-odd}\\
+ \mathbb E|H_{2r}|^2
+ &\le\frac{N^2}{(K+2)^2}\frac{[M/(K+2)]^{2r-2}}{(2r-2)!}
+       \mathbb E|H_2|^2,\quad r\ge1.\label{eq:zero-even}
+\end{align}
+There is no frequency support condition.
+\end{lemma}
+\begin{proof}
+At alternating frequency $d$, the ordered recursion has a common
+packet coefficient within each parity.  The exact tuple counts are
+\[
+ n_{2r}(d)=\binom{d-1}{r-1}\binom{M-d}{r},\qquad
+ n_{2r+1}(d)=\binom{d-K-1}{r}\binom{N-1-d}{r}.
+\]
+Distinct tuples are orthogonal and their variance weights lie between
+$N^{-q}$ and $(K+2)^{-q}$.  Every odd-order frequency occurs at order
+one and $n_{2r+1}(d)\le M^{2r}/(2r)!$.  Every even-order frequency
+occurs at order two, where $n_2(d)=M-d$, and
+\[
+ \frac{n_{2r}(d)}{n_2(d)}
+ \le\frac{d^{r-1}(M-d)^{r-1}}{(r-1)!r!}
+ \le\frac{M^{2r-2}}{(2r-2)!}.
+\]
+Multiply by the squared common packet coefficient and sum over $d$.
+The lower variance weights at orders one and two give the assertions.
+\end{proof}
+
+Include the deterministic order-zero term in the spatial half field
+$H(z)$ and fix the terminal phase $\psi$.  The real terminal field is
+\begin{equation}\label{eq:zero-terminal}
+ F_\psi(z)=\{e^{-i\psi/2}H(z)
+                  -e^{i\psi/2}\overline{H(\bar z)}\}/i.
+\end{equation}
+For positive $q,r$ and all complex $z,w$,
+$\mathbb E[H_q(z)H_r(w)]=0$: the largest innovation index in a product
+appears holomorphically once or twice.  Hence
+\[
+ \mathbb E|F_{\psi,q}(z)|^2
+ =\mathbb E|H_q(z)|^2+\mathbb E|H_q(\bar z)|^2\quad(q\ge1).
+\]
+The uncentred moment $A_\psi(z)=\mathbb E|F_\psi(z)|^2$ dominates
+the squared mean and both controlling orders.  Since
+$N/(K+2),M/(K+2)\le1/c$, enlarging a factorial base absorbs the shifts
+by one and two in the factorials.  Theorem~\ref{thm:zero-rotation}
+therefore proves the following full-recursion assertion.
+
+\begin{corollary}\label{cor:zero-full-log}
+For each finite $p\ge1$, uniformly in the dimension, coarse polynomial,
+packet, terminal phase and complex point with $A_\psi(z)>0$,
+\[
+ \mathbb E\left[\left|\log\frac{|F_\psi(z)|}{\sqrt{A_\psi(z)}}
+              \right|^p\mathrel\big|\Phi_K^*,\psi\right]\le C_{c,p}.
+\]
+The same bound holds for a Gaussian reference with the same conditional
+mean and covariance, including rank-one or deterministic nonzero
+limits.  No lower covariance-eigenvalue bound is required.
+\end{corollary}
+Common deterministic zeros of a conditional analytic field can be
+omitted from pointwise statements; they form a planar null set.
+
+\subsection{Log potentials and real zero counts}
+\begin{theorem}[Expected complex-zero comparison]
+\label{thm:zero-potential}
+Let $F_n$ be random analytic fields and $G_n$ conditional Gaussian
+references on $D$, with matching conditional means and covariance
+kernels given $\mathcal E_n$.  Put
+$A_n(z)=\mathbb E(|F_n(z)|^2\mid\mathcal E_n)>0$ almost everywhere.
+Suppose the conditional $p$th moments of
+$|\log(|F_n(z)|/\sqrt{A_n(z)})|$ and their Gaussian counterparts are
+bounded locally uniformly by deterministic constants, for some $p>1$.
+Suppose the conditional bounded-Lipschitz distance between the two
+normalised values tends to zero in probability for almost every
+complex $z$.  Assume locally finite expected zero measures and
+integrable conditional Poincar\'e--Lelong identities.  Then for every
+$\varphi\in C_c^2(D)$,
+\[
+ \mathbb E\sum_{F_n(z)=0}\varphi(z)
+ -\mathbb E\sum_{G_n(z)=0}\varphi(z)\longrightarrow0.
+\]
+\end{theorem}
+\begin{proof}
+Let $r_n(z)$ be the environment average of the difference of the two
+conditional normalised log expectations.  Truncate $\log|w|$ to
+$[-B,B]$.  The truncation is bounded and Lipschitz, and the two
+truncation errors are at most $CB^{1-p}$.  Conditional approximation
+and then $B\to\infty$ give $r_n(z)\to0$ almost everywhere, while
+$|r_n(z)|\le C$ locally uniformly.  Conditional Poincar\'e--Lelong gives
+\[
+ \mathbb E\sum_{F_n(z)=0}\varphi(z)
+ -\mathbb E\sum_{G_n(z)=0}\varphi(z)
+ =\frac1{2\pi}\int_D\Delta\varphi(z)r_n(z)\,dA(z).
+\]
+The common term $\tfrac12\log A_n(z)$ cancels before environment
+averaging.  No uniform moment of that coarse amplitude is assumed.
+Dominated convergence proves the result.  At each finite matrix size,
+the required conditional identities and finite counts hold directly.
+\end{proof}
+
+\begin{theorem}[Expected real-zero transfer]\label{thm:zero-real}
+In addition to Theorem~\ref{thm:zero-potential}, assume that $F_n$ and
+$G_n$ are real on $D\cap\mathbb R$. Suppose the reference
+expected complex-zero measures converge to that of a real-analytic
+field $G$ with simple real zeros almost surely, no fixed-point zero
+atom, and locally finite expected zero measure.  Suppose the real
+finite-dimensional values of $F_n$, after positive spatially constant
+normalisation, converge to those of $G$.  For each compact real
+interval $I$ whose endpoints have zero expected limiting zero mass,
+\[
+ \mathbb E N_{F_n}(I)\longrightarrow\mathbb E N_G(I).
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound, majorise the indicator of $I$ by a smooth function
+supported in an arbitrarily thin complex neighbourhood.  Apply
+Theorem~\ref{thm:zero-potential} and reference measure convergence,
+then shrink the neighbourhood.  Local finiteness gives the bound.
+For the lower bound, sign changes on a finite mesh are bounded by the
+real-zero count.  This bounded statistic converges in expectation by
+finite-dimensional convergence and the absence of atoms at zero.
+On nested meshes with dense union, sign changes increase to the real
+zero count of $G$, since its zeros are simple.  Monotone convergence
+proves the lower bound.
+\end{proof}
+
+\subsection{The real Gaussian reference potential}
+For a symmetric interior packet with real physical kernel $K$, the
+exact half-field covariance is a symmetric convolution term plus
+\[
+ \frac{i}{2N}\int\{K'(z-u)\overline{K(w-u)}
+                 -K(z-u)\overline{K'(w-u)}\}\,\mu_K(du).
+\]
+The terminal covariance is $C_H(z,w)+C_H(\bar w,\bar z)$, so the
+displayed correction cancels identically.  Its exact Gaussian
+reference is therefore real-white-noise convolution, with
+\begin{equation}\label{eq:zero-real-covariance}
+ \mathbb E[F_\psi(z)\overline{F_\psi(w)}\mid\Phi_K^*]
+ =\int K(z-u)\overline{K(w-u)}\,\mu_K(du).
+\end{equation}
+This is an identity of the whole analytic covariance, independent of
+the terminal phase, not just an identity for first derivatives.
+
+For the positive Gaussian kernel set
+\begin{align*}
+ G(z)&=\int e^{-(z-u)^2/2}W_\mu(du),\\
+ A(x)&=\int e^{-(x-u)^2}\mu(du),\qquad
+ \nu_x(du)=e^{-(x-u)^2}\mu(du)/A(x).
+\end{align*}
+At $z=x+iy$,
+\[
+ \mathbb E_W|G(z)|^2=e^{y^2}A(x),\qquad
+ \rho(z):=\frac{\mathbb E_WG(z)^2}{\mathbb E_W|G(z)|^2}
+ =e^{-2iyx}\int e^{2iyu}\nu_x(du).
+\]
+For a centred complex Gaussian $X$ of second absolute moment $a$,
+direct polar integration gives, including rank-one covariance,
+\begin{equation}\label{eq:zero-ellipse}
+ \mathbb E\log|X|
+ =\tfrac12\log a+h(|\rho|)-\tfrac12(\gamma+\log2),\qquad
+ h(r)=\tfrac12\log(1+\sqrt{1-r^2}).
+\end{equation}
+Here $0\le h\le\tfrac12\log2$.  For stationary finite-level control
+measures with integrable log potentials, horizontal stationarity gives
+\begin{equation}\label{eq:zero-vertical}
+ \ell(y):=\mathbb E\log|G(iy)|-\mathbb E\log|G(0)|
+ =\tfrac12y^2+\mathbb E h(|\rho(iy)|).
+\end{equation}
+Weak convergence of $\nu_0$ against bounded characters proves
+pointwise convergence of these increments.  They are convex by
+stationarity and Poincar\'e--Lelong, so their second derivative
+measures converge.  An anchored limiting chaos measure need not be
+ordinarily stationary: one uses the stationary finite-level increments
+in \eqref{eq:zero-vertical}, or verifies that its mean horizontal
+potential has zero second derivative.
+
+For the canonical limit this verification is explicit.  Normalise
+$M([-1,1])=1$.  On each compact real interval, $A(x)$ has a
+deterministic positive lower bound.  Critical interval-mass moments
+and Gaussian tails give a finite positive fractional moment of the
+supremum of $A(x)$ there.  Hence the expected local integral of
+$|\log A(x)|$ is finite.  With
+$V(x)=2\operatorname{Var}_{\nu_x}(u)$,
+\[
+ \partial_{xx}\log A(x)=2\{V(x)-1\}.
+\]
+The stationary-model identity $\mathbb EV(x)=1$ and
+$\mathbb E|V(x)-1|\le2$ justify taking expectations in distributional
+derivatives.  Thus $\mathbb E\log A(x)$ is affine.  Reflection of the
+canonical anchored law makes it even and therefore constant; an
+affine term would in any case be annihilated by the planar Laplacian.
+The modulus of $\rho(x+iy)$ is invariant under positive scalar changes
+of $M$ and stationary in law by projective stationarity.  Consequently
+the limiting right side of \eqref{eq:zero-vertical} specifies exactly
+the expected complex-zero measure of the canonical Gaussian field,
+without an ordinary-stationarity assumption on its anchored measure.
+
+For $s=\sqrt{2\kappa}/N$, rotation invariance and phase coarea finally
+give, on a fixed local real interval $I$,
+\begin{equation}\label{eq:zero-normalisation}
+ \mathbb E N_I^{\mathrm G}
+ =\frac{s|I|}{2\pi}\mathbb E R_N^{\mathrm G},\qquad
+ \sqrt\kappa\frac{\mathbb E R_N^{\mathrm G}}N
+ =\frac{\sqrt2\pi}{|I|}\mathbb E N_I^{\mathrm G}.
+\end{equation}
+Conditional Kac--Rice gives limiting intensity
+$\pi^{-1}\mathbb E\sqrt{\operatorname{Var}_{\nu_0}(u)}$.
+Thus the far-end constant is
+$\mathbb E\sqrt{2\operatorname{Var}_{\nu_0}(u)}=c_{\rm crit}$.
+The suffix total-variation comparison changes the left side by at most
+$\sqrt\kappa/(2\sqrt K)$, which vanishes in the $N$-first limit.

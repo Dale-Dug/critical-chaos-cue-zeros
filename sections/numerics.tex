@@ -1,0 +1,142 @@
+\section{Numerical replays}\label{sec:numerics}
+Independent replay runs used the simulation code supplied in the
+deposit package. Seeds and complete
+logs are retained, including a failed floating-point run that was not
+used in the tables. Algebraic replay scripts separately check the
+finite-matrix covariance, radial and parity identities. These checks
+support the implementations; the preceding proofs do not
+depend on their outcomes.
+
+\subsection{CUE and the Gaussian control}
+The CUE sampler uses the finite Killip--Nenciu/Szeg\H{o} construction
+\cite{KN}: $|\alpha_k|^2\sim\operatorname{Beta}(1,N-k-1)$ for
+$k<N-1$, independent uniform phases, and a terminal unit-modulus variable.
+The monic recurrence is $\Phi_{k+1}=z\Phi_k-\bar\alpha_k\Phi_k^*$.
+This finite-$N$ ordering and the increasing-degree coupling in
+Section~\ref{sec:driver} generate the same Haar polynomial law.
+After centring and a constant phase rotation, the angular polynomial is
+real. Its Fourier coefficients receive multiplier \eqref{eq:weight}.
+Sign changes on a $32N$ grid count real angular roots; the first ten
+samples in each run are also evaluated on a $64N$ grid. Zero-heat checks
+use the finer grid. This is numerical counting, not certified root isolation.
+
+For the auxiliary prediction, the same unheated polynomial supplies the
+periodic control measure $|P_N|^2\,d\theta$. The line-noise periodic-lift
+Rice formula is evaluated by FFT Gaussian convolution, with
+$s^2=2\kappa/N^2$. Its spatial identity $\operatorname{av}V=1$ checks the
+normalisation. This finite computation is distinguished from one circle
+noise with the periodised kernel. Their finite-circle covariance formulas
+are different. The main theorem identifies this critical-chaos law as the
+CUE large-heat limit; the finite-size noise-model column remains a
+separate numerical approximation.
+
+The matrix runs use $1200$ matrices at $N=256$, $500$ at $N=1024$
+and $260$ at $N=4096$. The control uses $1600$ independent real Gaussian
+Fourier polynomials at $N=256$, with conjugate symmetric coefficients.
+Table~\ref{tab:cue} gives the $N=4096$ run and the control.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\kappa$ & CUE count & SE & Noise model & Gaussian count & SE\\\midrule
+% BEGIN CUE TABLE
+25.6 & 0.93900 & 0.00151 & 0.93440 & 0.99696 & 0.00268 \\
+51.2 & 0.93196 & 0.00173 & 0.92897 & 1.00504 & 0.00314 \\
+102.4 & 0.92426 & 0.00222 & 0.92417 & 1.00625 & 0.00372 \\
+204.8 & 0.91982 & 0.00250 & 0.92005 & 1.00672 & 0.00436 \\
+409.6 & 0.91166 & 0.00291 & 0.91646 & 1.01015 & 0.00514 \\
+819.2 & 0.90598 & 0.00357 & 0.91341 & 0.99924 & 0.00647 \\
+1638.4 & 0.91189 & 0.00427 & 0.91094 & 0.99869 & 0.00754 \\
+3276.8 & 0.91152 & 0.00521 & 0.90881 & 0.99701 & 0.00895 \\
+% END CUE TABLE
+\bottomrule
+\end{tabular}
+\caption{All counts are multiplied by $\sqrt\kappa/N$.
+Standard errors are across independent polynomials. Different heats on the
+same polynomial are correlated. The noise-model column is a prediction,
+not a second direct root count.}\label{tab:cue}
+\end{table}
+
+The Gaussian control has an exact finite-$N$ Rice benchmark
+\[
+ \sqrt\kappa\,\frac2N
+ \sqrt{\frac{\sum_{q=-N/2}^{N/2}q^2e^{-2\kappa q^2/N^2}}
+              {\sum_{q=-N/2}^{N/2}e^{-2\kappa q^2/N^2}}}.
+\]
+It is close to one throughout the displayed large-heat range.
+The CUE data reproduce a substantial deficit. They are consistent with the
+conditional-noise prediction at the scale of the sampling errors, with
+some pointwise deviations exceeding two standard errors. They do not
+independently establish a uniform $0.5\%$ match or a limiting decimal.
+No doubled-grid root count changed among the checked heated samples.
+The largest spatial mean-$V$ residual in the $N=4096$ model calculation
+was $1.66\times10^{-8}$; the defect-identity residual was
+$8.27\times10^{-9}$. Such checks do not turn sampling into a proof.
+
+\subsection{Pure Fourier chaos}
+The second replay generates \eqref{eq:circlefield} with cutoff $K=65536$
+on an $8K$ grid, then evaluates the Gaussian-weighted variance from
+$e^{2X_K}\,d\theta$. A common exponential normalisation is removed to avoid
+overflow; it cancels from all ratios. There are $32$ independent fields.
+The initial double-precision FFT run stopped on an impossible negative
+weighted variance in sample 30, caused by cancellation against a very
+uneven measure. No result from that failed run was used. Replaying the same
+seed with extended-precision FFT completed all samples, with maximum
+spatial mean-$V$ residual $1.21\times10^{-8}$. The failure log is retained.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$Ks$ & Model coefficient & SE & Spatial mean of $V^2$\\\midrule
+% BEGIN PURE TABLE
+5 & 0.91582 & 0.00009 & 1.76037 \\
+10 & 0.90910 & 0.00013 & 1.80790 \\
+20 & 0.90500 & 0.00019 & 1.84096 \\
+40 & 0.90221 & 0.00024 & 1.86439 \\
+80 & 0.90021 & 0.00041 & 1.88080 \\
+160 & 0.89850 & 0.00055 & 1.89612 \\
+320 & 0.89637 & 0.00065 & 1.91021 \\
+640 & 0.89462 & 0.00101 & 1.93509 \\
+1280 & 0.89385 & 0.00146 & 1.94501 \\
+% END PURE TABLE
+\bottomrule
+\end{tabular}
+\caption{Independent finite-cutoff critical-chaos replay. Errors are across
+the 32 fields, not across their correlated spatial grid points.}\label{tab:pure}
+\end{table}
+
+The measured coefficient decreases from $0.91582$ at $Ks=5$ to $0.89385$
+at $Ks=1280$. This reproduces the reported drift qualitatively and closely
+at matching finite scales. The data do not enclose $c_{\rm crit}$.
+There is no derived error rate justifying either a reciprocal-logarithm or
+reciprocal-square-root-logarithm extrapolation. The exact model theorem
+proves the specified iterated limit, not every simultaneous cutoff and zoom
+regime used in numerical rows.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/large_heat_replay.pdf}
+\caption{Independent replays. Error bars are one standard error across
+independent samples. No extrapolated limiting constant is plotted.}
+\end{figure}
+
+
+\subsection{Evidence for the constant conjecture}
+
+Conjecture~\ref{conj:critical-constant} proposes
+$c_{\rm crit}=\sqrt\pi/2$. The saved Fourier-chaos samples give
+exploratory evidence for this value. A weighted linear fit of the measured coefficient against
+$2-\widehat{\mathbb EV^2}$ gives intercepts $0.88668$ and $0.88804$
+on the six and four largest window widths, respectively, compared
+with $\sqrt\pi/2=0.8862269\ldots$.
+The replay script uses inverse squared sampling errors of the coefficient
+as weights. Both fitted coordinates are estimated from the same 32
+fields, reused at all widths. Resampling whole fields, with the fit
+weights fixed, gives bootstrap sampling standard deviations $0.00063$
+and $0.00107$, respectively, from $20000$ resamples with seed
+$2026122906$. This preserves the dependence among widths and between
+the fitted coordinates. Their sampling variability does not
+control the cutoff or extrapolation bias. No linear correction law,
+confidence interval for the limiting constant, or exponential law
+for $V$ is established by this calculation.

@@ -1,0 +1,217 @@
+\section{Gaussian replacement of the late Szeg\H{o} innovations}
+\label{sec:driver}
+
+The replacement in this section concerns the independent recursion
+variables. The polynomial produced by the recursion remains a nonlinear
+function of those variables.
+
+The actual matrix polynomial has the increasing-degree Szeg\H{o}
+representation of \cite[Section~7, equations (7.1)--(7.2)]{NPS},
+following \cite{KN}. Start with $\Phi_0^*=\Phi_0=1$ and independent
+circular innovations with $|\alpha_j|^2\sim\operatorname{Beta}(1,j+1)$:
+\[
+ \Phi_{j+1}^*=\Phi_j^*-\alpha_jz\Phi_j,\qquad
+ \Phi_{j+1}=z\Phi_j-\bar\alpha_j\Phi_j^*.
+\]
+For an independent uniform unit-modulus $\eta$,
+\begin{equation}\label{eq:actual-cue-representation}
+ P_N(z)\ \stackrel{d}=\ \Phi_{N-1}^*(z)-\eta z\Phi_{N-1}(z).
+\end{equation}
+This finite-$N$ identity preserves the joint law of all coefficients.
+Write $M_{m,j}=[z^m]\Phi_j^*(z)$.
+
+The beta-two innovation has density
+\[
+ f_j(z)=\frac{j+1}{\pi}(1-|z|^2)^j\mathbf1_{|z|<1}.
+\]
+Fix $1\le K\le N-2$. Retain the innovations before time $K$, replace
+$\alpha_j$, $K\le j\le N-2$, by independent proper complex Gaussians
+$g_j$ of variances $(j+2)^{-1}$, and retain an independent uniform
+terminal phase. Superscript $\mathrm G$ denotes the resulting Gaussian
+continuation. Total variation is normalised as
+$d_{\mathrm{TV}}(P,Q)=\sup_A|P(A)-Q(A)|$.
+
+\begin{theorem}[Uniform suffix replacement]\label{thm:driver-tv}
+Conditionally on the retained prefix, the total-variation distance
+between the complete original and Gaussian suffixes is at most
+\begin{equation}\label{eq:driver-tv}
+ d_{K,N}:=
+ \left[\frac12\left(H_{N-1}-H_K-\log\frac{N}{K+1}\right)\right]^{1/2}
+ \le\frac1{2\sqrt K},
+ \qquad H_n=\sum_{r=1}^n\frac1r.
+\end{equation}
+The same bound holds after applying any common measurable output rule
+to the two experiments, including the polynomial recursion and any
+common measurable spatially constant normalisation.
+\end{theorem}
+
+\begin{proof}
+The variance-matched Gaussian density is
+$q_j(z)=(j+2)e^{-(j+2)|z|^2}/\pi$.
+The beta law gives
+\[
+ \E|\alpha_j|^2=\frac1{j+2},\qquad
+ \E\log(1-|\alpha_j|^2)=-\frac1{j+1}.
+\]
+Consequently the relative entropy in the indicated direction is
+\begin{equation}\label{eq:driver-singlekl}
+ D(f_j\Vert q_j)
+ =\frac1{j+1}-\log\left(1+\frac1{j+1}\right).
+\end{equation}
+Relative entropy adds over independent products. Summing
+\eqref{eq:driver-singlekl} for $j=K,\ldots,N-2$ gives
+$H_{N-1}-H_K-\log(N/(K+1))$.
+For $x\ge0$, $x-\log(1+x)\le x^2/2$, and
+$\sum_{r>K}r^{-2}\le1/K$. Thus the total entropy is at most $1/(2K)$.
+Pinsker's inequality proves \eqref{eq:driver-tv}.
+The suffix is independent of the retained prefix, so the estimate is
+conditional and uniform in that prefix. Adding the same independent
+terminal phase preserves the bound. Total variation cannot increase
+under a common measurable map, proving the output assertion.
+\end{proof}
+
+The Gaussian recursion is algebraically defined when a driver lies
+outside the unit disk; no conditioning of the Gaussian drivers is used.
+The two continuations have identical conditional covariance recursions:
+the innovation means, second absolute moments, and pseudomoments match.
+In particular the exact coarse covariance formula remains unchanged
+under Gaussian replacement. Higher moments need not agree.
+
+\subsection{Expected counts and singular ratio tails}
+
+For $\kappa>0$ use the centred heat weights
+\[
+ w_m=\exp[-\kappa(m/N-1/2)^2],\qquad
+ Q(z)=\sum_{m=0}^{N-1}w_mM_{m,N-1}z^m,
+ \qquad H(\theta)=e^{-iN\theta/2}Q(e^{i\theta}).
+\]
+The full heated polynomial satisfies the terminal-phase identity
+\begin{equation}\label{eq:driver-phaseidentity}
+ e^{-iN\theta/2}P_{N,\kappa}(e^{i\theta})
+ =H(\theta)-\eta\overline{H(\theta)}.
+\end{equation}
+Here $P_{N,\kappa}=e^{-\kappa/4}P_{N,-\kappa}$ is the centred
+polynomial with weights $w_m$; this scalar changes no zero.
+The same identity holds for Gaussian continuation. Both full polynomials
+have nonzero constant coefficient $w_0$ and leading coefficient
+$-\eta w_N$, so their circle-root counts $R_N(\kappa)$ and
+$R_N^{\mathrm G}(\kappa)$ lie in $[0,N]$.
+
+\begin{corollary}[Expected survival comparison]\label{cor:driver-count}
+For every $\kappa>0$,
+\begin{equation}\label{eq:driver-count}
+ \left|\sqrt\kappa\frac{\E R_N(\kappa)}N
+       -\sqrt\kappa\frac{\E R_N^{\mathrm G}(\kappa)}N\right|
+ \le\sqrt\kappa\,d_{K,N}
+ \le\frac{\sqrt\kappa}{2\sqrt K}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For a measurable variable taking values in $[0,1]$, the layer-cake
+formula bounds the difference of expectations by total variation.
+Apply this to the common output $R_N/N$, then use
+Theorem~\ref{thm:driver-tv}.
+\end{proof}
+
+Define the scaled absolute phase derivative
+\begin{equation}\label{eq:driver-ratio}
+ s=\frac{\sqrt{2\kappa}}N,\qquad
+ Y(\theta)=s\left|\Ima\frac{H'(\theta)}{H(\theta)}\right|.
+\end{equation}
+The derivative in this formula is angular.
+
+\begin{lemma}[The ratio is defined almost surely]\label{lem:driver-ac}
+Under either full driver law, $Q$ almost surely has no unit-circle root.
+\end{lemma}
+\begin{proof}
+The full coefficient law is absolutely continuous on its image under
+both driver laws. To see this explicitly, let $A=\Phi_n^*$, let
+$B=A^*=\Phi_n$, with reversal taken at degree $n$, and recover
+$\alpha_{n-1}=-[z^n]A$. Whenever $|\alpha_{n-1}|\ne1$,
+\begin{equation}\label{eq:driver-inverse}
+ \Phi_{n-1}^*
+ =\frac{A+\alpha_{n-1}B}{1-|\alpha_{n-1}|^2}.
+\end{equation}
+The numerator's degree-$n$ coefficient vanishes and its constant
+coefficient is $1-|\alpha_{n-1}|^2$.
+Iterating \eqref{eq:driver-inverse} gives a real-analytic local inverse
+to the coefficient map wherever all drivers avoid the unit circle.
+That exceptional set is null under both driver laws. A countable cover
+by inverse-coordinate neighbourhoods proves absolute continuity on the
+coefficient image. This argument allows Gaussian drivers outside the disk.
+
+The nonzero heat multipliers form an invertible real-linear map on
+the nonconstant coefficients. For polynomials with a fixed nonzero
+constant, the set having a unit-circle root is Lebesgue null: fixing
+every coefficient except the linear one forces that complex coefficient
+to lie in the image of the circle under a smooth map. This image has
+two-dimensional Lebesgue measure zero. The constant-polynomial case is
+immediate. Applying Fubini proves the assertion.
+\end{proof}
+
+For a polynomial outside the null event in Lemma~\ref{lem:driver-ac},
+choose a continuous argument of $H$ on $[0,2\pi]$.
+The one-dimensional coarea formula and the uniform terminal phase in
+\eqref{eq:driver-phaseidentity} give
+\begin{equation}\label{eq:driver-coarea}
+ \frac1{2\pi}\int_0^{2\pi}Y(\theta)\,d\theta
+ =\frac{s}{2}\E_\eta R_N(\kappa)
+ \le\sqrt{\frac\kappa2}.
+\end{equation}
+The phase level is taken modulo $\pi$, so odd $N$ causes no change.
+Nonregular phase values form a null set in the phase average.
+
+\begin{theorem}[Uniform comparison of ratio tails]\label{thm:driver-tails}
+For every measurable $h:[0,\infty)\to[0,\infty)$ satisfying $h(y)\le y$,
+\begin{equation}\label{eq:driver-tailcomparison}
+ \left|\E h(Y(0))-\E h(Y^{\mathrm G}(0))\right|
+ \le\sqrt{\frac\kappa2}\,d_{K,N}.
+\end{equation}
+In particular the estimate holds uniformly over all $B\ge0$ for
+$h(y)=y\mathbf1_{y>B}$.
+\end{theorem}
+
+\begin{proof}
+Consider the spatial functional
+\[
+ T_h(Q)=\frac1{2\pi}\int_0^{2\pi}h(Y(\theta))\,d\theta.
+\]
+Define it to be zero on the null exceptional coefficient set.
+Equation~\eqref{eq:driver-coarea} bounds it between zero and
+$\sqrt{\kappa/2}$. Theorem~\ref{thm:driver-tv} and the bounded
+layer-cake estimate therefore bound the difference of its expectations
+by the right side of \eqref{eq:driver-tailcomparison}.
+
+Both full driver laws are invariant under
+$\alpha_j\mapsto e^{i(j+1)\vartheta}\alpha_j$.
+The coefficient $M_{m,N-1}$ is then multiplied by $e^{im\vartheta}$,
+so the law of $Y(\theta)$ is independent of $\theta$.
+Tonelli gives $\E T_h(Q)=\E h(Y(0))$ under each law.
+This proves \eqref{eq:driver-tailcomparison}.
+\end{proof}
+
+\begin{corollary}[Equivalence of the iterated integrability problem]
+\label{cor:driver-ui}
+Suppose $K=K_{N,\kappa}\to\infty$ as $N\to\infty$ for every fixed
+$\kappa>0$, with $1\le K\le N-2$. Then
+\begin{align*}
+ &\lim_{B\to\infty}\limsup_{\kappa\to\infty}\limsup_{N\to\infty}
+   \E[Y(0)\mathbf1_{Y(0)>B}]=0
+\end{align*}
+if and only if the same statement holds for $Y^{\mathrm G}$.
+\end{corollary}
+\begin{proof}
+For each fixed $\kappa,B$, the difference in
+\eqref{eq:driver-tailcomparison} tends to zero. Thus the two inner
+upper limits agree. Taking the subsequent heat and tail-cutoff limits
+proves the equivalence.
+\end{proof}
+
+Theorem~\ref{thm:driver-tails} uses a bounded spatial phase-variation
+functional. It does not apply total variation directly to an unbounded
+pointwise ratio. For simultaneous limits, both
+\eqref{eq:driver-count} and \eqref{eq:driver-tailcomparison} tend to
+zero whenever $\kappa/K\to0$. The iterated limit needs only the weaker
+condition in Corollary~\ref{cor:driver-ui}.
+These comparisons prove neither Gaussianity of the output nor the
+remaining uniform-integrability assertion. No RH hypothesis is used.

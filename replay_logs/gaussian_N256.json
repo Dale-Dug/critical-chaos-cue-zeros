@@ -1,0 +1,183 @@
+{
+  "n": 256,
+  "samples": 1600,
+  "seed": 2026122904,
+  "sampler": "Gaussian Fourier control",
+  "heats": [
+    25.6,
+    51.2,
+    102.4,
+    204.8,
+    409.6,
+    819.2,
+    1638.4,
+    3276.8
+  ],
+  "scaled_counts": {
+    "mean": [
+      0.9969574429565234,
+      1.0050426787618543,
+      1.0062466335832736,
+      1.0067197297449768,
+      1.010150070070035,
+      0.9992428774452168,
+      0.9986868135519303,
+      0.99700680946773
+    ],
+    "se": [
+      0.0026849392110391353,
+      0.003139871878616412,
+      0.00371739472580354,
+      0.004361252957117366,
+      0.005140495515490498,
+      0.0064707535557392126,
+      0.007536118925131266,
+      0.008950647181907344
+    ]
+  },
+  "max_relative_imaginary": 2.520181833670156e-16,
+  "grid_checks": [
+    {
+      "sample": 0,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 1,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 2,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 3,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 4,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 5,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 6,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 7,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 8,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sample": 9,
+      "root_grid_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "seconds": 2.99973542500004,
+  "limitations": "Monte Carlo, finite N; sign counting can miss close pairs; no rigorous limit or certified constant.",
+  "finite_gaussian_exact_scaled_density": [
+    0.9999949464539496,
+    0.9999999999822364,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ]
+}

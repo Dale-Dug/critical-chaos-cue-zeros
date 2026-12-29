@@ -1,0 +1,384 @@
+\section{Introduction}
+
+Heat flow makes neighbouring real zeros collide and leave the real
+axis. For a characteristic polynomial of a large Haar unitary matrix,
+the corresponding question is how the fraction of roots on the unit
+circle changes on the microscopic heat scale. At each fixed heat this
+fraction converges to a deterministic survival curve. Its large-heat
+behaviour is governed by a local random analytic function: Gaussian
+convolution with a critical multiplicative-chaos control measure.
+
+The surviving fraction is asymptotic to $c_{\rm crit}/\sqrt\kappa$.
+The exponent agrees with Gaussian smoothing of ordinary white noise,
+but $c_{\rm crit}<1$. The random covariance persists in the local
+limit and changes the leading constant. An exact Rice identity
+expresses this deficit as a variance fluctuation, and a heat-energy
+identity determines the second moment of that fluctuation. The same
+local limit describes the complex zeros that have left the circle.
+
+\subsection{The heat evolution and its survival curve}
+
+Let $U_N$ be Haar distributed on $U(N)$ and write
+\begin{equation}\label{eq:intro-polynomial}
+ P_N(w)=\det(I-wU_N^*)=\sum_{m=0}^N a_m^{(N)}w^m,
+ \qquad
+ P_{N,-\kappa}(w)=\sum_{m=0}^N
+ e^{\kappa(m/N)(1-m/N)}a_m^{(N)}w^m.
+\end{equation}
+The parameter $\kappa$ is nonnegative. The sign in the subscript is
+the negative-heat convention for the xi function; the centred real
+angular function evolves by forward heat. Removing the nonzero
+scalar $e^{\kappa/4}$ gives the multiplier
+\begin{equation}\label{eq:weight}
+ w_m=e^{-\kappa(m/N-1/2)^2}.
+\end{equation}
+Let $R_N(\kappa)$ be the number of roots of $P_{N,-\kappa}$ on the
+unit circle, counted with multiplicity.
+
+The fixed-heat limit has a concrete description. Let $\mathcal S$
+be the stationary sine process of intensity one, and let
+\begin{equation}\label{eq:intro-sine-heat}
+ S(z)=\operatorname{PV}\prod_{y\in\mathcal S}(1-z/y),
+ \qquad
+ S_\kappa=e^{\kappa\partial_z^2/(4\pi^2)}S.
+\end{equation}
+The principal value is symmetric in the real coordinate. This is the
+real entire normalisation of the sine-process product. The gauge is
+part of the definition because multiplying an entire function by a
+linear exponential changes its heat evolution.
+
+Theorem~\ref{thm:cue-survival} proves that there is a deterministic
+continuous nonincreasing function $r:[0,\infty)\to[0,1]$ such that
+\begin{equation}\label{eq:intro-fixed-heat}
+ \frac{R_N(\kappa)}N\longrightarrow r(\kappa)
+ \quad\hbox{in }L^2\quad(N\to\infty),\qquad
+ r(\kappa)=\E\#\{x\in[0,1]:S_\kappa(x)=0\},
+ \quad r(0)=1.
+\end{equation}
+It also proves convergence of the local complex and real zero
+processes at every prescribed heat, with convergence of every fixed
+moment of local counts on the stated continuity sets. Simplicity
+holds almost surely at each prescribed heat. This is compatible
+with collisions at random heat values in individual samples.
+
+The remaining question is the far end of this same curve. As
+$\kappa$ increases, the relevant angular window has width
+$\sqrt{2\kappa}/N$. The next theorem identifies the zeros in that
+window and passes their local expectations to the limit.
+
+\subsection{The critical-chaos local limit}
+
+Let $[M]$ be the projectively stationary and scale-invariant critical
+lognormal measure on $\R$, observed from an ordinary spatial point.
+Here two positive measures represent the same projective measure if
+they differ by a positive scalar. On bounded intervals the law is
+constructed from the covariance
+$\frac12\log_+(2R/|x-y|)$ at exponent two and normalised by its mass
+on $[-1,1]$. Section~\ref{sec:canonical-measure} gives the consistent
+whole-line construction and the tail bounds needed below.
+
+Conditional on $M$, let $W_M$ be real Gaussian white noise with
+control measure $M$, and set
+\begin{equation}\label{eq:intro-limit-field}
+ \mathcal G(z)=\int_\R e^{-(z-u)^2/2}W_M(du),\qquad z\in\mathbb C.
+\end{equation}
+This field has an entire version, real on $\R$. A positive scalar
+change of $M$ only multiplies the field by a nonzero scalar. Its
+complex and real zero measures, denoted by $\mathcal Z$ and
+$\mathcal Z^{\R}$, therefore depend only on $[M]$.
+
+For $\kappa>0$, put $s_{N,\kappa}=\sqrt{2\kappa}/N$. If $w_1,\ldots,w_N$ are the
+roots of $P_{N,-\kappa}$, define the local zero measures by
+\begin{equation}\label{eq:intro-zero-measures}
+ \mathcal Z_{N,\kappa}
+ =\sum_{j=1}^N\delta_{-i\log(w_j)/s_{N,\kappa}},
+ \qquad
+ \mathcal Z^{\R}_{N,\kappa}=\mathcal Z_{N,\kappa}|_{\R},
+ \quad -\pi<\operatorname{Im}\log w_j\le\pi.
+\end{equation}
+The constant coefficient is nonzero, and the branch boundary is
+irrelevant on fixed compact sets once $N$ is sufficiently large.
+The real points correspond exactly to roots on the unit circle.
+Haar invariance makes the observation angle immaterial.
+
+There are two local spatial coordinates. The fixed-heat limit uses
+$x=N\theta/(2\pi)$, with mean initial spacing one. The large-heat
+coordinate in \eqref{eq:intro-zero-measures} is
+$z=\theta/s_{N,\kappa}$, so
+$x=\sqrt{2\kappa}\,z/(2\pi)$. Both describe the same angular heat
+time $\kappa/N^2$.
+
+Every large-heat matrix limit below takes $N\to\infty$ first and then
+$\kappa\to\infty$. For convergence in law the precise convention is
+\begin{equation}\label{eq:intro-iterated-law}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ d_{\rm BL}\bigl(\mathcal L(X_{N,\kappa}),\mathcal L(X)\bigr)=0,
+\end{equation}
+where $d_{\rm BL}$ is a bounded-Lipschitz metric for weak convergence
+on the indicated space. Point measures carry the vague topology;
+analytic functions carry locally uniform convergence.
+
+\begin{theorem}[Critical-chaos limit of the heat-evolved zeros]
+\label{thm:main-process}
+In the order of limits \eqref{eq:intro-iterated-law},
+\[
+ (\mathcal Z_{N,\kappa},\mathcal Z^{\R}_{N,\kappa})
+ \ \Longrightarrow\ (\mathcal Z,\mathcal Z^{\R}).
+\]
+Their local first-moment measures also converge: for every
+$\varphi\in C_c(\mathbb C)$ and $h\in C_c(\R)$,
+\begin{align*}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\E\int\varphi\,d\mathcal Z_{N,\kappa}
+             -\E\int\varphi\,d\mathcal Z\right|&=0,\\
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\E\int h\,d\mathcal Z^{\R}_{N,\kappa}
+             -\E\int h\,d\mathcal Z^{\R}\right|&=0.
+\end{align*}
+The real zeros of $\mathcal G$ are almost surely simple. After an
+explicit positive, random, spatially constant normalisation of the real
+angular field, the analytic functions themselves converge in the
+compact-open topology to \eqref{eq:intro-limit-field}, with the
+representative
+\[
+ \widehat M(du)=\frac{M(du)}{\int_\R(1+v^2)^{-2}M(dv)}.
+\]
+\end{theorem}
+
+The normalisation is measurable with respect to the retained
+Szeg\H{o} prefix in the exact representation of the Haar polynomial
+law and is specified in Theorem~\ref{thm:functional-limit}.
+The analytic-field statement supplies convergence of zero processes;
+local first moments require the additional logarithmic and counting
+estimates proved in the paper. The fixed-heat result identifies the
+inner zero-process limit with the evolution \eqref{eq:intro-sine-heat}.
+Theorem~\ref{thm:main-process} thus describes its subsequent large-heat
+behaviour.
+
+\subsection{Survival, rigidity and heat-flow energy}
+
+Define
+\begin{equation}\label{eq:mainconstant}
+ \nu(du)=\frac{e^{-u^2}M(du)}{\int_\R e^{-v^2}M(dv)},
+ \qquad V=2\Var_\nu u,
+ \qquad c_{\rm crit}=\E\sqrt V.
+\end{equation}
+
+\begin{corollary}[The large-heat end of the survival curve]
+\label{thm:main-cue}
+The constant in \eqref{eq:mainconstant} satisfies
+\begin{equation}\label{eq:intro-moments}
+ \E V=1,\qquad \E V^2=2,\qquad
+ \frac1{\sqrt2}<c_{\rm crit}<1.
+\end{equation}
+For actual Haar unitary matrices,
+\begin{equation}\label{eq:main-doublelimit}
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\sqrt\kappa\,\frac{\E R_N(\kappa)}N-c_{\rm crit}\right|=0.
+\end{equation}
+Consequently the curve in \eqref{eq:intro-fixed-heat} satisfies
+\begin{equation}\label{eq:main-survival}
+ r(\kappa)=\frac{c_{\rm crit}+o(1)}{\sqrt\kappa}
+ \qquad(\kappa\to\infty).
+\end{equation}
+\end{corollary}
+
+The conditional Rice intensity of \eqref{eq:intro-limit-field} is
+$\pi^{-1}\sqrt{\Var_\nu u}$. Rotation invariance then converts
+the local first-moment theorem into \eqref{eq:main-doublelimit}.
+The fixed-heat convergence \eqref{eq:intro-fixed-heat} identifies this
+limit with the far end of $r$. These statements concern the Haar
+matrices themselves and use no number-theoretic hypothesis.
+
+For Lebesgue control measure, $\nu$ is Gaussian and $V=1$.
+For the critical measure the exact identity
+\begin{equation}\label{eq:intro-deficit}
+ 1-c_{\rm crit}=\frac12\E(\sqrt V-1)^2>0
+\end{equation}
+quantifies the effect of the covariance fluctuations on the real-zero
+density. Theorem~\ref{thm:stationary} proves the corresponding
+nonnegative identity for every
+nonzero, full-support projectively stationary control measure
+satisfying Gaussian integrability. Equality characterises exponential
+Lebesgue densities; projective scale invariance reduces that class to
+Lebesgue measure.
+
+The second moment has a complementary interpretation.
+Proposition~\ref{prop:scale-exponent} shows that, under its stated
+integrability hypotheses, the expected logarithmic mass exponent
+\[
+ \E\log M([-a,a])=d\log a
+\]
+determines the Gaussian-window variance through $\E V^2=d$.
+Its proof uses the heat equation for the logarithmic Gaussian mass
+and a truncated Burgers-energy identity. The critical exponent is
+$d=2$, yielding \eqref{eq:intro-moments}. These identities give an
+exact probability-law definition and strict bounds for $c_{\rm crit}$;
+they do not determine the full law of $V$.
+Conjecture~\ref{conj:critical-constant} proposes the explicit value
+$c_{\rm crit}=\sqrt\pi/2$, separately from these proved identities.
+
+\subsection{The mean measure off the circle}
+
+The local complex-zero limit has an explicit potential. Put
+\[
+ h_0(r)=\tfrac12\log(1+\sqrt{1-r^2}),\qquad
+ \ell(y)=\frac{y^2}{2}
+  +\E h_0\left(\left|\int e^{2iyu}\nu(du)\right|\right).
+\]
+Corollary~\ref{cor:complex-profile} proves that $\ell$ is even and
+convex and that
+\begin{equation}\label{eq:intro-complex-profile}
+ \E\mathcal Z(dx\,dy)=\frac{dx}{2\pi}D_y^2\ell(dy),
+ \qquad
+ \left.\E\mathcal Z(dx\,dy)\right|_{y=0}
+ =\frac{c_{\rm crit}}{\sqrt2\pi}\,dx\,\delta_0(dy).
+\end{equation}
+The expected measure is absolutely continuous away from the real
+axis. Its real-axis atom is the surviving circle density. Formula
+\eqref{eq:intro-complex-profile} describes both parts of the limiting
+first moment without requiring a closed form for $c_{\rm crit}$.
+
+\subsection{A conditional xi application}
+
+The same curve has a conditional interpretation for the completed xi
+function. Write $\Xi_t(v)=8H_t(2v)$ in the Polymath heat convention,
+so that $\Xi_0(v)=\xi(1/2+iv)$. Set $L=\log(T/(2\pi))$ and let
+$R_T(\kappa)$ count the real zeros of $\Xi_{-4\kappa/L^2}$ in
+$(T,2T]$. Let $N(2T)-N(T)$ be the original xi zero count there;
+all counts include multiplicities.
+
+\begin{corollary}[Xi under RH and full GUE]
+\label{cor:intro-zeta}
+Assume RH and the full local point-process GUE hypothesis
+\eqref{eq:zeta-GUE}. Then, for each fixed $\kappa\ge0$,
+\[
+ \lim_{T\to\infty}\frac{R_T(\kappa)}{N(2T)-N(T)}=r(\kappa),
+ \qquad
+ \lim_{\kappa\to\infty}\lim_{T\to\infty}
+ \sqrt\kappa\,\frac{R_T(\kappa)}{N(2T)-N(T)}=c_{\rm crit}.
+\]
+At a height chosen uniformly in $[T,2T]$, the local complex and real
+zero processes have the same fixed-heat and subsequent large-heat
+limits as the Haar model, including their local first-moment measures.
+\end{corollary}
+
+Theorem~\ref{thm:zeta-fixed-heat} and
+Corollary~\ref{cor:zeta-large-heat} prove these statements.
+Full GUE means convergence of the complete local zero counting
+measure, including multiplicities; pair correlation alone is
+insufficient. The proof supplies the function transfer and local
+count bounds explicitly. It assumes neither global simplicity of
+zeta zeros nor an additional moment conjecture. The matrix theorems
+preceding this application use neither RH nor GUE.
+
+\subsection{Relation to earlier work}
+
+Chhaibi, Najnudel and Nikeghbali establish compact-open convergence
+of the normalised CUE characteristic polynomial to the sine-process
+entire function \cite{CNN2014}. The fixed-heat theorem uses this
+convergence together with heat continuity within the real-zero
+class. Conditional absolute continuity for sine configurations
+\cite{Bufetov2016} gives simplicity at every prescribed heat, while
+local count moments and ergodicity give the global $L^2$ limit.
+
+The finite matrix representation is due to Killip--Nenciu \cite{KN}.
+The increasing-degree coupling and its analytic holomorphic
+multiplicative-chaos limit are used in the form of
+Najnudel--Paquette--Simm \cite[Section~7]{NPS}, which also proves
+decay of the CUE middle coefficient. The critical coefficient theorem
+of Atherfold--Najnudel \cite{AN} gives a CUE consequence under
+$N/(n\sqrt{\log n}\log\log n)\to\infty$.
+Guo \cite{Guo} obtains related stable Gaussian-mixture limits for
+coefficient vectors and analytic windows of holomorphic chaos with
+non-Gaussian inputs. The central window of an actual CUE polynomial
+requires the finite-recursion covariance identification proved here.
+
+Critical-chaos construction, moment estimates and approximation
+comparison are supplied by \cite{DRSV1,DRSV2,BKN,JS,JSW}.
+The circle Fourier convergence in \cite[Theorem~1.3]{JS} provides
+the fractional-moment bound used at the omitted Cayley point, and
+\cite[Theorem~1.1]{JS} identifies the deformed radial approximation
+after its covariance hypotheses are verified. The critical circular
+mass theorem of \cite{LNPZ} supplies related context. The local
+boundary squared-modulus convergence needed here is proved directly.
+
+Macroscopic heat evolution has been studied by Hall--Ho
+\cite{HallHo} and Kabluchko \cite{Kabluchko}.
+Hall--Ho--Jalowy--Kabluchko \cite{HHJK} prove empirical-zero limits
+for independent-coefficient random polynomials under additive heat.
+Assiotis \cite{Assiotis} proves selected Gaussian-source and
+Hermitian-source matrix cases, and Hall--Vu \cite{HallVu} develops
+the macroscopic matrix theory further. The present angular heat time is $\kappa/N^2$, with a
+window shrinking as $N\to\infty$ and a subsequent large-$\kappa$
+limit. The small-heat collision preprints
+\cite{EarlyCollisions,NegativePersistence} study the initial end of
+the evolution. Theorems~\ref{thm:main-process} and
+\ref{thm:main-cue} concern its local large-heat behaviour.
+
+Rodgers--Tao \cite{RodgersTao}, Polymath~15 \cite{Polymath15}, and
+Dobner \cite{Dobner} give the de Bruijn--Newman context for the heat
+convention. Dobner's fixed-negative-time approximation does not supply
+the uniform microscopic-time estimates needed for a zeta analogue.
+Section~\ref{sec:zeta-transfer} supplies the conditional microscopic
+xi transfer using RH, full GUE, a completed-product tail estimate and
+heated local-count bounds. No bound on the de Bruijn--Newman constant
+is involved.
+
+\subsection{Proof organisation and quantifiers}
+
+Section~\ref{sec:transfer} proves the fixed-heat result.
+Compact-open heat continuity
+gives the limiting entire function. An exact characteristic-polynomial
+ratio identity and an inverse-heat anchor give local count tails;
+sine-process conditional measures and ergodicity then yield
+\eqref{eq:intro-fixed-heat}. Sections~\ref{sec:rice},
+\ref{sec:canonical-measure} and \ref{sec:energy} establish the
+stationary Rice identity, the canonical critical measure and the
+heat-energy argument. Section~\ref{sec:circular-model} proves the
+corresponding circular Gaussian-noise limit and controls its tangent
+approximation.
+
+The actual-matrix proof begins in Section~\ref{sec:driver} and
+separates the covariance measure from the
+conditional field. Retain the first $K=\lfloor N/8\rfloor$
+Szeg\H{o} innovations and replace the remaining innovations by
+variance-matched Gaussians in total variation. An ordered-chaos
+expansion, factorial tail bounds and a four-cycle estimate then prove
+conditional Gaussianity under a local diffuseness condition.
+The prefix's exact analytic continuation kernel verifies that
+condition. A quadratic concentration estimate identifies the local
+positive covariance with critical chaos, and Gaussian-kernel tails
+remove the coefficient cutoff and give analytic tightness.
+
+To pass expected zero measures, full-chaos logarithmic estimates
+compare potentials on prefixes with adequate local mass. Moments of
+actual Haar zero counts control the remaining prefixes.
+Poincar\'e--Lelong, real sign meshes and phase coarea complete the
+complex-zero, real-zero and logarithmic-derivative expectation limits.
+Sections~\ref{sec:functional-limit} and \ref{sec:main-assembly}
+assemble the local process and survival conclusions.
+Section~\ref{sec:zeta-transfer} proves the conditional xi application,
+including the multiplicity-safe function limit and count-moment bounds.
+Section~\ref{sec:numerics} records replayed CUE counts, Gaussian
+controls, Fourier-chaos calculations, sampling errors and
+discretisation checks. Section~\ref{sec:discussion} states the
+remaining questions, including a certified decimal value of
+$c_{\rm crit}$.
+
+All auxiliary suffix ratios and radial parameters are held fixed
+during $N\to\infty$ and then $\kappa\to\infty$, and are removed
+in the order specified in each proof. At fixed even $N$, sufficiently
+large heat leaves no circle root almost surely; at fixed odd $N$, one
+remains. The order of limits is therefore essential. The paper gives
+no simultaneous growing regime or error rate for $(N,\kappa)$.
+
+Constants in quadratic concentration depend only on the fixed degree
+ratio. Packet constants depend on the retained fraction, spectral
+support margin and number of packets. Local analytic estimates may
+also depend on the specified compact set, deterministic test profiles
+and their indicated derivative or decay bounds. Logarithmic moment
+constants depend on the retained fraction and requested moment order.
+Further dependence is stated with each estimate. Unless specified
+otherwise, $o(1)$ in a large-heat assertion refers to the iterated
+limit \eqref{eq:intro-iterated-law}.

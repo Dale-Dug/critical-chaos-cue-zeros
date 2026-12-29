@@ -1,0 +1,52 @@
+{
+  "date_AEDT": "2026-12-29",
+  "status": "PASS",
+  "pdf_pages": 50,
+  "pdf_bytes": 384130,
+  "pdf_sha256": "6912f58ba0514e280365ff58a5a18db5aca243a3e6d72f0e4f534f71cb356d8b",
+  "build_engine": "Tectonic",
+  "unresolved_references": 0,
+  "duplicate_labels": 0,
+  "missing_bibliography_keys": 0,
+  "layout_warnings": [],
+  "visual_review_pages_before_final_bibliography_cleanup": [
+    1,
+    23,
+    35,
+    39,
+    40,
+    43,
+    51
+  ],
+  "exact_algebra": {
+    "status": "PASS",
+    "arithmetic": "exact symbolic and rational",
+    "radial_transfer_coordinate_identities": 4,
+    "conditional_kernel_backward_identities": 200,
+    "beta_innovation_moment_checks": 300,
+    "conformal_covariance_identity": true,
+    "radial_mean_coefficient_identity": true,
+    "minimum_phase_boundary_identity": true,
+    "scope": "Finite algebra and indexing checks, not a numerical proof of the asymptotic or a decimal value of its constant."
+  },
+  "exact_parity": {
+    "status": "PASS",
+    "matrix_sizes": [
+      5,
+      18
+    ],
+    "maximum_chaos_order": 8,
+    "exact_rational_frequency_checks": 3527,
+    "maximum_fraction_of_stated_bound": "17/18",
+    "maximizer_N_K_q_d": [
+      18,
+      15,
+      1,
+      16
+    ],
+    "scope": "Finite algebra audit; the uniform theorem is proved in the note."
+  },
+  "numerical_runs": "Preserved unchanged from independent v1/v2 replays; no new large Monte Carlo run asserted.",
+  "mathematical_review": "Independent internal audits; no external peer review or formal proof-assistant certificate claimed.",
+  "scope": "Actual Haar CUE, N first and kappa second. No decimal enclosure, rate, joint limit, xi transfer, or Newman bound."
+}

@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\hypersetup{pdftitle={A critical-chaos limit for heat-evolved CUE zeros},
+pdfauthor={Dale James Raymond},
+pdfsubject={Version 1; DOI: 10.5281/zenodo.25753049},
+pdfkeywords={CUE, critical multiplicative chaos, heat flow, Riemann xi function}}
+\title{A critical-chaos limit for heat-evolved CUE zeros}
+\author{Dale James Raymond\\[3pt]
+\small Melbourne, Australia\\
+\small\href{https://orcid.org/0009-0001-1682-8529}{ORCID: 0009-0001-1682-8529}}
+\date{29 December 2026 \quad Version 1\\[4pt]
+\small\href{https://doi.org/10.5281/zenodo.25753049}{DOI: 10.5281/zenodo.25753049}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $U_N$ be Haar distributed on $U(N)$, and multiply coefficient $m$
+of its characteristic polynomial by $\exp[\kappa(m/N)(1-m/N)]$.
+At every fixed heat, the fraction of zeros remaining on the unit circle
+converges in $L^2$ to a deterministic continuous nonincreasing curve.
+After rescaling angles by $\sqrt{2\kappa}/N$ and taking matrix size
+to infinity before heat, the local analytic field, with an explicit
+random scalar normalisation, converges to Gaussian convolution with
+a critical multiplicative-chaos control measure. Its complex and real
+zero processes and their local first-moment measures also converge.
+
+The survival curve is asymptotic to $c_{\rm crit}/\sqrt\kappa$.
+Writing $\nu(du)\propto e^{-u^2}M(du)$ and
+$V=2\operatorname{Var}_\nu u$, the constant is
+$c_{\rm crit}=\mathbb E\sqrt V$.
+The identities $\mathbb EV=1$ and $\mathbb EV^2=2$ give
+$1/\sqrt2<c_{\rm crit}<1$. A stationary Rice identity identifies
+the deficit from the Gaussian benchmark, and a heat-energy identity
+relates the second moment of $V$ to logarithmic mass scaling.
+The explicit value $c_{\rm crit}=\sqrt\pi/2$ is proposed as a conjecture.
+
+The matrix proof uses the finite Szeg\H{o} recursion: local quadratic
+concentration identifies the random covariance, an ordered-chaos
+argument gives conditional Gaussianity, and logarithmic-potential
+and zero-count estimates justify the expectation limits.
+Assuming RH and full GUE point-process convergence, the same survival
+curve governs the real zeros of the heat-evolved xi function at
+$t=-4\kappa/\log^2(T/2\pi)$, with height tending to infinity at fixed
+$\kappa$. The matrix large-heat law then supplies its subsequent
+large-$\kappa$ asymptotic. Numerical replays follow the proofs.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Circular unitary ensemble; critical Gaussian
+multiplicative chaos; heat flow; random analytic functions; Riemann xi function.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 60B20; secondary 60F17, 60G15, 30C15, 11M26.
+
+\input{sections/introduction}
+\clearpage
+\tableofcontents
+\clearpage
+\input{sections/fixed_heat}
+\input{sections/model}
+\input{sections/second_moment}
+\input{sections/circle_model}
+\input{sections/central_driver}
+\input{sections/central_conditional_gaussian}
+\input{sections/local_diffuseness}
+\input{sections/quadratic_identification}
+\input{sections/zero_expectation}
+\input{sections/exceptional_prefixes}
+\input{sections/heat_bridge}
+\input{sections/functional_limit}
+\input{sections/main_assembly}
+\input{sections/zeta_transfer}
+\input{sections/numerics}
+\FloatBarrier
+\input{sections/discussion}
+\input{sections/bibliography}
+\end{document}

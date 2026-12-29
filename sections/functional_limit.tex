@@ -1,0 +1,272 @@
+\section{The limiting analytic field and its zero process}
+\label{sec:functional-limit}
+
+The local limit identifies the random analytic function and the
+configuration of its real and complex zeros.  The scalar normalisation
+is specified because an assertion about values requires more than
+an assertion about zeros.
+
+Put $K=\lfloor N/8\rfloor$, $s=\sqrt{2\kappa}/N$, and use the
+positive random amplitude $a_{N,\kappa}$ in \eqref{eq:heat-amplitude}.
+It is measurable with respect to the retained prefix and is constant
+in the spatial variable $z$.
+The amplitude is defined on the exact Szeg\H{o} construction; the
+zero-process statements depend only on the Haar polynomial itself.
+In the exact Szeg\H{o} representation write $\eta=e^{i\psi}$,
+where $\psi=\operatorname{Arg}\eta\in[0,2\pi)$ is a fixed Borel
+function of $\eta$ alone, and define
+\begin{equation}\label{eq:functional-normalised-field}
+ \mathcal F_{N,\kappa}(z)=
+ \frac{e^{-i\psi/2}}{i\,a_{N,\kappa}}
+ e^{-iNs z/2}e^{-\kappa/4}P_{N,-\kappa}(e^{isz}).
+\end{equation}
+This is real entire. Changing $\psi$ by $2\pi$ changes only its sign.
+Its zeros are the heated polynomial's zeros in the complex angular
+coordinate $\theta=sz$, including periodic copies.  Put
+\begin{equation}\label{eq:functional-limit-field}
+ \widehat M(du)=\frac{M(du)}{\int_{\mathbb R}(1+v^2)^{-2}M(dv)},
+ \qquad
+ \mathcal G(z)=\int_{\mathbb R}e^{-(z-u)^2/2}W_{\widehat M}(du).
+\end{equation}
+The Gaussian-window integrability of $M$ gives a real entire version.
+Let $\mathcal H_{\mathbb R}$ be the space of entire functions satisfying
+$f(\bar z)=\overline{f(z)}$, with locally uniform convergence.
+
+\begin{theorem}[Functional critical-chaos limit]
+\label{thm:functional-limit}
+For a bounded-Lipschitz metric on laws on $\mathcal H_{\mathbb R}$,
+\[
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ d_{\rm BL}\bigl(\mathcal L(\mathcal F_{N,\kappa}),
+                  \mathcal L(\mathcal G)\bigr)=0.
+\]
+The statement holds for actual Haar matrices and for the
+Gaussian-suffix auxiliary experiment. It does not presuppose existence
+of an inner limit for the randomly normalised value law.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:heat-full-clt} gives the finite-dimensional limits.
+For compact-open tightness, fix $b>0$.  The periodised Gaussian kernel
+and the smooth remainder in Lemma~\ref{lem:heat-symbol} give
+\begin{equation}\label{eq:functional-kernel-envelope}
+ |B^{\rm cen}_z(\theta)|^2
+ \le C_b\frac{N^2}{\kappa}W_s(\theta),\qquad |z|\le b+1,
+\end{equation}
+for sufficiently large $N$ at each sufficiently large fixed $\kappa$.
+Indeed, the full Fourier Gaussian is $N\sqrt{\pi/\kappa}$ times
+the periodisation of $e^{-(z-u)^2/2}$ in $u=\theta/s$.
+The squared profile divided by $(1+u^2)^{-2}$ is uniformly bounded
+on a fixed complex $z$-compact.  Other periods cost an exponential
+in $-1/s^2$, and the central-cutoff remainder costs a polynomial in
+$\kappa$ times $e^{-c\kappa}$ in the same envelope.  Multiplication
+of this last error by $\kappa$ remains bounded.  This proves
+\eqref{eq:functional-kernel-envelope}, with constants depending only
+on $b$ and the fixed cutoff.
+
+The exact real-field covariance \eqref{eq:zero-real-covariance},
+divided by \eqref{eq:heat-amplitude}, bounds the conditional central
+second moment by $C_b$. Lemma~\ref{lem:heat-full-tail} controls the
+full remainder, including its deterministic mean. These calculations
+hold for the actual innovations: their first two moments match the
+Gaussian innovations, and each ordered multilinear term uses each
+innovation at most once. Orthogonality therefore gives identical
+conditional second-moment calculations. No unbounded moment is
+transferred by total variation. Hence
+\begin{equation}\label{eq:functional-moment-bound}
+ \limsup_{\kappa\to\infty}\limsup_{N\to\infty}
+ \sup_{|z|\le b+1}\mathbb E|\mathcal F_{N,\kappa}(z)|^2\le C_b.
+\end{equation}
+The submean inequality bounds the squared supremum on $|z|\le b$
+by a constant times the area integral over $|z|\le b+1$.
+Markov's inequality on a disk exhaustion and Montel's theorem give
+tightness in the iterated sense. More explicitly, a sequence
+contradicting the claimed bounded-Lipschitz limit permits a diagonal
+choice of matrix sizes for which these bounds hold on each fixed
+disk and the finite-dimensional limits hold on a countable dense
+set. A subsequential analytic limit exists by Montel, and its
+evaluations have the law of $\mathcal G$. Evaluations on that set
+determine the law on $\mathcal H_{\mathbb R}$, a contradiction.
+The proof applies to the Gaussian suffix as well.
+\end{proof}
+
+Write $\mathcal Z_f=\sum_{f(z)=0}\delta_z$ for the complex zero
+measure, with multiplicity, and $\mathcal Z_f^{\mathbb R}$ for its
+restriction to real zeros, regarded as a measure on $\mathbb R$.
+
+\begin{theorem}[Zero processes and their first moments]
+\label{thm:zero-process-limit}
+In the same iterated bounded-Lipschitz sense,
+\[
+ (\mathcal Z_{\mathcal F_{N,\kappa}},
+   \mathcal Z_{\mathcal F_{N,\kappa}}^{\mathbb R})
+ \ \Longrightarrow\
+ (\mathcal Z_{\mathcal G},\mathcal Z_{\mathcal G}^{\mathbb R})
+\]
+in the product of the vague topologies. The expected measures also
+converge vaguely. Thus for every $\varphi\in C_c(\mathbb C)$ and
+$\chi\in C_c(\mathbb R)$, their zero-statistic expectations converge
+to the corresponding expectations for $\mathcal G$.
+For bounded Borel sets with zero expected limiting boundary mass,
+the local counts converge in distribution and first moment and are
+uniformly integrable in this iterated limit. No convergence of
+higher factorial moments or higher correlation functions is asserted.
+\end{theorem}
+
+\begin{proof}
+The variance of $\mathcal G(0)$ is positive, so the limiting analytic
+function is almost surely not identically zero. Rouch\'e's theorem
+makes its complex zero-measure map continuous. Its real zeros are
+simple almost surely by Theorem~\ref{thm:stationary}. Near a simple
+real zero, Rouch\'e gives a unique nearby zero; conjugation forces
+that zero to be real. On compact real sets away from these
+neighbourhoods the limit is bounded away from zero. This proves
+joint continuity of the two zero maps and hence the distributional
+conclusion from Theorem~\ref{thm:functional-limit}.
+
+Initially take $0\le\varphi\in C_c^2(\mathbb C)$. The good-prefix
+comparison \eqref{eq:heat-good-potentials}, the bad-prefix bound
+\eqref{eq:heat-bad-count}, and positivity give
+\[
+ \limsup\mathbb E\int\varphi\,d\mathcal Z_{\mathcal F^{\rm G}_{N,\kappa}}
+ \le\limsup\mathbb E\int\varphi\,d\mathcal Z_{G^+_{N,\kappa}}
+ =\mathbb E\int\varphi\,d\mathcal Z_{\mathcal G}.
+\]
+Here and below every matrix-size limit is inside the heat limit.
+The equality is the positive-reference expected complex-zero
+convergence proved using \eqref{eq:zero-vertical}, including the
+identification of the canonical projective limit. Dropping its
+good-prefix indicator requires no bad-prefix inverse-variance bound.
+Lemma~\ref{lem:cnt-marked-tv} gives the same upper bound for actual
+Haar matrices. For a weighted count the proof is unchanged: its
+angular average is at most
+$\|\varphi\|_\infty Ns\operatorname{diam}(\operatorname{Re}D)/(2\pi)$
+for a compact $D$ containing the support. Its total-variation error
+vanishes in the inner limit.
+
+Distributional convergence gives the reverse lower bound by truncating
+the nonnegative functional $\int\varphi\,d\mathcal Z$ and then using
+monotone convergence. This proves expectation convergence for smooth
+nonnegative tests. A smooth nonnegative envelope treats signed tests
+by linearity. Uniform approximation on a common compact support,
+together with bounded expectations of that envelope, treats all
+continuous compactly supported tests.
+
+For real zeros, rotation invariance makes the finite expected local
+measure a constant multiple of Lebesgue measure. Its constant
+converges by Theorem~\ref{thm:heat-full}, and the limiting intensity
+is identified in Theorem~\ref{thm:stationary}. This proves the real
+first-moment assertion. Expected local finiteness follows from the
+positive-reference potential, also described explicitly below.
+Approximating indicators proves count expectation convergence on
+sets with zero limiting boundary mass. The process convergence
+gives convergence in law of the same counts. Nonnegative weak
+convergence and convergence of finite means imply uniform
+integrability: subtract the convergence of $\E(X\wedge B)$
+from that of $\E X$, and use
+$\E[X\mathbf1_{X>B}]\le2\E(X-B/2)_+$ before letting $B$ increase. The same argument applies to the diagonal subsequences
+characterising the iterated statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-process}]
+The field statement is Theorem~\ref{thm:functional-limit}; its
+zero-process and first-moment consequences are
+Theorem~\ref{thm:zero-process-limit}. The positive scalar in
+\eqref{eq:functional-limit-field} changes no zero, so either
+specified representative of the projective critical measure gives
+the same limiting zero process. On every fixed compact set, the
+principal angular strip in \eqref{eq:intro-zero-measures} contains
+that set for all sufficiently large $N$, and its zeros agree with
+those of \eqref{eq:functional-normalised-field}. Thus the finite
+polynomial point measures have exactly the stated local limit.
+\end{proof}
+
+\subsection{The mean complex-zero profile}
+
+For $\nu(du)=e^{-u^2}M(du)/\int e^{-v^2}M(dv)$, put
+\begin{equation}\label{eq:complex-profile}
+ \ell(y)=\frac{y^2}{2}
+ +\mathbb E h\left(\left|\int e^{2iyu}\nu(du)\right|\right),
+ \qquad h(r)=\frac12\log(1+\sqrt{1-r^2}).
+\end{equation}
+
+\begin{corollary}[Real atom and off-line profile]
+\label{cor:complex-profile}
+The even function $\ell$ is convex, and
+\begin{equation}\label{eq:complex-zero-measure}
+ \mathbb E\mathcal Z_{\mathcal G}(dx\,dy)
+ =\frac{dx}{2\pi}\,D_y^2\ell(dy).
+\end{equation}
+Its distributional second derivative is a positive locally finite
+measure. The atom at zero gives exactly
+\begin{equation}\label{eq:complex-real-atom}
+ \left.\mathbb E\mathcal Z_{\mathcal G}(dx\,dy)\right|_{y=0}
+ =\frac{c_{\rm crit}}{\sqrt2\pi}\,dx\,\delta_0(dy).
+\end{equation}
+Away from the real axis the expected measure is absolutely continuous
+with respect to planar Lebesgue measure. This assertion does not
+require smoothness of the averaged density or Fourier-decay estimates
+for the random measure in \eqref{eq:complex-profile}.
+\end{corollary}
+
+\begin{proof}
+A positive scalar change of control measure changes no zero. Use
+$M([-1,1])=1$ to justify logarithmic integrability. On each compact
+horizontal interval the Gaussian mass has a deterministic positive
+lower bound, and its positive fractional moments follow from the
+interval-mass estimates and Gaussian tails. Thus its absolute
+logarithm is locally integrable in expectation. A centred Gaussian
+of unit second absolute moment has uniformly bounded absolute
+logarithmic expectation, including rank-one covariance: its larger
+principal component has variance at least $1/2$, which controls the
+lower tail, while the second moment controls the upper tail. These
+bounds justify averaging the log potential and the distributional
+Poincar\'e--Lelong formula by Fubini. The Gaussian ellipse
+formula \eqref{eq:zero-ellipse} gives the expected log potential.
+Its horizontal variance term has zero expected second derivative,
+because
+\[
+ \partial_{xx}\log\int e^{-(x-u)^2}M(du)=2(V(x)-1),
+ \qquad\mathbb EV(x)=1.
+\]
+The local logarithmic integrability and integrable curvature justify
+this identity in distributions. Projective stationarity makes the
+remaining pseudocorrelation modulus stationary in $x$. The resulting
+vertical potential, up to an additive constant and a horizontal
+affine term annihilated by the planar Laplacian, is
+\eqref{eq:complex-profile}. Conditional Poincar\'e--Lelong, averaged
+against compact smooth tests, proves \eqref{eq:complex-zero-measure}.
+Local integrability of the expected potential gives a locally finite
+positive measure, and positivity makes $\ell$ convex. Evenness follows
+from the modulus of the characteristic function.
+
+For a probability measure with finite second moment,
+\[
+ 1-\left|\int e^{2iyu}\nu(du)\right|^2
+ \le4y^2\operatorname{Var}_{\nu}u.
+\]
+This follows by using two independent variables with law $\nu$ and
+$1-\cos v\le v^2/2$. Since $h(r)\le\tfrac12\sqrt{1-r^2}$,
+the pointwise second-order expansion at zero gives
+\[
+ \frac{h(|\int e^{2iyu}\nu(du)|)}{|y|}
+ \longrightarrow\sqrt{\operatorname{Var}_{\nu}u},\qquad
+ \frac{h(|\int e^{2iyu}\nu(du)|)}{|y|}
+ \le\sqrt{\operatorname{Var}_{\nu}u}.
+\]
+The dominating variable is integrable by $\mathbb EV=1$.
+Hence $\ell'(0+)=c_{\rm crit}/\sqrt2$ and, by evenness,
+$\ell'(0-)=-c_{\rm crit}/\sqrt2$. The derivative jump in
+\eqref{eq:complex-zero-measure} proves \eqref{eq:complex-real-atom}.
+
+Conditional on $M$, the real and imaginary parts of
+$\mathcal G(x+iy)$ have nondegenerate covariance whenever $y\ne0$.
+Full support ensures that $\cos(yu)$ and $\sin(yu)$ are linearly
+independent in $L^2(e^{-(x-u)^2}M(du))$. On each compact set away
+from the real axis this conditional covariance stays uniformly
+positive definite and conditional derivative moments are bounded.
+The complex Gaussian Kac--Rice formula therefore gives a conditional
+expected zero density there. Tonelli preserves absolute continuity
+after averaging. This conclusion needs no uniform inverse-covariance
+moment over the environment.
+\end{proof}

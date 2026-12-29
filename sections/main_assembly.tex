@@ -1,0 +1,73 @@
+\section{The survival and logarithmic-derivative limits}
+\label{sec:main-assembly}
+
+\begin{proof}[Proof of Corollary~\ref{thm:main-cue}]
+Use the exact CUE representation \eqref{eq:actual-cue-representation},
+retain the first $K=\lfloor N/8\rfloor$ innovations, and set
+$s=\sqrt{2\kappa}/N$. Theorem~\ref{thm:driver-tv} replaces the
+remaining innovations by variance-matched Gaussians with conditional
+total-variation error at most $1/(2\sqrt K)$. The output of their
+recursion is still a nonlinear polynomial. Its Gaussian approximation
+is a separate assertion, proved in Theorem~\ref{thm:cg-diffuse}.
+
+Theorem~\ref{thm:loc-diffuseness} verifies that theorem's hypothesis
+for the actual retained prefix, at the scale $s$. Its proof uses the
+exact analytic continuation kernel and an adaptive-set comparison,
+so it applies to the window's own mass. The finite quadratic estimate
+\eqref{eq:quad-variance}, followed by the radial smoothing and tail
+comparison of Proposition~\ref{prop:quad-radial-identification},
+identifies the local covariance measure in
+Theorem~\ref{thm:quad-local-measure}. Consequently the central real
+Gaussian reference has the projective critical-chaos covariance.
+Lemma~\ref{lem:heat-full-tail} removes the central frequency cutoff
+for the full field, including its deterministic prefix contribution.
+Theorem~\ref{thm:heat-full-clt} supplies joint convergence of its
+values and derivatives.
+
+To pass expectations, Theorem~\ref{thm:zero-rotation} controls negative
+logarithms of the whole Gaussian recursion. On prefixes with local
+mass ratio at least $e^{-\beta\kappa}$, the remainder is a uniformly
+small relative covariance error, so the good-prefix log potentials
+can be compared before taking their Laplacians. The complementary
+event has exponentially small probability by
+Lemma~\ref{lem:heat-mass-moment}. Its contribution is negligible by
+the actual Haar count moments in Theorem~\ref{thm:cnt-polynomial}
+and the rotationally averaged marked comparison in
+Lemma~\ref{lem:cnt-marked-tv}. Thus no assertion about a rare
+prefix's inverse covariance is needed. Theorem~\ref{thm:heat-full}
+proves convergence of the actual expected local real-zero count.
+
+For any fixed real interval $I$, rotation invariance gives
+\[
+ \mathbb E N_{N,\kappa}(I)
+ =\frac{s|I|}{2\pi}\mathbb E R_N(\kappa),\qquad
+ \sqrt\kappa\frac{\mathbb E R_N(\kappa)}N
+ =\frac{\sqrt2\pi}{|I|}\mathbb E N_{N,\kappa}(I).
+\]
+The limiting conditional Rice intensity is
+$\pi^{-1}\sqrt{\operatorname{Var}_{\nu}u}$.
+This proves \eqref{eq:main-doublelimit}, with exactly the constant
+\eqref{eq:mainconstant}. Theorem~\ref{thm:secondmoment} gives its
+two moment identities and the strict bounds. The fixed-heat
+existence theorem, Theorem~\ref{thm:cue-survival}, now turns the
+limsup statement into the asymptotic for the survival curve in
+\eqref{eq:main-survival}.
+\end{proof}
+
+\subsection{The logarithmic-derivative expectation}
+
+Corollary~\ref{cor:heat-phase} establishes convergence of the
+logarithmic-derivative expectation.
+For the full half polynomial $H$ and its angular derivative,
+\[
+ \lim_{\kappa\to\infty}\limsup_{N\to\infty}
+ \left|\mathbb E\left[
+ \frac{\sqrt{2\kappa}}N
+ \left|\operatorname{Im}\frac{H'(0)}{H(0)}\right|\right]
+ -\frac{c_{\rm crit}}{\sqrt2}\right|=0.
+\]
+The nonnegative variables in this display are uniformly integrable
+in the stated iterated limit. This follows from the proved zero-count
+limit and the exact phase-coarea identity, rather than being an extra
+hypothesis of the matrix theorem.
+

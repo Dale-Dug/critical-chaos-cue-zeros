@@ -1,0 +1,8 @@
+{
+  "status": "aborted, no output statistics used",
+  "precision": "double",
+  "completed_samples": 29,
+  "next_sample": 30,
+  "error": "ArithmeticError: Negative variance -1.0055668458618365",
+  "resolution": "Same seed rerun using extended-precision FFT; completed all 32 samples. See pure_chaos_K65536_extended.json."
+}

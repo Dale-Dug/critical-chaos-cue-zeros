@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cue_table_rows": 8,
+  "pure_table_rows": 9,
+  "preserved_log_files": 29,
+  "checks": "Printed table values match saved source logs; inherited numerical data unchanged; no fresh Monte Carlo samples claimed."
+}

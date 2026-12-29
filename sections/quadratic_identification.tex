@@ -1,0 +1,398 @@
+\section{Quadratic concentration and the local covariance measure}
+\label{sec:quad-identification}
+
+This section works with the actual beta-two Szeg\H{o} innovations. Write
+$p_j=\Phi_j^*$, $q_j=\Phi_j$, and
+$\mathcal F_j=\sigma(\alpha_0,\ldots,\alpha_{j-1})$. Thus
+\[
+ p_{j+1}(z)=p_j(z)-\alpha_jzq_j(z),\qquad
+ q_{j+1}(z)=zq_j(z)-\bar\alpha_jp_j(z),\qquad
+ v_j:=\E|\alpha_j|^2=(j+2)^{-1}.
+\]
+Circle integrals in this section use $d\theta/(2\pi)$. No Gaussian
+replacement or RH hypothesis enters the quadratic estimate.
+
+\begin{theorem}[Exact quadratic suffix concentration]
+\label{thm:quad-concentration}
+Fix $A\ge1$ and integers $1\le J\le M\le AJ$. Conditional on
+$\mathcal F_J$, put $p=p_J$. For $0<r\le1$ and a complex
+square-integrable weight $W$, set
+$S_{M,r}(W)=\int W(\theta)|p_M(re^{i\theta})|^2d\theta/(2\pi)$.
+Then
+\begin{equation}\label{eq:quad-variance}
+ \E\left[\left|S_{M,r}(W)-\E[S_{M,r}(W)\mid\mathcal F_J]\right|^2
+              \mathrel\big|\mathcal F_J\right]
+ \le \frac{C_A}{J}\int |W(\theta)|^2
+                  |p(re^{i\theta})|^4\frac{d\theta}{2\pi}.
+\end{equation}
+The constant depends only on $A$, uniformly in the radius, coarse
+polynomial, and weight. Both $r$ and $W$ may be
+$\mathcal F_J$-measurable.
+\end{theorem}
+
+\begin{proof}
+At $z=re^{i\theta}$ put
+$P_j(\theta)=p_j(z)$ and $U_j(\theta)=e^{-ij\theta}q_j(z)$.
+For $k=j+1$ the recursion becomes
+\begin{equation}\label{eq:quad-gauge}
+ P_{j+1}=P_j-\alpha_jr e^{ik\theta}U_j,
+ \qquad U_{j+1}=rU_j-\bar\alpha_j e^{-ik\theta}P_j.
+\end{equation}
+The column $V_j=(|P_j|^2,|U_j|^2,P_j\bar U_j,\bar P_jU_j)^T$
+satisfies $V_{j+1}=T_j(\theta)V_j$, where
+\begin{equation}\label{eq:quad-transfer}
+ T_j(\theta)=\begin{pmatrix}
+ 1&r^2|\alpha_j|^2&-r\bar\alpha_j e^{-ik\theta}&-r\alpha_j e^{ik\theta}\\
+ |\alpha_j|^2&r^2&-r\bar\alpha_j e^{-ik\theta}&-r\alpha_j e^{ik\theta}\\
+ -\alpha_j e^{ik\theta}&-r^2\alpha_j e^{ik\theta}&r&r\alpha_j^2e^{2ik\theta}\\
+ -\bar\alpha_j e^{-ik\theta}&-r^2\bar\alpha_j e^{-ik\theta}&r\bar\alpha_j^2e^{-2ik\theta}&r
+ \end{pmatrix}.
+\end{equation}
+Its deterministic mean is
+\[
+ D_j=\begin{pmatrix}
+ 1&r^2v_j&0&0\\v_j&r^2&0&0\\0&0&r&0\\0&0&0&r
+ \end{pmatrix},\qquad \|D_j\|_\infty\le1+v_j,
+\]
+using the matrix row-sum norm. The remainder is
+\begin{equation}\label{eq:quad-types}
+ T_j-D_j=\sum_{h=-2}^2\zeta_{j,h}e^{ih(j+1)\theta}B_h(r),
+\end{equation}
+with $\|B_h(r)\|_\infty\le2$ and
+\[
+ \zeta_{j,0}=|\alpha_j|^2-v_j,\quad
+ \zeta_{j,1}=\alpha_j,\quad\zeta_{j,-1}=\bar\alpha_j,\quad
+ \zeta_{j,2}=\alpha_j^2,\quad\zeta_{j,-2}=\bar\alpha_j^2.
+\]
+Rotational symmetry makes these five centred variables orthogonal in
+$L^2$. Their variances satisfy
+\begin{equation}\label{eq:quad-typevariances}
+ \nu_{j,\pm1}=v_j,\qquad
+ \nu_{j,\pm2}=\frac2{(j+2)(j+3)}\le2v_j^2,\qquad
+ \nu_{j,0}=\frac{j+1}{(j+2)^2(j+3)}\le v_j^2.
+\end{equation}
+
+Expand $T_{M-1}\cdots T_J$ using \eqref{eq:quad-types}. Its order-zero
+term is its mean $D_{M-1}\cdots D_J$. Every other term chooses
+$J\le j_1<\cdots<j_q<M$ and types $h_1,\ldots,h_q$, and is a
+deterministic matrix coefficient times
+\[
+ \prod_{a=1}^q\zeta_{j_a,h_a}\,
+ e^{i\theta\sum_{a=1}^q h_a(j_a+1)}.
+\]
+The matrix coefficient has norm at most
+\[
+ 2^q\prod_{j=J}^{M-1}(1+v_j)
+ =2^q\frac{M+2}{J+2}\le C_A2^q.
+\]
+Distinct index/type choices are orthogonal: an unmatched index is
+removed by centring and independence, and an unmatched type at a shared
+index is removed by rotational orthogonality. The covariance of each
+centred transfer entry is consequently stationary, with nonnegative
+Fourier coefficients equal to sums of squared deterministic coefficients
+times products of the variances.
+
+Fix a frequency $n$. For a type string containing a nonzero type, use its
+first nonzero position as a pivot. Fixing all other indices makes
+$n=\sum_a h_a(j_a+1)$ determine the pivot uniquely, if it is an
+admissible integer. Its variance costs at most $2/J$. For the remaining
+indices use $\nu_{j,h}\le2v_j$. With
+$S=\sum_{j=J}^{M-1}v_j\le1+\log A$, summing over the remaining
+$q-1$ ordered indices costs at most $S^{q-1}/(q-1)!$. There are at most
+$5^q$ type strings. Their contribution is bounded by
+\[
+ \frac{C_A}{J}\sum_{q\ge1}\frac{40^qS^{q-1}}{(q-1)!}
+ \le\frac{C_A'}J.
+\]
+All-zero type strings have frequency zero; together they contribute at
+most
+\[
+ C_A\left\{\exp\left(4\sum_{j\ge J}v_j^2\right)-1\right\}
+ \le C_A'/J.
+\]
+Every Fourier coefficient of the covariance of each individual centred
+transfer entry is therefore at most $C_A/J$, uniformly in $r$.
+
+The Blaschke property gives
+$|U_J(\theta)|=|q_J(re^{i\theta})|\le|p(re^{i\theta})|$.
+Each of the four initial coordinates has modulus at most
+$|p(re^{i\theta})|^2$. For a centred transfer entry $Z$, Parseval gives
+\[
+ \E\left|\int b(\theta)Z(\theta)\frac{d\theta}{2\pi}\right|^2
+ \le\frac{C_A}{J}\int|b(\theta)|^2\frac{d\theta}{2\pi}.
+\]
+Apply this to the four amplitudes $W(V_J)_i$, then use
+$|\sum_{i=1}^4 x_i|^2\le4\sum_i|x_i|^2$.
+\end{proof}
+
+\begin{corollary}[A common positive envelope]\label{cor:quad-envelope}
+Suppose $W_0\ge0$, $|W|\le C_WW_0$, and
+\[
+ I_r=\int W_0|p(r\cdot)|^2\frac{d\theta}{2\pi}>0,
+ \qquad
+ \delta_r=\frac{\|W_0|p(r\cdot)|^2\|_\infty}{JI_r}.
+\]
+The left side of \eqref{eq:quad-variance} is at most
+$C_A C_W^2\delta_r I_r^2$. Thus diffuseness of one positive envelope
+supplies concentration for every fixed finite family of dominated tests.
+At $r=1$ this gives relative stability of
+$\mu_j(W)=2\int W|p_j|^2d\theta/(2\pi(j+2))$
+over every fixed multiplicative interval of degrees.
+\end{corollary}
+
+\subsection{Radial continuation and deterministic smoothing}
+
+Let $c(z)=\exp G^{\mathbb C}(z)$ be the analytic HMC limit on the same
+coupling. Its marginal analytic-function law is Gaussian HMC; independence
+from $\mathcal F_J$ is not asserted.
+
+\begin{lemma}[Exact conditional analytic kernel]\label{lem:quad-kernel}
+For $x=z\bar w$ and $|z|,|w|<1$,
+\begin{equation}\label{eq:quad-kernel}
+ \E[c(z)\overline{c(w)}\mid\mathcal F_J]
+ =p_J(z)\overline{p_J(w)}
+ +\frac{x\{p_J(z)\overline{p_J(w)}+q_J(z)\overline{q_J(w)}\}}
+ {(J+2)(1-x)}.
+\end{equation}
+At $z=re^{i\theta}$ this implies
+\begin{equation}\label{eq:quad-radialtail}
+ \E[|c(z)-p_M(z)|^2\mid\mathcal F_M]
+ =\frac{r^2(|p_M(z)|^2+|q_M(z)|^2)}{(M+2)(1-r^2)}
+ \le\frac{2r^2|p_M(z)|^2}{(M+2)(1-r^2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The conditional products $(C_j,D_j)=(p_j(z)\overline{p_j(w)},
+q_j(z)\overline{q_j(w)})$ evolve in mean as
+$(C_j+xv_jD_j,xD_j+v_jC_j)$. The coefficients
+\[
+ a_j=1+\frac{x}{(j+2)(1-x)},\qquad
+ b_j=\frac{x}{(j+2)(1-x)}
+\]
+satisfy $a_j=a_{j+1}+v_jb_{j+1}$ and
+$b_j=x(v_ja_{j+1}+b_{j+1})$. Hence $a_jC_j+b_jD_j$ is a
+martingale. Interior $L^2$ convergence of $p_j$ and $|q_j|\le|p_j|$
+make the additional terms vanish in $L^1$. Subtracting the conditional
+mean $p_M$ proves the tail identity and its inequality.
+\end{proof}
+
+Write $d(\theta,0)$ for circle distance and use
+\begin{equation}\label{eq:quad-weight}
+ W_s(\theta)=\left(1+\frac{d(\theta,0)^2}{s^2}\right)^{-2}.
+\end{equation}
+This is uniformly comparable to the normalised analytic squared-Cauchy
+weights of the local-diffuseness theorem, with exact local profile
+$(1+u^2)^{-2}$ at $\theta=su$.
+
+\begin{lemma}[Weighted radial smoothing]\label{lem:quad-smoothing}
+There are absolute constants $a_0,C>0$ such that, for $Js\ge1$,
+$0<a\le a_0$, $r=1-a/J$, and any polynomial $p$ of degree at most $J$,
+\begin{align}
+ \|p(r\cdot)-p\|_{L^2(W_s)}&\le Ca\|p\|_{L^2(W_s)},
+ \label{eq:quad-smoothing-l2}\\
+ \|\sqrt{W_s}p(r\cdot)\|_\infty
+ &\le(1+Ca)\|\sqrt{W_s}p\|_\infty.
+ \label{eq:quad-smoothing-sup}
+\end{align}
+In particular $I_r/I_1=1+O(a)$ and $\delta_r\le C\delta_1$ for
+Corollary~\ref{cor:quad-envelope}. The constants are uniform in $J,s,p$.
+\end{lemma}
+
+\begin{proof}
+The weight ratio satisfies
+\[
+ \sqrt{W_s(\theta)/W_s(\phi)}
+ \le C(1+d(\theta,\phi)/s)^2.
+\]
+Choose a smooth cutoff $\chi$ of compact support, equal to one on
+$[0,1]$. All fixed-order derivatives of
+$(e^{J\log(r)u}-1)\chi(u)$ are $O(a)$. Fourier inversion and
+periodisation give a kernel for the multiplier $r^m-1$, exact on
+$0\le m\le J$, satisfying
+\[
+ |K_{J,a}(\theta)|\le C_q aJ(1+Jd(\theta,0))^{-q}
+\]
+for each fixed $q$. Since $Js\ge1$, weighted Schur with $q>3$ gives
+the $L^2$ estimate. The same kernel proves the weighted supremum
+estimate. Choose $a_0$ small enough to retain a uniform lower comparison
+of the two $L^2$ norms.
+\end{proof}
+
+The preceding lemma also applies to $q_J$, whose boundary modulus equals
+that of $p_J$. Thus, for $|W|\le C_WW_s$, it gives
+\begin{equation}\label{eq:quad-smoothing-mass}
+ \left|\int W(|p_J(r\cdot)|^2-|p_J|^2)\right|
+ +\left|\int W(|q_J(r\cdot)|^2-|p_J|^2)\right|
+ \le C_{C_W}a\int W_s|p_J|^2.
+\end{equation}
+All constants in this estimate are uniform for $Js\ge1$.
+
+\begin{proposition}[Local boundary-to-radial comparison]
+\label{prop:quad-radial-identification}
+Consider any iterated limit in which $J\to\infty$, $Js\ge1$, and
+\begin{equation}\label{eq:quad-localdiffuse}
+ \delta_{J,s}:=
+ \frac{\|W_s|p_J|^2\|_\infty}{J\int W_s|p_J|^2d\theta/(2\pi)}
+ \longrightarrow0\quad\hbox{in probability}.
+\end{equation}
+Fix $0<a\le a_0$, put $r=1-a/J$, and define
+\[
+ \mathcal R_{J,a}(W)=(1-r^2)\int W|c(r\cdot)|^2\frac{d\theta}{2\pi}.
+\]
+For $|W|\le C_WW_s$, there is $C_{C_W}$, independent of $a$, such
+that
+\begin{equation}\label{eq:quad-projective-transfer}
+ \lim_{a\downarrow0}\limsup_{\mathrm{inner}}
+ \Pp\left\{\frac{|\mathcal R_{J,a}(W)-\mu_J(W)|}
+                    {\mu_J(W_s)}>\epsilon\right\}=0
+ \qquad(\epsilon>0).
+\end{equation}
+The assertion holds jointly for every fixed finite family of such tests.
+The inner limit is precisely the one in \eqref{eq:quad-localdiffuse}.
+\end{proposition}
+
+\begin{proof}
+The exact kernel and \eqref{eq:quad-smoothing-mass} imply
+\begin{equation}\label{eq:quad-meanmatch}
+ |\E[\mathcal R_{J,a}(W)\mid\mathcal F_J]-\mu_J(W)|
+ \le C_{C_W}a\mu_J(W_s).
+\end{equation}
+Indeed, the diagonal kernel, multiplied by $1-r^2$, has coefficients
+$(1-r^2)+r^2/(J+2)$ and $r^2/(J+2)$ on the two squared moduli. Their
+sum differs from $2/(J+2)$ by $J(1-r^2)/(J+2)$, and
+$J(1-r^2)=O(a)$.
+
+Fix $b\ge1$ and take $M=\lfloor b/(1-r)\rfloor$. At fixed $a,b$,
+$M/J$ stays bounded. Theorem~\ref{thm:quad-concentration} and
+Lemma~\ref{lem:quad-smoothing} imply
+\begin{equation}\label{eq:quad-finite-concentration}
+ \frac{(1-r^2)\{S_{M,r}(W)-\E[S_{M,r}(W)\mid\mathcal F_J]\}}
+      {\mu_J(W_s)}\longrightarrow0
+ \quad\hbox{in probability in the inner limit}.
+\end{equation}
+Its conditional variance is bounded by
+$C_{a,b,C_W}\delta_{J,s}$. Conditional Chebyshev and a cutoff on
+$\delta_{J,s}$ suffice; no convergence of its expectation is required.
+
+The tail identity \eqref{eq:quad-radialtail}, the tower property, and
+$\E[|p_M|^2\mid\mathcal F_J]\le\E[|c|^2\mid\mathcal F_J]$ give
+\begin{equation}\label{eq:quad-tail-l2}
+ (1-r^2)\E\left[\int W_s|c(r\cdot)-p_M(r\cdot)|^2
+                 \mathrel\big|\mathcal F_J\right]
+ \le\frac Cb\mu_J(W_s).
+\end{equation}
+The conditional kernel and the smoothing estimate keep $C$ uniform for
+$0<a\le a_0$ and $b\ge1$. Cauchy--Schwarz now yields
+\begin{equation}\label{eq:quad-tail-mass}
+ (1-r^2)\E\left[\int W_s
+       \bigl||c(r\cdot)|^2-|p_M(r\cdot)|^2\bigr|
+                 \mathrel\big|\mathcal F_J\right]
+ \le\frac C{\sqrt b}\mu_J(W_s).
+\end{equation}
+The difference of the corresponding conditional means obeys the same
+bound. For $\epsilon>2C_{C_W}a$, Markov's inequality and
+\eqref{eq:quad-finite-concentration} therefore give
+\[
+ \limsup_{\mathrm{inner}}
+ \Pp\left\{\frac{|\mathcal R_{J,a}(W)-\mu_J(W)|}{\mu_J(W_s)}
+                 >\epsilon\right\}
+ \le\frac{C_{C_W}}{\epsilon\sqrt b}.
+\]
+The parameter $b$ is absent from the left side. Send it to infinity
+after the inner limit, then let $a$ decrease to zero. A union bound
+handles a finite family of tests.
+\end{proof}
+
+\subsection{Identification at an ordinary observation point}
+
+Let $M_{\mathrm{crit}}$ denote the projective line critical-chaos measure
+of Theorem~\ref{thm:loc-gaussian-shape}. Only its class up to a positive
+random scalar is used. In particular,
+\[
+ \nu_{\mathrm{crit}}(dx)=
+ \frac{(1+x^2)^{-2}M_{\mathrm{crit}}(dx)}
+      {\int_{\R}(1+u^2)^{-2}M_{\mathrm{crit}}(du)}
+\]
+is a well-defined random probability measure. The observation point is
+fixed before the matrix is sampled; no mass-biased change of probability
+is made.
+
+\begin{theorem}[Actual local covariance measure]
+\label{thm:quad-local-measure}
+Set $s=R/J$ and push forward the weighted circle measure by
+$\theta\mapsto\theta/s$, using $-\pi<\theta\le\pi$:
+\begin{equation}\label{eq:quad-local-probability}
+ \nu_{J,R}(dx)=
+ \frac{W_s(sx)\,\mu_J(d(sx))}{\mu_J(W_s)},
+ \qquad |x|\le\pi/s.
+\end{equation}
+Then $\nu_{J,R}$ converges in distribution, as a random probability
+measure on $\R$, to $\nu_{\mathrm{crit}}$, with $J\to\infty$ first
+and $R\to\infty$ second. Equivalently, for every bounded continuous
+functional $F$ on the space of probability measures,
+\[
+ \lim_{R\to\infty}\limsup_{J\to\infty}
+ |\E F(\nu_{J,R})-\E F(\nu_{\mathrm{crit}})|=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:loc-diffuseness} supplies
+\eqref{eq:quad-localdiffuse} in this order of limits. For each fixed
+$a>0$, Theorem~\ref{thm:loc-gaussian-shape} identifies the weighted
+projective radial measure generated by $c((1-a/J)e^{i\theta})$ with
+$\nu_{\mathrm{crit}}$ in the same order; the limiting law is independent
+of $a$.
+
+For any bounded continuous $f$ on $\R$, use
+$W(\theta)=f(\theta/s)W_s(\theta)$ in
+Proposition~\ref{prop:quad-radial-identification}, and include the test
+$W_s$ itself. The resulting relative estimates compare the normalised
+boundary and radial integrals, first at fixed small $a$ and then with
+$a\downarrow0$. They apply jointly to every finite family of bounded
+continuous tests.
+
+There is no loss of mass at infinity. Choose continuous cutoff functions
+equal to one outside a large compact interval and apply the same
+comparison to them. Tightness of the radial limiting probability measure
+then gives tightness of the boundary measures in probability. On each
+fixed compact interval, a finite net of bounded Lipschitz test functions
+reduces weak comparison to the preceding finite-family estimates.
+The converging-together argument proves the assertion.
+\end{proof}
+
+\begin{corollary}[Heat-kernel covariance functionals]
+\label{cor:quad-covariance}
+For any finite family of continuous complex profiles $h_\ell$ such that
+$(1+x^2)^2h_\ell(x)$ is bounded and continuous,
+\begin{equation}\label{eq:quad-covariance-functional}
+ \left(\frac{\int h_\ell(\theta/s)\,\mu_J(d\theta)}
+                  {\mu_J(W_s)}\right)_\ell
+ \ \Longrightarrow\
+ \left(\frac{\int h_\ell(x)M_{\mathrm{crit}}(dx)}
+                  {\int(1+x^2)^{-2}M_{\mathrm{crit}}(dx)}\right)_\ell
+\end{equation}
+in the same order of limits. In particular this holds for the Hermitian
+and bilinear products, and all fixed derivatives, of
+$g_z(x)=\exp(-(z-x)^2/2)$, jointly at finitely many complex arguments.
+The corresponding covariance kernels converge locally uniformly in
+their complex arguments in distribution.
+\end{corollary}
+
+\begin{proof}
+Divide each profile by $(1+x^2)^{-2}$ and apply
+Theorem~\ref{thm:quad-local-measure}. Products of Gaussian kernels and
+their fixed derivatives satisfy the required bound, uniformly when
+their arguments range over a compact set. The same uniform envelope
+and continuity give finite nets for these families of test functions,
+which upgrades the covariance convergence to local uniform convergence.
+\end{proof}
+
+For the heat application, take $J=\lfloor cN\rfloor$ with fixed
+$0<c<1/2$ and $s=\sqrt{2\kappa}/N$. Then $Js\to c\sqrt{2\kappa}$
+in the matrix-size limit, so the order in
+Theorem~\ref{thm:quad-local-measure} is exactly matrix size first and
+heat second. The argument identifies the actual conditional covariance
+measure with ordinary-point critical chaos. It does not reverse these
+limits or replace the matrix model by an assumed chaos model.

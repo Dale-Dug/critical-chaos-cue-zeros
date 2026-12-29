@@ -1,0 +1,517 @@
+\section{Exact circular heat and the fixed-heat survival curve}
+\label{sec:transfer}
+
+Let $\mathcal S$ be the stationary sine process of intensity one and put
+\[
+ S(z)=\operatorname{PV}\prod_{y\in\mathcal S}(1-z/y).
+\]
+The principal value is symmetric in the real coordinate. This is the real
+entire normalisation of the stochastic zeta function. Write
+\[
+ (\mathcal H_s f)(z)=e^{s\partial_z^2}f(z),\qquad
+ S_\kappa=\mathcal H_{\kappa/(4\pi^2)}S.
+\]
+Thus $s\ge0$ is forward heat in the local real coordinate, corresponding
+to negative heat in the xi convention. The distinction between the real
+entire function $S$ and the convention $e^{i\pi z}S(z)$ is essential:
+\[
+ \mathcal H_s(e^{az}f(z))
+ =e^{az+a^2s}(\mathcal H_s f)(z+2as).
+\]
+
+\begin{theorem}[CUE survival curve]
+\label{thm:cue-survival}
+For the heated polynomial \eqref{eq:intro-polynomial}, let
+$R_N(\kappa)$ count its roots on the unit circle with multiplicity.
+There is a continuous nonincreasing function
+$r:[0,\infty)\to[0,1]$, with $r(0)=1$, such that, for every fixed
+$\kappa\ge0$,
+\begin{equation}
+ \frac{R_N(\kappa)}N\longrightarrow r(\kappa)
+ \quad\hbox{in }L^2.
+ \label{eq:cue-survival-L2}
+\end{equation}
+It is given by
+\begin{equation}
+ r(\kappa)=\mathbb E\#\{x\in[0,1]:S_\kappa(x)=0\}.
+ \label{eq:survival-intensity}
+\end{equation}
+For every prescribed $\kappa\ge0$, the zeros of $S_\kappa$ are almost
+surely simple. The local complex and real zero processes of the finite
+model converge to the corresponding processes of $S_\kappa$; every fixed
+moment of a local count converges as well. Here planar counts are taken
+on bounded domains whose boundaries almost surely contain no limiting
+zero; real counts are taken on fixed compact intervals.
+\end{theorem}
+
+This theorem establishes the fixed-heat curve and its law of large
+numbers. The large-heat asymptotic is proved in
+Section~\ref{sec:main-assembly}, independently of the fixed-heat
+construction, and is then identified with this curve.
+The proof below supplies all fixed-heat local count moments; that
+stronger moment statement is restricted to bounded heat intervals.
+
+\subsection{Exact scaling and heat continuity}
+
+For $P_N(w)=\det(I-wU_N^*)$, one has $P_N(1)\ne0$ almost surely.
+On this event define
+\begin{equation}
+ f_N(z)=e^{-i\pi z}\frac{P_N(e^{2\pi iz/N})}{P_N(1)}.
+ \label{eq:real-cue-gauge}
+\end{equation}
+This is real on the real axis, equals one at zero, and is a finite product
+of normalised translated sine functions. In particular, it belongs to the
+Laguerre--P\'olya class and has no Gaussian factor. If $P_{N,-\kappa}$
+denotes the coefficient-heated polynomial, then
+\begin{equation}
+ \mathcal H_{\kappa/(4\pi^2)}f_N(z)
+ =e^{-\kappa/4}e^{-i\pi z}
+   \frac{P_{N,-\kappa}(e^{2\pi iz/N})}{P_N(1)}.
+ \label{eq:exact-cue-negative-heat}
+\end{equation}
+Indeed the centred frequency of coefficient $j$ is
+$2\pi(j/N-1/2)$, and its heat multiplier is
+$\exp[-\kappa(j/N-1/2)^2]$.
+
+Let $\mathcal E_0$ be the class of entire functions $f$ for which, for
+every $\varepsilon>0$, there is a finite $C_\varepsilon$ such that
+$|f(z)|\le C_\varepsilon e^{\varepsilon|z|^2}$. A real
+Laguerre--P\'olya function with no Gaussian factor belongs to
+$\mathcal E_0$. On this class $\mathcal H_s$ is defined for every
+complex $s$ by its derivative series. The series is locally uniformly
+convergent, $\mathcal H_s\mathcal H_v=\mathcal H_{s+v}$, and for real
+$s\ge0$ it agrees with
+\[
+ (\mathcal H_s f)(z)=\mathbb E f(z+\sqrt{2s}\,G),
+ \qquad G\sim N(0,1).
+\]
+The estimates in the next proof justify these assertions directly.
+
+\begin{lemma}[Continuity within the real-zero class]
+\label{lem:LP-heat-continuity}
+Suppose $f_n(0)=1$ and each $f_n$ is a real Laguerre--P\'olya function
+with no Gaussian factor. Suppose $f_n\to f$ locally uniformly, where
+$f(0)=1$ and $f$ has no Gaussian factor. Then
+\[
+ \mathcal H_s f_n(z)\longrightarrow\mathcal H_s f(z)
+\]
+locally uniformly in $(s,z)\in\mathbb C^2$.
+\end{lemma}
+
+\begin{proof}
+Use the canonical representations
+\[
+ f_n(z)=e^{a_nz}\prod_j E_1(z/x_{n,j}),\qquad
+ E_1(w)=(1-w)e^w,
+\]
+where the nonzero real roots are repeated according to multiplicity and
+$\sum_jx_{n,j}^{-2}<\infty$. Local convergence near zero gives
+\[
+ a_n\to a,\qquad
+ \sum_jx_{n,j}^{-2}=-(\log f_n)''(0)
+ \longrightarrow-(\log f)''(0)=\sum_jx_j^{-2}.
+\]
+The final equality uses the absence of a limiting Gaussian factor.
+Choose a disk whose boundary contains no limiting root. Hurwitz
+convergence gives convergence of the finite reciprocal-square sums
+inside it. Consequently, for every $\delta>0$, a radius $A$ and then an
+index $n_0$ can be chosen so that
+\[
+ \sum_{|x_{n,j}|>A}x_{n,j}^{-2}<\delta\qquad(n\ge n_0).
+\]
+The elementary bound
+\[
+ |E_1(w)|\le e^{|w|^2/2}
+\]
+follows by applying $\log(1+v)\le v$ to
+$|1-w|^2=1-2\Re w+|w|^2$. Separate the finite inner product. Its
+polynomial factors and its linear exponential have uniformly bounded
+coefficients. Hence
+\[
+ |f_n(z)|\le C(1+|z|)^m e^{C|z|+\delta|z|^2/2}
+ \qquad(n\ge n_0).
+\]
+Absorbing the polynomial and the linear exponential proves that for each
+$\varepsilon>0$ there are $C_\varepsilon,n_\varepsilon$ such that
+\begin{equation}
+ |f_n(z)|\le C_\varepsilon e^{\varepsilon|z|^2}
+ \quad(z\in\mathbb C,\ n\ge n_\varepsilon).
+ \label{eq:uniform-minimal-gaussian}
+\end{equation}
+The same bound holds for $f$.
+
+For nonnegative real $s$ in a bounded interval, Gaussian dominated convergence proves
+the assertion, uniformly for $z$ in a compact set. To treat complex $s$,
+first use \eqref{eq:uniform-minimal-gaussian} with $\varepsilon/2$.
+For bounded $z$, the shifted function has a bound
+$C_{\varepsilon,R}e^{\varepsilon|w|^2}$. Cauchy's estimate on the
+circle $|w|=\sqrt{m/\varepsilon}$ gives
+\[
+ \frac{|s|^m|f_n^{(2m)}(z)|}{m!}
+ \le C_{\varepsilon,R}
+ \frac{(2m)!}{m!}\left(\frac{e\varepsilon|s|}{m}\right)^m.
+\]
+Stirling's formula bounds this by a polynomial factor times
+$(4\varepsilon|s|)^m$. For each bounded $s$-set choose $\varepsilon$
+small enough. The derivative series are then dominated by a common
+summable series, and every fixed derivative converges locally uniformly.
+This proves the claim. The same absolute convergence justifies the
+semigroup identity and Gaussian representation. It also shows that heat
+preserves $\mathcal E_0$.
+\end{proof}
+
+The real-zero hypothesis cannot be dropped from this compact-open
+continuity statement. For any fixed $s>0$,
+\[
+ 1+\frac{n!}{s^n(2n)!}z^{2n}\longrightarrow1
+\]
+locally uniformly, but its heat transform at $(s,0)$ equals two.
+
+Chhaibi, Najnudel and Nikeghbali prove that the functions
+\eqref{eq:real-cue-gauge} converge to $S$ locally uniformly, almost surely
+under their coupling and hence in law \cite{CNN2014}. The product for $S$
+has no Gaussian factor. Lemma~\ref{lem:LP-heat-continuity} therefore
+proves the heated-function convergence, jointly on bounded heat
+intervals. None of the limiting functions is identically zero, since
+$\mathcal H_s$ is invertible on $\mathcal E_0$. The argument principle
+gives convergence of their complex zero point measures, with
+multiplicity, against compactly supported continuous tests.
+
+\subsection{Uniform actual-matrix count bounds}
+
+\label{sec:cnt-polynomial}
+
+The following estimates concern actual Haar matrices and are
+independent of the critical-chaos limit. With
+$P_N(z)=\det(I-zU_N^*)$ as above, put
+\begin{equation}\label{eq:cnt-normalisation}
+ \begin{aligned}
+ r_N&=e^{-2\pi/N},\qquad g_N(u)=\frac{f_N(u)}{f_N(i)},\\
+ g_N(u)&=e^{-i\pi(u-i)}\frac{P_N(e^{2\pi iu/N})}{P_N(r_N)},
+ \qquad F_{N,t}=e^{t\partial_u^2}g_N.
+ \end{aligned}
+\end{equation}
+The denominator is nonzero and $g_N(i)=1$. The frequencies of this
+finite exponential sum are real and belong to $[-\pi,\pi]$.
+At $t=\kappa/(4\pi^2)$ its multiplier is
+\[
+ e^{-t(2\pi j/N-\pi)^2}
+ =e^{-\kappa(j/N-1/2)^2}
+ =e^{-\kappa/4}e^{\kappa(j/N)(1-j/N)}.
+\]
+Thus its zeros are the unfolded zeros of the coefficient-heated
+polynomial. The nonreal normalising scalar changes no zero.
+Write $Z_{N,t}(b)$ for its complex-zero count in $|u|\le b$, with
+multiplicity.
+
+\begin{theorem}[Polynomial moments for actual local counts]
+\label{thm:cnt-polynomial}
+For every $C>0$ and $p>0$ there is a finite $C_{p,C}$ such that
+\begin{equation}\label{eq:cnt-moments}
+ \sup_{N\ge1}\mathbb E
+ Z_{N,\kappa/(4\pi^2)}(C\sqrt{1+\kappa})^p
+ \le C_{p,C}(1+\kappa)^p\qquad(\kappa\ge0).
+\end{equation}
+There are also $A_C,B_C,c_C>0$, depending only on $C$, for which
+\begin{equation}\label{eq:cnt-tail}
+ \mathbb P\{Z_{N,\kappa/(4\pi^2)}(C\sqrt{1+\kappa})\ge m\}
+ \le\min\{1,A_Ce^{B_C(1+\kappa)-c_Cm}\}
+\end{equation}
+for every $N\ge1$, $\kappa\ge0$, and integer $m\ge1$.
+\end{theorem}
+
+\begin{lemma}[Exact ratio identity]\label{lem:cnt-hook}
+For $0<r<1$ and $z\in\mathbb C$,
+\begin{equation}\label{eq:cnt-hook}
+ \mathbb E\left|\frac{P_N(z)}{P_N(r)}\right|^2
+ =1+\frac{|z-r|^2}{1-r^2}\sum_{b=0}^{N-1}|z|^{2b}.
+\end{equation}
+Consequently, with an absolute constant,
+\begin{equation}\label{eq:cnt-unheated-L2}
+ \mathbb E|g_N(u)|^2
+ \le C_0(1+|u|^2)e^{2\pi|\operatorname{Im}u|}
+ \quad(N\ge1,\ u\in\mathbb C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The symmetric-function generating series and the hook case of Pieri's
+identity give
+\[
+ \frac{P_N(z)}{P_N(r)}
+ =1+(r-z)\sum_{a\ge1}\sum_{b=0}^{N-1}
+ r^{a-1}(-z)^b s_{(a,1^b)}(U_N^*).
+\]
+Schur orthogonality applies to these distinct nontrivial characters.
+The series is square summable for $r<1$. Squaring, integrating and
+summing the geometric series in $a$ proves \eqref{eq:cnt-hook}.
+For $r=r_N$, $z=e^{2\pi iu/N}$, and $y=\operatorname{Im}u$,
+\[
+ |z-r_N|\le\frac{2\pi}{N}|u-i|
+ \max(e^{-2\pi y/N},e^{-2\pi/N}),\qquad
+ N(1-e^{-4\pi/N})\ge\frac{4\pi}{1+4\pi}.
+\]
+For $y\ge0$ the maximum and the geometric sum are at most $1$ and
+$N$. For $y<0$, setting $q=e^{-2\pi y/N}>1$, their product after
+squaring the maximum is at most $q^2Nq^{2(N-1)}=Ne^{-4\pi y}$.
+Multiplication by the squared centring factor $e^{2\pi(y-1)}$
+proves \eqref{eq:cnt-unheated-L2} in both cases, since
+$|u-i|^2\le2(1+|u|^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cnt-polynomial}]
+Set $t=\kappa/(4\pi^2)$ and $H=1+t$. Real Gaussian averaging, exact for this finite
+exponential sum, gives
+$F_{N,t}(u)=\mathbb E_Yg_N(u+Y)$ for $Y\sim N(0,2t)$.
+Jensen and \eqref{eq:cnt-unheated-L2} imply
+\begin{equation}\label{eq:cnt-heated-L2}
+ \mathbb E|F_{N,t}(u)|^2
+ \le C(1+|u|^2+2t)e^{2\pi|\operatorname{Im}u|}
+ \le CH(1+|u|^2)e^{2\pi|\operatorname{Im}u|}.
+\end{equation}
+Every unqualified constant in the next estimates is absolute.
+Define
+\[
+ M_b=\max_{|u|\le b}|F_{N,t}(u)|.
+\]
+Cauchy's formula on the circle of radius $b+1$, followed by
+Cauchy--Schwarz, proves
+\begin{equation}\label{eq:cnt-max-L2}
+ \mathbb E M_b^2\le CH(b+2)^4e^{2\pi(b+1)}.
+\end{equation}
+The Cauchy denominator is at least one, and its prefactor is $b+1$.
+
+There is also an exact inverse-heat anchor:
+\begin{equation}\label{eq:cnt-inverse-anchor}
+ 1=g_N(i)=\mathbb E_YF_{N,t}(i+iY),\qquad Y\sim N(0,2t).
+\end{equation}
+It follows by integrating each real frequency; the imaginary
+Gaussian average multiplies it by the inverse of its heat multiplier.
+For $b\ge2$, let $T_b$ denote the part of this integral with
+$|Y|>b-1$. Minkowski and \eqref{eq:cnt-heated-L2} give
+\[
+ \|T_b\|_{L^2(U_N)}
+ \le C\sqrt H\,
+ \mathbb E[(2+|Y|)e^{\pi|Y|}\mathbf1_{\{|Y|>b-1\}}].
+\]
+For $t>0$, Gaussian exponential moments and the Gaussian tail bound
+give
+\[
+ \mathbb E[(2+|Y|)^2e^{2\pi|Y|}]\le CH^2e^{4\pi^2t},\qquad
+ \mathbb P(|Y|>b-1)\le2e^{-(b-1)^2/(4t)}.
+\]
+For the first inequality one may use
+$\mathbb Ee^{vY}=e^{tv^2}$ and
+$\mathbb E[Y^2e^{vY}]=(2t+4t^2v^2)e^{tv^2}$ at $v=\pm2\pi$.
+Cauchy--Schwarz therefore bounds
+\[
+ \|T_b\|_2\le CH^{3/2}e^{2\pi^2t-(b-1)^2/(8t)}.
+\]
+If $M_b<1/2$, the inside part of \eqref{eq:cnt-inverse-anchor}
+has modulus less than $1/2$, whence $|T_b|>1/2$.
+Squaring the last estimate and applying Markov proves
+\[
+ \mathbb P(M_b<1/2)\le CH^3e^{4\pi^2t-(b-1)^2/(4t)}.
+\]
+At $t=0$ this probability is zero. Since $t\le H$ and $b\ge2$,
+the resulting bound, with an absolute $C_1$, is
+\begin{equation}\label{eq:cnt-anchor-tail}
+ \mathbb P(M_b<1/2)
+ \le C\exp\left(C_1H-\frac{b^2}{16H}\right)
+ \quad(t\ge0,\ b\ge2).
+\end{equation}
+
+Put $d_\kappa=C\sqrt{1+\kappa}$, and take
+$b\ge\max(d_\kappa,2)$. On $M_b\ge1/2$, choose $u_0$ attaining
+$M_b$ and apply Jensen's formula about $u_0$ with outer radius $4b$.
+The function is not identically zero, because its finite frequency
+heat multipliers are nonzero. Every zero in $|u|\le d_\kappa$ is
+within $2b$ of $u_0$, and the outer disk lies in $|u|\le5b$.
+Consequently
+\[
+ Z_{N,t}(d_\kappa)\log2\le\log M_{5b}-\log M_b.
+\]
+The limiting form of Jensen's formula handles boundary zeros.
+Together with \eqref{eq:cnt-max-L2} and
+\eqref{eq:cnt-anchor-tail}, this gives
+\begin{equation}\label{eq:cnt-two-tails}
+ \mathbb P\{Z_{N,t}(d_\kappa)\ge m\}
+ \le Ce^{C_1H-b^2/(16H)}
+    +CH(5b+2)^4e^{2\pi(5b+1)}4^{-m}.
+\end{equation}
+Choose an absolute $\eta>0$ with $10\pi\eta<\log4$, and choose
+$L_C\ge\max(2,2\pi C)$ satisfying $L_C^2/16>C_1+1$.
+Set $b=L_CH+\eta m$. Since
+$\sqrt{1+\kappa}\le2\pi\sqrt H\le2\pi H$, this radius is
+admissible. The first term in \eqref{eq:cnt-two-tails} is at most
+$C\exp(-H-L_C\eta m/8)$. The second has exponential $m$-factor
+$\exp(-[\log4-10\pi\eta]m)$. Its polynomial prefactor can be
+absorbed into half that decay and an extra $\exp(C_CH)$.
+This proves \eqref{eq:cnt-tail}, since $H=1+\kappa/(4\pi^2)$.
+Split the tail integral for the $p$th moment at
+$m_0=C_C(1+\kappa)$, large enough that the bound for $m\ge m_0$
+is at most $C_Ce^{-c_Cm/2}$. The part below $m_0$ is at most
+$m_0^p$ and the remaining integral is bounded in terms of $p,C$.
+This proves \eqref{eq:cnt-moments}.
+\end{proof}
+
+
+\begin{corollary}[Uniform local count tails on bounded heat intervals]
+\label{lem:heated-count-tails}
+Let $Z_{N,t}(D_r)$ count all zeros of $F_{N,t}$ in the disk of radius
+$r$, with multiplicity. For every fixed $K_0,r>0$, there are positive
+$C_{K_0,r},c_{K_0,r}$ such that
+\begin{equation}
+ \sup_{N\ge1,\ 0\le t\le K_0}
+ \mathbb P\{Z_{N,t}(D_r)\ge m\}
+ \le C_{K_0,r}e^{-c_{K_0,r}m}
+ \quad(m\ge1).
+ \label{eq:uniform-zero-count-tail}
+\end{equation}
+Consequently every fixed positive moment of these counts is uniformly
+integrable over matrix size and the indicated bounded heat interval.
+\end{corollary}
+\begin{proof}
+Set $\kappa=4\pi^2t$ and use Theorem~\ref{thm:cnt-polynomial} with
+$C=r$. The disk $D_r$ is contained in the disk of radius
+$r\sqrt{1+\kappa}$, including at $t=0$, and
+$1+\kappa\le1+4\pi^2K_0$. Thus \eqref{eq:cnt-tail} gives the
+uniform exponential tail after absorbing this bounded heat factor
+into $C_{K_0,r}$. Integrating the exponential bound proves uniform
+integrability of every fixed power.
+\end{proof}
+
+\subsection{Simplicity at every prescribed heat}
+
+\begin{lemma}[Insertion of one real root]
+\label{lem:one-root-insertion}
+Fix $s>0$ and a compact disk $D$. Suppose $g\in\mathcal E_0$ is real
+entire and $H=\mathcal H_sg$ has only simple zeros in $D$. Then for all
+but countably many real $a$, the function
+$\mathcal H_s[(z-a)g]$ has only simple zeros in $D$.
+\end{lemma}
+
+\begin{proof}
+Commutation with multiplication by $z$ gives
+\[
+ \mathcal H_s[(z-a)g](z)=(z-a)H(z)+2sH'(z).
+\]
+At a zero of $H$ this is nonzero, since $H'\ne0$. Away from these
+zeros a double zero requires
+\begin{equation}
+ J(z):=H(z)^2+2s\{H(z)H''(z)-H'(z)^2\}=0,
+ \qquad a=z+2sH'(z)/H(z).
+ \label{eq:insertion-exceptional-set}
+\end{equation}
+The entire function $J$ is not identically zero. Otherwise
+$(\log H)''=-1/(2s)$ on a zero-free neighbourhood, and analytic
+continuation yields $H(z)=C\exp(-z^2/(4s)+bz)$. This contradicts
+$H\in\mathcal E_0$. Thus the zeros of $J$ are countable, and each
+supplies at most one exceptional parameter in
+\eqref{eq:insertion-exceptional-set}.
+\end{proof}
+
+\begin{proposition}[Fixed-heat simplicity]
+\label{prop:sine-heat-simple}
+For each fixed $\kappa\ge0$, all zeros of $S_\kappa$ are almost surely
+simple.
+\end{proposition}
+
+\begin{proof}
+The case $\kappa=0$ is the simplicity of the sine process. Fix $s>0$
+and a disk $D$. For an integer $A$ write
+\[
+ S(z)=\prod_{y\in\mathcal S\cap[-A,A]}(1-z/y)\,G_A(z),\qquad
+ G_A(z)=\operatorname{PV}\prod_{|y|>A}(1-z/y).
+\]
+The exterior factor is determined by the exterior configuration, is
+Laguerre--P\'olya without a Gaussian factor, and tends locally uniformly
+to one as $A\to\infty$. Lemma~\ref{lem:LP-heat-continuity} shows that
+$\mathcal H_sG_A\to1$ locally uniformly. Almost surely, for all
+sufficiently large integers $A$, this heated exterior factor has no
+zero in $D$.
+
+Bufetov's conditional-measure theorem says that, given the sine
+configuration outside a compact interval, its inside points have an
+absolutely continuous joint distribution, with their number determined
+by the outside configuration \cite[Corollary~1.5]{Bufetov2016}.
+Condition on an exterior configuration for which $\mathcal H_sG_A$ is
+zero-free in $D$. Insert its finitely many inside roots successively.
+Lemma~\ref{lem:one-root-insertion} and Fubini's theorem show that for
+Lebesgue-almost every tuple the heated product has only simple zeros in
+$D$. Factors normalising the product at zero are nonzero scalars,
+except on a Lebesgue-null set, and have no effect. Conditional absolute
+continuity gives the assertion with conditional probability one.
+
+The union, over positive integers $A$, of the exterior zero-free events
+has probability one. Hence $S_\kappa$ has no multiple zero in $D$
+almost surely. A countable union over disks completes the proof.
+\end{proof}
+
+This assertion fixes the heat before taking probability. It is
+compatible with collisions at random times in an individual sample.
+
+\subsection{From local convergence to the global fraction}
+
+The real-zero process of $S_\kappa$ is stationary. Indeed translating
+the sine configuration translates its principal-value product, up to a
+nonzero scalar. The symmetric product and its translated version have
+the same limit: the difference of their far cutoffs contributes a
+factor tending to one. Heat commutes with translation and multiplication
+by scalars. The process is also ergodic, because the sine process is
+translation-ergodic \cite[Theorem~7]{Soshnikov2000}, and a measurable
+translation-equivariant factor preserves ergodicity.
+
+A fixed real point is almost surely not a zero of this stationary
+locally finite process. This follows by integrating its point indicator
+over a real interval and using stationarity. By
+Proposition~\ref{prop:sine-heat-simple}, locally uniform convergence of
+the real entire functions passes to real zero counts on a fixed
+interval: a sufficiently small disk about a simple real limiting zero
+contains exactly one approximating zero, which must be real by
+conjugation symmetry. There are no other approximating real zeros on a
+compact interval away from those disks. Corollary~\ref{lem:heated-count-tails}
+then passes all fixed moments of these local counts to the limit.
+
+Let $C_N([u,u+B])$ count real zeros of the heated local CUE function in
+an interval of length $B$, with periodic interpretation. Conditional on
+the matrix, average the origin $U$ uniformly over a period of length
+$N$. Every root is counted for a set of origins of measure $B$, and
+therefore
+\[
+ \frac{R_N(\kappa)}N
+ =\mathbb E_U\left[\frac{C_N([U,U+B])}{B}\,\middle|\,U_N\right].
+\]
+Jensen's inequality and rotational invariance imply
+\begin{equation}
+ \mathbb E\left|\frac{R_N(\kappa)}N-r(\kappa)\right|^2
+ \le
+ \mathbb E\left|\frac{C_N([0,B])}{B}-r(\kappa)\right|^2.
+ \label{eq:spatial-jensen-survival}
+\end{equation}
+For every fixed $B$, local convergence and uniform integrability pass
+the right side to the corresponding second moment for the sine-heat
+process. This process has finite second moments of local counts.
+Its $L^2$ ergodic theorem gives
+\[
+ \frac{\#\{x\in[0,B]:S_\kappa(x)=0\}}B
+ \longrightarrow r(\kappa)\quad\hbox{in }L^2
+ \qquad(B\to\infty).
+\]
+For integer $B$ this is the ordinary mean ergodic theorem applied to
+the counts in consecutive unit intervals; the integer translation is
+ergodic because the sine process is mixing. Taking first $N\to\infty$
+and then $B\to\infty$ in \eqref{eq:spatial-jensen-survival} proves
+\eqref{eq:cue-survival-L2}.
+
+For $\kappa_n\to\kappa$, heat-function continuity, simplicity at the
+fixed limiting heat, and the uniform local moment estimates give
+convergence of expected real counts. Thus $r$ is continuous. The Sturm
+zero-number principle for the forward heat equation
+\cite{Angenent1988} makes $R_N(\kappa)$ nonincreasing. For odd $N$ the
+real function is antiperiodic with period $N$; apply the periodic
+statement on length $2N$ and divide by two. Passage to the mean limit
+proves monotonicity and $0\le r\le1$. Finally the initial sine intensity
+gives $r(0)=1$. This completes the proof of
+Theorem~\ref{thm:cue-survival}.
+

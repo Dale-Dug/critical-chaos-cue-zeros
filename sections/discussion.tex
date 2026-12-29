@@ -1,0 +1,62 @@
+\section{Consequences and further questions}\label{sec:discussion}
+
+The limiting object describes both the zeros that remain on the circle
+and the zeros that have left it. Conditional Gaussianity is compatible
+with a random covariance: the retained critical-chaos measure survives
+the heat smoothing. The density deficit in \eqref{eq:intro-deficit}
+quantifies its effect on real zeros. The whole local process contains
+more information than the survival coefficient alone.
+
+Under RH and full local GUE convergence, the completed xi function has
+the same survival curve in the microscopic negative-heat window.
+In Corollary~\ref{cor:zeta-large-heat}, the height limit precedes the
+large-heat limit. The matrix results are unconditional.
+
+\begin{conjecture}[The critical survival constant]
+\label{conj:critical-constant}
+For the canonical critical projective measure at an ordinary spatial
+point, the constant in \eqref{eq:mainconstant} satisfies
+\begin{equation}\label{eq:conjectured-constant}
+ c_{\rm crit}=\mathbb E\sqrt V=\frac{\sqrt\pi}{2}.
+\end{equation}
+Consequently, the survival curve would satisfy
+$r(\kappa)\sim\sqrt\pi/(2\sqrt\kappa)$.
+\end{conjecture}
+
+A stronger distributional hypothesis is $V\sim\operatorname{Exp}(1)$.
+It would imply the conjecture because
+$\int_0^\infty\sqrt v\,e^{-v}\,dv=\Gamma(3/2)=\sqrt\pi/2$.
+The proved identities $\mathbb EV=1$ and $\mathbb EV^2=2$ are
+consistent with that hypothesis but do not determine the law.
+Conjecture~\ref{conj:critical-constant} asserts only the scalar identity.
+
+
+Several questions remain separate from the theorem. A quantitative
+version of the local covariance identification would be needed for a
+simultaneous matrix-size and heat regime. Determining a closed form or
+a certified numerical interval for $c_{\rm crit}$ requires control
+beyond the first two moments of $V$. Local process and first-moment
+convergence do not by themselves establish convergence of higher
+zero correlations. An extension to other circular ensembles would
+need estimates appropriate to their innovation laws and chaos phases.
+
+The fixed-heat theorem and the large-heat limit describe the same
+survival curve. The circular-noise comparison supplies a second
+realisation of its asymptotic constant. The displayed finite-size data
+support the strict deficit but do not
+supply an asymptotic error rate or a decimal enclosure for the limiting
+constant. The proof of the main theorem is independent of those data.
+
+\paragraph{Source and computational material.}
+The accompanying deposit package contains the complete manuscript
+source, build instructions, replay scripts, seeds, numerical logs and
+checksums. No numerical computation is used to replace an analytic
+proof step. Symbolic checks and simulations used Python with NumPy,
+SciPy, SymPy and Matplotlib; precise versions are recorded in the package.
+
+\paragraph{Preparation.}
+Generative-AI assistance was used for mathematical exploration,
+drafting, editing and preliminary proof review. The accompanying
+proof ledger distinguishes analytic arguments, cited inputs and
+numerical checks. These internal checks are not an external
+mathematical referee report.
