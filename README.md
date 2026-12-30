@@ -14,6 +14,8 @@ This is an AI-assisted, unrefereed preprint. The scope of computation and verifi
 
 ## Version 2: read and reproduce
 
+- [One-page theorem-to-proof map](REVIEW_MAP.md): start with the major theorems, proof dependencies and critical review steps.
+
 - [Complete TeX source](v2/Raymond_Gaussian_Chaos_Jacobi_Submission_Final_20261230_AEDT.tex) and [figure](v2/figures/large_heat_replay.pdf), copied from the published source ZIP.
 - [Full proof bundle, PDF, overview and SHA256 checksums on Zenodo](https://zenodo.org/records/25782660#files-heading). The 478-file proof bundle and large artifacts remain on Zenodo.
 - Compile the complete TeX with pdfLaTeX (three passes for references) from the `v2/` directory. Keep the figure path unchanged. The source is byte-identical to the Zenodo TeX; it retains the manuscript's historical DOI and provenance statements.
