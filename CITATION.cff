@@ -1,27 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this reproducibility package, cite the accompanying manuscript."
+message: "If you use this reproducibility package, cite the accompanying preprint."
 type: software
-title: "Reproducibility package for A critical-chaos limit for heat-evolved CUE zeros"
-version: "1"
-doi: "10.5281/zenodo.25753049"
-url: "https://doi.org/10.5281/zenodo.25753049"
+title: "Reproducibility companion for Gaussian chaos and Jacobi spectral measures"
+version: "2"
+doi: "10.5281/zenodo.25782660"
+url: "https://doi.org/10.5281/zenodo.25782660"
 authors:
   - family-names: Raymond
     given-names: Dale James
     orcid: "https://orcid.org/0009-0001-1682-8529"
 preferred-citation:
-  type: article
-  title: "A critical-chaos limit for heat-evolved CUE zeros"
+  type: unpublished
+  title: "Gaussian chaos and Jacobi spectral measures match exactly for every β > 0: Toda equilibrium and heat-evolved CUE zeros"
   authors:
     - family-names: Raymond
       given-names: Dale James
       orcid: "https://orcid.org/0009-0001-1682-8529"
   year: 2026
-  doi: "10.5281/zenodo.25753049"
-  url: "https://doi.org/10.5281/zenodo.25753049"
-  notes: "Preprint, version 1, 29 December 2026. Published on Zenodo."
+  doi: "10.5281/zenodo.25782660"
+  url: "https://doi.org/10.5281/zenodo.25782660"
+  status: preprint
+  notes: "Preprint, version 2, 30 December 2026. Published on Zenodo."
 keywords:
   - Circular unitary ensemble
-  - critical Gaussian multiplicative chaos
+  - Gaussian multiplicative chaos
+  - Jacobi spectral measures
+  - Toda lattice
   - heat flow
   - random analytic functions
