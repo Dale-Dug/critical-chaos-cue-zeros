@@ -2,7 +2,7 @@
 
 **Dale James Raymond** · Independent researcher, Melbourne, Australia · [ORCID](https://orcid.org/0009-0001-1682-8529)
 
-**Version 2 · 30 December 2026** | [Zenodo preprint and full reproducibility archive](https://doi.org/10.5281/zenodo.25782660) | [Paper (PDF)](https://zenodo.org/records/25782660/files/Raymond_Gaussian_Chaos_Jacobi_Submission_Final_20261230_AEDT.pdf?download=1)
+**Version 2 · 30 December 2026** | [Zenodo preprint and full reproducibility archive](https://doi.org/10.5281/zenodo.25782660) | [Hexagon v2](https://hexagonmath.org/2612.11253v2) | [Paper (PDF)](https://zenodo.org/records/25782660/files/Raymond_Gaussian_Chaos_Jacobi_Submission_Final_20261230_AEDT.pdf?download=1)
 
 ## What changed in version 2
 
@@ -20,7 +20,7 @@ This is an AI-assisted, unrefereed preprint. The scope of computation and verifi
 
 ## Version history
 
-- **Version 2 (current):** [Zenodo DOI 10.5281/zenodo.25782660](https://doi.org/10.5281/zenodo.25782660). Hexagon revision submitted to existing record 2612.11253; use Zenodo for the authoritative current publication.
+- **Version 2 (current):** [Zenodo DOI 10.5281/zenodo.25782660](https://doi.org/10.5281/zenodo.25782660). [Hexagon v2](https://hexagonmath.org/2612.11253v2), publicly available; use Zenodo for the complete proof bundle.
 - **Version 1:** [Zenodo DOI 10.5281/zenodo.25753049](https://doi.org/10.5281/zenodo.25753049) · [Hexagon v1](https://hexagonmath.org/2612.11253v1) · [Version 1 README and replay instructions](VERSION1.md). All version 1 scripts, source, PDF, proof ledger and replay data remain unchanged; their conclusions and tests concern version 1, not the new proofs of version 2.
 
 ## Citation
